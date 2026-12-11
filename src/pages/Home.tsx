@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Compass, GraduationCap, Handshake, Plane, ShoppingBag,
-  Sprout, Building2, LineChart, Cpu, Leaf, Sparkles, Clock3, CheckCircle2,
+  Building2, Leaf, Sparkles, Clock3, CheckCircle2, PlaneTakeoff, Store, Wheat, CircuitBoard, Container,
 } from 'lucide-react';
 import Globe3D from '../components/Globe3D';
 import { Counter, EASE, Reveal, SplitWords, TiltCard } from '../components/motion';
@@ -13,12 +13,21 @@ import { POSTS } from '../data/blog';
 import { useState, useEffect } from 'react';
 
 const SERVICE_ICONS: Record<string, typeof Plane> = {
-  travel: Plane,
-  ecommerce: ShoppingBag,
-  agribusiness: Sprout,
-  ict: Cpu,
-  trade: LineChart,
+  travel: PlaneTakeoff,
+  ecommerce: Store,
+  agribusiness: Wheat,
+  ict: CircuitBoard,
+  trade: Container,
   realestate: Building2,
+};
+
+const SERVICE_IMAGES: Record<string, string> = {
+  travel: 'https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=900',
+  ecommerce: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=900',
+  agribusiness: 'https://images.pexels.com/photos/4407315/pexels-photo-4407315.jpeg?auto=compress&cs=tinysrgb&w=900',
+  ict: 'https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg?auto=compress&cs=tinysrgb&w=900',
+  trade: 'https://images.pexels.com/photos/2226458/pexels-photo-2226458.jpeg?auto=compress&cs=tinysrgb&w=900',
+  realestate: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=900',
 };
 
 function useHeroImages() {
@@ -226,23 +235,38 @@ export default function Home() {
                 <TiltCard key={s.title} className="h-full">
                   <Link
                     to={`/services#${service.id}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.07] bg-white p-7 shadow-card transition-colors hover:border-coral/40"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-coral/40 hover:shadow-glow"
                   >
-                    <span className="relative flex items-start justify-between gap-3">
-                      <span className="grid h-13 w-13 place-items-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep p-3.5 text-white shadow-md transition-transform duration-300 group-hover:scale-105">
-                        <Icon className="h-6 w-6" />
-                      </span>
-                      {service.status === 'coming-soon' && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-deep px-3 py-1.5 text-[10px] font-semibold text-cream">
+                    <span className="relative block h-44 shrink-0 overflow-hidden">
+                      <img
+                        src={SERVICE_IMAGES[s.serviceId]}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" aria-hidden />
+                      {service.status === 'coming-soon' ? (
+                        <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-deep/95 px-3 py-1.5 text-[11px] font-semibold text-cream shadow-md">
                           <Clock3 className="h-3 w-3 text-sun" /> Coming soon
                         </span>
+                      ) : (
+                        <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-deep shadow-md">
+                          <BadgeCheck className="h-3.5 w-3.5 text-brand-deep" /> Live now
+                        </span>
                       )}
+                      <span className="absolute bottom-4 left-6 grid h-12 w-12 place-items-center rounded-2xl bg-white text-coral-deep shadow-card ring-1 ring-black/5 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                        <Icon className="h-6 w-6" />
+                      </span>
                     </span>
-                    <h3 className="relative mt-6 font-display text-xl font-bold text-deep">{s.title}</h3>
-                    <p className="relative mt-3 flex-1 text-sm leading-relaxed text-slate-600">{s.description}</p>
-                    <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-deep">
-                      Discover more
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <span className="flex flex-1 flex-col px-6 pb-6 pt-5">
+                      <h3 className="min-h-14 font-display text-xl font-bold leading-snug text-deep">{s.title}</h3>
+                      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">{s.description}</p>
+                      <span className="mt-6 flex items-center justify-between border-t border-black/[0.06] pt-4">
+                        <span className="text-sm font-bold text-brand-deep">Discover more</span>
+                        <span className="grid h-9 w-9 place-items-center rounded-full bg-coral/10 text-coral-deep transition-colors duration-300 group-hover:bg-coral group-hover:text-white">
+                          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                        </span>
+                      </span>
                     </span>
                   </Link>
                 </TiltCard>
