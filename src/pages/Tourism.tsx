@@ -50,6 +50,10 @@ const HERO_SLIDES = [
   { image: 1805139, caption: 'Türkiye', sub: 'Cappadocia balloon sunrise', alt: 'Hot-air balloons drifting over Cappadocia fairy chimneys at sunrise' },
   { image: 3225538, caption: 'Cape Town', sub: 'Table Mountain by cable car', alt: 'Cable car ascending a green mountainside towards Table Mountain' },
   { image: 1526493, caption: 'Dubai', sub: 'A modern skyline', alt: 'Glass towers of Dubai rising against a blue sky' },
+  { image: 1054218, caption: 'Morocco', sub: 'Sahara dunes', alt: 'Golden sand dunes of the Sahara desert in Morocco' },
+  { image: 1010657, caption: 'Honeymoons', sub: 'Just the two of you', alt: 'A couple holding hands on a beach at sunset' },
+  { image: 3555615, caption: 'Alpine Lakes', sub: 'Mountain escapes', alt: 'A turquoise alpine lake beneath snow-capped peaks' },
+  { image: 290386, caption: 'Coastal Escapes', sub: 'Harbours at golden hour', alt: 'Boats moored in a coastal harbour town at sunset' },
 ];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
