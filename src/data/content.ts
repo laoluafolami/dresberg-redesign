@@ -186,7 +186,7 @@ export const SERVICES: Service[] = [
 export const HOME_SERVICES = [
   { title: 'Travel, Tourism & Global Mobility', description: 'Comprehensive visa services, destination management, and global mobility solutions for seamless international experiences.', serviceId: 'travel' },
   { title: 'E-Commerce & Digital Solutions', description: 'Innovative online marketplace platforms and digital commerce solutions connecting businesses with global markets.', serviceId: 'ecommerce' },
-  { title: 'Agribusiness & Real Estate', description: 'Sustainable agricultural innovations and strategic real estate development projects across Nigeria and beyond.', serviceId: 'agribusiness' },
+  { title: 'Agribusiness', description: 'Sustainable agricultural innovations and strategic farming projects across Nigeria and beyond.', serviceId: 'agribusiness' },
   { title: 'ICT & Learning Development', description: 'Cutting-edge technology solutions and professional development programs for digital transformation.', serviceId: 'ict' },
   { title: 'International Trade & Logistics', description: 'Strategic procurement, logistics management, and international trade facilitation services.', serviceId: 'trade' },
   { title: 'Real Estate & Development', description: 'Innovative housing and real estate solutions including property sales, development, and turnkey housing projects for modern living.', serviceId: 'realestate' },

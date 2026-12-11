@@ -24,7 +24,7 @@ const SERVICE_ICONS: Record<string, typeof Plane> = {
 const SERVICE_IMAGES: Record<string, string> = {
   travel: 'https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=900',
   ecommerce: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=900',
-  agribusiness: 'https://images.pexels.com/photos/4407315/pexels-photo-4407315.jpeg?auto=compress&cs=tinysrgb&w=900',
+  agribusiness: 'https://images.pexels.com/photos/1797428/pexels-photo-1797428.jpeg?auto=compress&cs=tinysrgb&w=900',
   ict: 'https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg?auto=compress&cs=tinysrgb&w=900',
   trade: 'https://images.pexels.com/photos/2226458/pexels-photo-2226458.jpeg?auto=compress&cs=tinysrgb&w=900',
   realestate: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=900',
