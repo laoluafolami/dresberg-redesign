@@ -138,7 +138,7 @@ export default function Home() {
           </div>
 
           {/* 3D globe — free-floating in the hero scene, no card */}
-          <motion.div style={{ y: springY }} className="relative mx-auto w-full max-w-[640px] lg:mr-[-2rem]">
+          <motion.div style={{ y: springY }} className="relative mx-auto w-full max-w-[640px] lg:mr-0">
             {/* warm sun-glow the globe sits inside */}
             <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,176,32,0.42)_0%,rgba(255,122,89,0.18)_45%,transparent_70%)] blur-2xl" aria-hidden />
             {/* slow dashed orbit rings */}

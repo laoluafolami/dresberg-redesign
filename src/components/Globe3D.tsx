@@ -2,10 +2,67 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * Rotating particle globe with wireframe sphere, atmosphere glow and
- * orbiting rings — the 3D hero centrepiece (Three.js).
- * Continent-ish clusters are faked with seeded noise on fibonacci points.
+ * Real-textured Earth (day map + drifting cloud layer) with a soft fresnel
+ * atmosphere and small planes flying great-circle arcs between cities.
+ * Textures: three.js example planet textures via jsDelivr (CORS *).
  */
+
+const TEX = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets';
+
+type LatLon = { name: string; lat: number; lon: number };
+const CITIES: Record<string, LatLon> = {
+  lagos: { name: 'Lagos', lat: 6.45, lon: 3.39 },
+  london: { name: 'London', lat: 51.5, lon: -0.12 },
+  dubai: { name: 'Dubai', lat: 25.2, lon: 55.27 },
+  newyork: { name: 'New York', lat: 40.71, lon: -74.0 },
+  singapore: { name: 'Singapore', lat: 1.35, lon: 103.8 },
+  johannesburg: { name: 'Johannesburg', lat: -26.2, lon: 28.05 },
+};
+
+const ROUTES: [string, string][] = [
+  ['lagos', 'london'],
+  ['lagos', 'dubai'],
+  ['london', 'newyork'],
+  ['dubai', 'singapore'],
+  ['lagos', 'johannesburg'],
+];
+
+function latLonToVec3(lat: number, lon: number, r: number): THREE.Vector3 {
+  const phi = (90 - lat) * (Math.PI / 180);
+  const theta = (lon + 180) * (Math.PI / 180);
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+    r * Math.cos(phi),
+    r * Math.sin(phi) * Math.sin(theta),
+  );
+}
+
+function makePlane(): THREE.Group {
+  const g = new THREE.Group();
+  const body = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const accent = new THREE.MeshBasicMaterial({ color: 0xff7a59 });
+
+  const fuselage = new THREE.Mesh(new THREE.CapsuleGeometry(0.017, 0.075, 3, 8), body);
+  fuselage.rotation.x = Math.PI / 2; // capsule axis -> Z, nose toward +Z
+  g.add(fuselage);
+
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.035, 10), accent);
+  nose.rotation.x = Math.PI / 2;
+  nose.position.z = 0.065;
+  g.add(nose);
+
+  const wings = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.005, 0.03), body);
+  wings.position.set(0, 0, -0.005);
+  g.add(wings);
+
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.005, 0.018), accent);
+  tail.position.set(0, 0.012, -0.055);
+  g.add(tail);
+
+  g.scale.setScalar(2.1);
+  return g;
+}
+
 export default function Globe3D({ className = '' }: { className?: string }) {
   const mountRef = useRef<HTMLDivElement>(null);
 
@@ -16,7 +73,7 @@ export default function Globe3D({ className = '' }: { className?: string }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 3.95;
+    camera.position.z = 4.8;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -39,125 +96,122 @@ export default function Globe3D({ className = '' }: { className?: string }) {
     scene.add(group);
     const R = 1.35;
 
-    // --- inner sphere (subtle dark glass) ---
-    const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(R, 48, 48),
-      new THREE.MeshPhongMaterial({ color: 0x8fe3d4, shininess: 18, transparent: true, opacity: 0.38 }),
-    );
-    group.add(sphere);
+    // --- lights: warm key light + cool rim ---
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const key = new THREE.DirectionalLight(0xfff2dd, 1.5);
+    key.position.set(3, 2, 4);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x7dd3d8, 0.5);
+    rim.position.set(-4, -1, -3);
+    scene.add(rim);
 
-    // wireframe latitude/longitude
-    const wire = new THREE.Mesh(
-      new THREE.SphereGeometry(R * 1.002, 24, 16),
-      new THREE.MeshBasicMaterial({ color: 0x0d9488, wireframe: true, transparent: true, opacity: 0.22 }),
-    );
-    group.add(wire);
+    // --- Earth surface ---
+    const earthMat = new THREE.MeshPhongMaterial({
+      color: 0x8fc9de,
+      shininess: 12,
+      specular: new THREE.Color(0x222222),
+    });
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 64), earthMat);
+    group.add(earth);
 
-    // --- particle points on sphere (fibonacci + noise clusters) ---
-    const COUNT = 2600;
-    const positions = new Float32Array(COUNT * 3);
-    const colors = new Float32Array(COUNT * 3);
-    const teal = new THREE.Color('#0d9488');
-    const blue = new THREE.Color('#f59e0b');
-    const gold = new THREE.Color('#ff7a59');
-    let seed = 42;
-    const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    // --- cloud layer, drifts slightly faster than the surface ---
+    const cloudMat = new THREE.MeshLambertMaterial({ transparent: true, opacity: 0.5, depthWrite: false });
+    const clouds = new THREE.Mesh(new THREE.SphereGeometry(R * 1.012, 48, 48), cloudMat);
+    group.add(clouds);
 
-    // a few "continent" centres (lat/lon-ish unit vectors)
-    const centres = [
-      new THREE.Vector3(0.6, 0.5, 0.62),
-      new THREE.Vector3(-0.75, 0.35, 0.55),
-      new THREE.Vector3(-0.2, -0.55, 0.8),
-      new THREE.Vector3(0.85, -0.25, -0.45),
-      new THREE.Vector3(-0.55, -0.4, -0.72),
-      new THREE.Vector3(0.1, 0.8, -0.6),
-    ].map((v) => v.normalize());
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+    loader.load(`${TEX}/earth_atmos_2048.jpg`, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      earthMat.map = tex;
+      earthMat.color.set(0xffffff);
+      earthMat.needsUpdate = true;
+    });
+    loader.load(`${TEX}/earth_clouds_1024.png`, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      cloudMat.map = tex;
+      cloudMat.needsUpdate = true;
+    });
 
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < COUNT; i++) {
-      const y = 1 - (i / (COUNT - 1)) * 2;
-      const rad = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = golden * i;
-      const p = new THREE.Vector3(Math.cos(theta) * rad, y, Math.sin(theta) * rad);
-
-      // keep points near continent centres denser + brighter
-      let boost = 0;
-      for (const c of centres) boost = Math.max(boost, p.dot(c));
-      const keep = rand() < 0.35 + Math.max(0, boost) * 0.65;
-      const r = keep ? R : R * (0.98 + rand() * 0.02);
-      positions[i * 3] = p.x * r;
-      positions[i * 3 + 1] = p.y * r;
-      positions[i * 3 + 2] = p.z * r;
-
-      const col = boost > 0.75 ? gold : rand() > 0.5 ? teal : blue;
-      const dim = 0.35 + Math.max(0, boost) * 0.65;
-      colors[i * 3] = col.r * dim;
-      colors[i * 3 + 1] = col.g * dim;
-      colors[i * 3 + 2] = col.b * dim;
-    }
-    const pointsGeo = new THREE.BufferGeometry();
-    pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    pointsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const points = new THREE.Points(
-      pointsGeo,
-      new THREE.PointsMaterial({ size: 0.034, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }),
-    );
-    group.add(points);
-
-    // --- ambient sparkle shell floating around the globe ---
-    const SPARKS = 340;
-    const sparkPos = new Float32Array(SPARKS * 3);
-    const sparkCol = new Float32Array(SPARKS * 3);
-    const sparkPalette = [new THREE.Color('#f59e0b'), new THREE.Color('#ff7a59'), new THREE.Color('#0d9488')];
-    for (let i = 0; i < SPARKS; i++) {
-      const v = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize()
-        .multiplyScalar(R * (1.55 + rand() * 0.85));
-      sparkPos[i * 3] = v.x; sparkPos[i * 3 + 1] = v.y; sparkPos[i * 3 + 2] = v.z;
-      const c = sparkPalette[i % 3];
-      const dim = 0.45 + rand() * 0.55;
-      sparkCol[i * 3] = c.r * dim; sparkCol[i * 3 + 1] = c.g * dim; sparkCol[i * 3 + 2] = c.b * dim;
-    }
-    const sparkGeo = new THREE.BufferGeometry();
-    sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
-    sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkCol, 3));
-    const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false }));
-    group.add(sparks);
-
-    // --- atmosphere halo (back-side fresnel-ish) ---
+    // --- atmosphere: fresnel glow ---
     const halo = new THREE.Mesh(
-      new THREE.SphereGeometry(R * 1.18, 32, 32),
-      new THREE.MeshBasicMaterial({ color: 0xffb020, transparent: true, opacity: 0.12, side: THREE.BackSide }),
+      new THREE.SphereGeometry(R * 1.16, 48, 48),
+      new THREE.ShaderMaterial({
+        vertexShader: `
+          varying vec3 vNormal;
+          void main() {
+            vNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }`,
+        fragmentShader: `
+          varying vec3 vNormal;
+          void main() {
+            float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.2);
+            gl_FragColor = vec4(0.35, 0.65, 0.85, 1.0) * intensity;
+          }`,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide,
+        transparent: true,
+        depthWrite: false,
+      }),
     );
     group.add(halo);
 
-    // --- orbiting rings ---
-    const rings: THREE.Mesh[] = [];
-    const ringDefs = [
-      { r: R * 1.45, color: 0x0d9488, tilt: [1.2, 0.4, 0] as const, tube: 0.006 },
-      { r: R * 1.62, color: 0xf59e0b, tilt: [0.4, 1.0, 0.6] as const, tube: 0.005 },
-      { r: R * 1.3, color: 0xff7a59, tilt: [1.9, -0.5, 0.8] as const, tube: 0.004 },
-    ];
-    for (const d of ringDefs) {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(d.r, d.tube, 8, 120),
-        new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0.75 }),
-      );
-      ring.rotation.set(d.tilt[0], d.tilt[1], d.tilt[2]);
-      group.add(ring);
-      rings.push(ring);
-      // satellite dot on ring
-      const sat = new THREE.Mesh(
-        new THREE.SphereGeometry(0.035, 12, 12),
-        new THREE.MeshBasicMaterial({ color: d.color }),
-      );
-      sat.position.set(d.r, 0, 0);
-      ring.add(sat);
-    }
+    // --- flight routes: great-circle arcs with planes ---
+    interface Flight { curve: THREE.Curve<THREE.Vector3>; plane: THREE.Group; speed: number; offset: number }
+    const flights: Flight[] = [];
+    const arcMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.7 });
+    const cityDotMat = new THREE.MeshBasicMaterial({ color: 0xff7a59 });
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-    const dir = new THREE.DirectionalLight(0xffffff, 1.6);
-    dir.position.set(3, 2, 4);
-    scene.add(dir);
+    ROUTES.forEach(([fromKey, toKey], i) => {
+      const a = CITIES[fromKey];
+      const b = CITIES[toKey];
+      const va = latLonToVec3(a.lat, a.lon, R);
+      const vb = latLonToVec3(b.lat, b.lon, R);
+      const angle = va.angleTo(vb);
+      const alt = 0.06 + angle * 0.16;
+
+      const pts: THREE.Vector3[] = [];
+      const qa = new THREE.Quaternion();
+      const qb = new THREE.Quaternion();
+      const up = new THREE.Vector3(0, 1, 0);
+      qa.setFromUnitVectors(up, va.clone().normalize());
+      qb.setFromUnitVectors(up, vb.clone().normalize());
+      for (let s = 0; s <= 48; s++) {
+        const t = s / 48;
+        const q = qa.clone().slerp(qb, t);
+        const dir = up.clone().applyQuaternion(q);
+        pts.push(dir.multiplyScalar(R * (1.015 + alt * Math.sin(Math.PI * t))));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(64)), arcMat);
+      group.add(line);
+
+      const plane = makePlane();
+      group.add(plane);
+      flights.push({ curve, plane, speed: 0.0055 + (i % 3) * 0.0016, offset: i * 0.37 });
+
+      for (const v of [va, vb]) {
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), cityDotMat);
+        dot.position.copy(v.clone().multiplyScalar(1.015));
+        group.add(dot);
+      }
+    });
+
+    // --- faint distant stars (static, not rotating with the globe) ---
+    const starCount = 220;
+    const starPos = new Float32Array(starCount * 3);
+    let s = 7;
+    const srand = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let i = 0; i < starCount; i++) {
+      const v = new THREE.Vector3(srand() * 2 - 1, srand() * 2 - 1, srand() * 2 - 1).normalize()
+        .multiplyScalar(7 + srand() * 4);
+      starPos[i * 3] = v.x; starPos[i * 3 + 1] = v.y; starPos[i * 3 + 2] = v.z;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 0.035, color: 0x9db8c8, transparent: true, opacity: 0.55, depthWrite: false }));
+    scene.add(stars);
 
     // pointer parallax
     let tx = 0, ty = 0;
@@ -167,16 +221,24 @@ export default function Globe3D({ className = '' }: { className?: string }) {
     };
     window.addEventListener('pointermove', onMove);
 
+    const tmpTarget = new THREE.Vector3();
     let raf = 0;
     let t = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (!reduced) t += 0.0035;
-      group.rotation.y = t + tx * 0.8;
+      group.rotation.y = t + 4.45 + tx * 0.8; // start facing Africa/Europe (texture-aligned)
       group.rotation.x = 0.28 + ty * 0.6;
-      rings.forEach((ring, i) => {
-        ring.rotation.z = t * (0.6 + i * 0.25);
-      });
+      clouds.rotation.y = t * 0.18;
+
+      for (const f of flights) {
+        const p = reduced ? f.offset : (t * f.speed * 60 + f.offset) % 1;
+        const pos = f.curve.getPointAt(p);
+        const ahead = f.curve.getPointAt(Math.min(1, p + 0.015));
+        f.plane.position.copy(pos);
+        tmpTarget.copy(ahead);
+        f.plane.lookAt(group.localToWorld(tmpTarget.clone()));
+      }
       renderer.render(scene, camera);
     };
     tick();
@@ -189,9 +251,9 @@ export default function Globe3D({ className = '' }: { className?: string }) {
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.geometry) m.geometry.dispose();
-        const mat = m.material as THREE.Material | THREE.Material[];
+        const mat = m.material as THREE.Material & { map?: THREE.Texture | null } | THREE.Material[] | undefined;
         if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
-        else if (mat) mat.dispose();
+        else if (mat) { if (mat.map) mat.map.dispose(); mat.dispose(); }
       });
       renderer.dispose();
     };
