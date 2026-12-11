@@ -32,7 +32,7 @@ export default function About() {
               <img src="https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Global business" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card" />
               <div className="glass absolute -bottom-6 left-6 rounded-3xl p-5 shadow-card">
                 <p className="font-display text-3xl font-extrabold text-deep"><Counter value={25} suffix="+" /></p>
-                <p className="text-xs font-bold uppercase tracking-widest text-brand-deep">Countries reached</p>
+                <p className="text-xs font-semibold text-brand-deep">Countries reached</p>
               </div>
             </div>
           </Reveal>
@@ -83,7 +83,7 @@ export default function About() {
             <Reveal key={s.label} delay={i * 0.06} y={18}>
               <div className="text-center">
                 <p className="font-display text-4xl font-extrabold text-deep"><Counter value={s.value} suffix={s.suffix} /></p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deep">{s.label}</p>
+                <p className="mt-2 text-xs font-semibold text-brand-deep">{s.label}</p>
               </div>
             </Reveal>
           ))}
@@ -125,7 +125,7 @@ export default function About() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {VALUES.map((v, i) => (
               <Reveal key={v.title} delay={(i % 3) * 0.07} y={26}>
-                <div className="group flex h-full gap-4 rounded-3xl glass p-6 transition hover:-translate-y-1">
+                <div className="group flex h-full gap-4 rounded-3xl border border-black/[0.07] bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card">
                   <Leaf className="mt-1 h-6 w-6 shrink-0 text-brand-deep transition-transform group-hover:rotate-12" />
                   <div>
                     <h3 className="font-display text-lg font-bold text-deep">{v.title}</h3>

@@ -57,7 +57,7 @@ export default function Contact() {
             </Reveal>
             <Reveal delay={0.08}>
               <a href={`mailto:${COMPANY.email}`} className="group block rounded-[1.75rem] glass p-7 transition hover:bg-white/[0.08]">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-glow transition-transform group-hover:-rotate-6">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow transition-transform group-hover:-rotate-6">
                   <Mail className="h-6 w-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-deep">Email us</h3>
@@ -139,21 +139,21 @@ export default function Contact() {
                 <form onSubmit={submit} className="space-y-4 p-8" noValidate>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="c-name" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Full name *</label>
+                      <label htmlFor="c-name" className="mb-1.5 block text-xs font-semibold text-slate-500">Full name *</label>
                       <input id="c-name" value={form.name} onChange={set('name')} placeholder="Your name" className={inputCls} />
                     </div>
                     <div>
-                      <label htmlFor="c-email" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Email *</label>
+                      <label htmlFor="c-email" className="mb-1.5 block text-xs font-semibold text-slate-500">Email *</label>
                       <input id="c-email" type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" className={inputCls} />
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="c-phone" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Phone (optional)</label>
+                      <label htmlFor="c-phone" className="mb-1.5 block text-xs font-semibold text-slate-500">Phone (optional)</label>
                       <input id="c-phone" value={form.phone} onChange={set('phone')} placeholder="+234 …" className={inputCls} />
                     </div>
                     <div>
-                      <label htmlFor="c-service" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Service of interest</label>
+                      <label htmlFor="c-service" className="mb-1.5 block text-xs font-semibold text-slate-500">Service of interest</label>
                       <select id="c-service" value={form.service} onChange={set('service')} className={`${inputCls} appearance-none [&>option]:text-navy-950`}>
                         <option value="">Select a service…</option>
                         {SERVICES.map((s) => (
@@ -165,11 +165,11 @@ export default function Contact() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="c-subject" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Subject</label>
+                    <label htmlFor="c-subject" className="mb-1.5 block text-xs font-semibold text-slate-500">Subject</label>
                     <input id="c-subject" value={form.subject} onChange={set('subject')} placeholder="How can we help?" className={inputCls} />
                   </div>
                   <div>
-                    <label htmlFor="c-message" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Message *</label>
+                    <label htmlFor="c-message" className="mb-1.5 block text-xs font-semibold text-slate-500">Message *</label>
                     <textarea id="c-message" rows={5} value={form.message} onChange={set('message')} placeholder="Tell us about your plans, questions or goals…" className={`${inputCls} resize-none`} />
                   </div>
                   {error && <p className="rounded-2xl bg-red-500/15 px-4 py-3 text-sm font-semibold text-red-300">{error}</p>}

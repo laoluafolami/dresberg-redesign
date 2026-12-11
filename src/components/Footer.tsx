@@ -62,7 +62,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <nav className="lg:col-span-2" aria-label="Quick links">
-            <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white">Explore</h3>
+            <h3 className="font-display text-sm font-semibold text-white">Explore</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {[
                 ['/', 'Home'],
@@ -84,14 +84,14 @@ export default function Footer() {
 
           {/* Services */}
           <nav className="lg:col-span-3" aria-label="Services">
-            <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white">Services</h3>
+            <h3 className="font-display text-sm font-semibold text-white">Services</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <Link to={`/services#${s.id}`} className="text-slate-300 transition hover:text-sun">
                     {s.title}
                     {s.status === 'coming-soon' && (
-                      <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gold">
+                      <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-gold">
                         Soon
                       </span>
                     )}
@@ -112,7 +112,7 @@ export default function Footer() {
 
           {/* Contact + newsletter */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white">Get in touch</h3>
+            <h3 className="font-display text-sm font-semibold text-white">Get in touch</h3>
             <ul className="mt-5 space-y-3.5 text-sm text-slate-300">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
@@ -141,7 +141,7 @@ export default function Footer() {
                 if (email.trim()) setSubscribed(true);
               }}
             >
-              <label htmlFor="footer-newsletter" className="text-xs font-bold uppercase tracking-widest text-slate-400">
+              <label htmlFor="footer-newsletter" className="text-xs font-semibold text-slate-400">
                 Global opportunities, monthly
               </label>
               {subscribed ? (

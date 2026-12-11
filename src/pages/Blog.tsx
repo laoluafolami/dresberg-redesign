@@ -20,7 +20,7 @@ function PostCard({ post, large = false }: { post: Post; large?: boolean }) {
         <div className={`relative overflow-hidden ${large ? 'h-72 sm:h-80' : 'h-52'}`}>
           <img src={post.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-900/95 via-transparent to-transparent" aria-hidden />
-          <span className="absolute left-5 top-5 rounded-full bg-sun/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-deep">
+          <span className="absolute left-5 top-5 rounded-full bg-sun/95 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-deep">
             {post.category}
           </span>
         </div>

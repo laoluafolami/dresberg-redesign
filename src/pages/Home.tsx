@@ -68,9 +68,9 @@ export default function Home() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE }}
-              className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-deep"
+              className="text-sm font-semibold text-brand-deep"
             >
-              <Sparkles className="h-3.5 w-3.5" /> Dresberg Global Limited · Est. Abuja, Nigeria
+              Dresberg Global Limited, Abuja, Nigeria
             </motion.span>
 
             <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] text-deep sm:text-6xl lg:text-[4.2rem]">
@@ -201,7 +201,7 @@ export default function Home() {
               key={img.title}
               onClick={() => setActiveImg(i)}
               aria-label={`Show ${img.title}`}
-              className={`h-1.5 rounded-full transition-all duration-500 ${i === activeImg ? 'w-10 bg-coral' : 'w-4 bg-deep/20 hover:bg-deep/40'}`}
+              className={`h-2.5 w-2.5 rounded-full transition-[transform,background-color] duration-300 ${i === activeImg ? 'scale-150 bg-coral' : 'bg-deep/25 hover:bg-deep/45'}`}
             />
           ))}
         </div>
@@ -233,7 +233,7 @@ export default function Home() {
                         <Icon className="h-6 w-6" />
                       </span>
                       {service.status === 'coming-soon' && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-deep px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-cream">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-deep px-3 py-1.5 text-[10px] font-semibold text-cream">
                           <Clock3 className="h-3 w-3 text-sun" /> Coming soon
                         </span>
                       )}
@@ -263,10 +263,10 @@ export default function Home() {
           {STATS.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.07} y={20}>
               <div className="text-center">
-                <p className="font-display text-4xl font-extrabold text-deep sm:text-5xl">
+                <p className="whitespace-nowrap font-display text-4xl font-extrabold text-deep sm:text-5xl">
                   <Counter value={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deep">{stat.label}</p>
+                <p className="mt-2 text-xs font-semibold text-brand-deep">{stat.label}</p>
               </div>
             </Reveal>
           ))}
@@ -305,7 +305,7 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4">
               {VALUES.map((v, i) => (
                 <Reveal key={v.title} delay={(i % 2) * 0.08 + Math.floor(i / 2) * 0.05} y={28}>
-                  <div className={`group h-full rounded-3xl border border-black/[0.07] p-6 transition-all duration-300 hover:-translate-y-1 ${i % 2 === 0 ? 'bg-white' : 'bg-gradient-to-br from-brand/15 to-sun-deep/15'}`}>
+                  <div className="group h-full rounded-3xl border border-black/[0.07] bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card">
                     <Leaf className="h-6 w-6 text-brand-deep transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                     <h3 className="mt-4 font-display text-lg font-bold text-deep">{v.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{v.description}</p>
@@ -335,7 +335,7 @@ export default function Home() {
                   <div className="relative h-48 overflow-hidden">
                     <img src={post.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" aria-hidden />
-                    <span className="absolute left-4 top-4 rounded-full bg-sun/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-deep">{post.category}</span>
+                    <span className="absolute left-4 top-4 rounded-full bg-sun/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-deep">{post.category}</span>
                   </div>
                   <div className="p-6">
                     <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">{post.date} · {post.readTime}</p>

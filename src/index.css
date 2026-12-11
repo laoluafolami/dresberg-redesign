@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; }
+html { overflow-x: clip; }
+:focus-visible { outline: 2px solid #e85d3d; outline-offset: 3px; border-radius: 4px; }
+
 body { font-family: 'Inter', system-ui, sans-serif; background: #fff9f0; color: #3e4a4a; overflow-x: hidden; }
 h1, h2, h3, h4, h5, h6 { font-family: 'Sora', system-ui, sans-serif; }
 ::selection { background: #ff7a59; color: #ffffff; }

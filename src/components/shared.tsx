@@ -18,13 +18,10 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${centered ? 'mx-auto text-center' : ''}`}>
       <Reveal>
-        <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-coral-deep">
-          <span className="h-px w-9 bg-coral" aria-hidden />
-          {eyebrow}
-        </span>
+        <span className="text-sm font-semibold text-coral-deep">{eyebrow}</span>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-deep sm:text-4xl lg:text-5xl">
+        <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-deep sm:text-4xl lg:text-5xl">
           {title}
         </h2>
       </Reveal>
@@ -61,16 +58,16 @@ export function PageHero({
         transition={{ duration: 1.6, ease: EASE }}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-cream/90 via-cream/70 to-ink" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-b from-cream/85 via-cream/40 to-ink" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-r from-cream/60 via-cream/20 to-transparent" aria-hidden />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,176,32,0.28),transparent_55%)]" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.span
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-coral-deep"
+          className="text-sm font-semibold text-coral-deep"
         >
-          <span className="h-px w-9 bg-coral" aria-hidden />
           {eyebrow}
         </motion.span>
         <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] text-deep sm:text-5xl lg:text-6xl">
@@ -106,7 +103,7 @@ export function Marquee({ items }: { items: string[] }) {
     <div className="relative overflow-hidden border-y border-black/[0.07] bg-white/60 py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" aria-hidden>
       <div className="flex w-max animate-marquee gap-10 pr-10">
         {row.map((item, i) => (
-          <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.2em] text-slate-600">
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-sm font-semibold text-slate-600">
             {item}
             <span className="h-1.5 w-1.5 rotate-45 bg-coral" />
           </span>

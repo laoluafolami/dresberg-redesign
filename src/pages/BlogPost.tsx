@@ -49,7 +49,7 @@ export default function BlogPost() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
-            className="mt-8 inline-block rounded-full bg-sun/95 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-deep"
+            className="mt-8 inline-block rounded-full bg-sun/95 px-4 py-1.5 text-[11px] font-semibold text-deep"
           >
             {post.category}
           </motion.span>

@@ -39,7 +39,7 @@ function JobCard({ job, index }: { job: Job; index: number }) {
               transition={{ duration: 0.4, ease: EASE }}
               className="overflow-hidden"
             >
-              <h4 className="mt-5 text-xs font-bold uppercase tracking-widest text-brand-deep">Requirements</h4>
+              <h4 className="mt-5 text-xs font-semibold text-brand-deep">Requirements</h4>
               <ul className="mt-3 space-y-2">
                 {job.requirements.map((r) => (
                   <li key={r} className="flex items-start gap-2.5 text-sm text-slate-600">
@@ -212,21 +212,21 @@ export default function Careers() {
                 <form onSubmit={submit} className="space-y-4 p-8" noValidate>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="job-name" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Full name *</label>
+                      <label htmlFor="job-name" className="mb-1.5 block text-xs font-semibold text-slate-500">Full name *</label>
                       <input id="job-name" value={form.name} onChange={set('name')} placeholder="Adaeze Okafor" className={inputCls} />
                     </div>
                     <div>
-                      <label htmlFor="job-email" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Email *</label>
+                      <label htmlFor="job-email" className="mb-1.5 block text-xs font-semibold text-slate-500">Email *</label>
                       <input id="job-email" type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" className={inputCls} />
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="job-phone" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Phone</label>
+                      <label htmlFor="job-phone" className="mb-1.5 block text-xs font-semibold text-slate-500">Phone</label>
                       <input id="job-phone" value={form.phone} onChange={set('phone')} placeholder="+234 …" className={inputCls} />
                     </div>
                     <div>
-                      <label htmlFor="job-position" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Position *</label>
+                      <label htmlFor="job-position" className="mb-1.5 block text-xs font-semibold text-slate-500">Position *</label>
                       <select id="job-position" value={form.position} onChange={set('position')} className={`${inputCls} appearance-none [&>option]:text-navy-950`}>
                         <option value="">Select a role…</option>
                         {JOBS.map((j) => (
@@ -237,15 +237,15 @@ export default function Careers() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="job-experience" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Years of experience</label>
+                    <label htmlFor="job-experience" className="mb-1.5 block text-xs font-semibold text-slate-500">Years of experience</label>
                     <input id="job-experience" value={form.experience} onChange={set('experience')} placeholder="e.g. 3 years in travel consulting" className={inputCls} />
                   </div>
                   <div>
-                    <label htmlFor="job-cover" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Cover letter</label>
+                    <label htmlFor="job-cover" className="mb-1.5 block text-xs font-semibold text-slate-500">Cover letter</label>
                     <textarea id="job-cover" rows={4} value={form.coverLetter} onChange={set('coverLetter')} placeholder="Why Dresberg? Why you?" className={`${inputCls} resize-none`} />
                   </div>
                   <div>
-                    <label htmlFor="job-resume" className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-slate-500">Resume link (Google Drive / PDF URL)</label>
+                    <label htmlFor="job-resume" className="mb-1.5 block text-xs font-semibold text-slate-500">Resume link (Google Drive / PDF URL)</label>
                     <input id="job-resume" value={form.resume} onChange={set('resume')} placeholder="https://…" className={inputCls} />
                   </div>
                   {error && <p className="rounded-2xl bg-red-500/15 px-4 py-3 text-sm font-semibold text-red-300">{error}</p>}

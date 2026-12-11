@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { ChatWidget } from './components/shared';
@@ -42,6 +42,7 @@ function PageFallback() {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-svh overflow-x-clip bg-ink font-sans text-slate-700 antialiased selection:bg-coral selection:text-white">
       <ScrollToTop />
       <Header />
@@ -66,5 +67,6 @@ export default function App() {
       <Footer />
       <ChatWidget />
     </div>
+    </MotionConfig>
   );
 }

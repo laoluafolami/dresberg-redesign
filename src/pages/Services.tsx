@@ -21,7 +21,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         <img src={service.image} alt={service.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" aria-hidden />
         <div className={`absolute inset-0 bg-gradient-to-br ${service.accent} opacity-10 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-20`} aria-hidden />
-        <span className={`absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest shadow-lg ${active ? 'bg-brand text-white' : 'bg-deep text-cream'}`}>
+        <span className={`absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold shadow-lg ${active ? 'bg-brand text-white' : 'bg-deep text-cream'}`}>
           {active ? <><CheckCircle2 className="h-3.5 w-3.5" /> Available now</> : <><Clock3 className="h-3.5 w-3.5" /> Coming soon</>}
         </span>
         <span className="absolute bottom-4 right-5 font-display text-5xl font-extrabold text-deep/15">
