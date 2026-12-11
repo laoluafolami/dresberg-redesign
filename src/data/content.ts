@@ -230,4 +230,8 @@ export const HERO_IMAGES = [
   { url: 'https://images.pexels.com/photos/1089306/pexels-photo-1089306.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Nature, Unfiltered' },
   { url: 'https://images.pexels.com/photos/3152124/pexels-photo-3152124.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Discover Iconic Places' },
   { url: 'https://images.pexels.com/photos/2422347/pexels-photo-2422347.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Your Next Journey Starts Here' },
+  { url: 'https://images.pexels.com/photos/1805164/pexels-photo-1805164.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Paris & Beyond' },
+  { url: 'https://images.pexels.com/photos/1570816/pexels-photo-1570816.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Scenic Rail Journeys' },
+  { url: 'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Dubai & the Emirates' },
+  { url: 'https://images.pexels.com/photos/2265876/pexels-photo-2265876.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Your Gateway to the World' },
 ];
