@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, CalendarCheck, Camera, ChevronDown, Compass,
   Heart, MapPin, MessagesSquare, Mountain, ShieldCheck, Umbrella, Users,
@@ -16,10 +16,10 @@ const wa = (msg: string) => `${COMPANY.whatsapp}?text=${encodeURIComponent(msg)}
 const DESTINATIONS = [
   { name: 'Kenya', region: 'Masai Mara & Nairobi', days: '5–7 days', image: 3601426, blurb: 'Game drives across the Mara at golden hour, with Nairobi’s skyline as your bookends.' },
   { name: 'Zanzibar', region: 'Tanzanian coast', days: '4–6 days', image: 457882, blurb: 'White-sand beaches, dhow sails at dusk and slow island days in Stone Town’s shadow.' },
-  { name: 'Egypt', region: 'Cairo, Giza & the Nile', days: '5–8 days', image: 1287460, blurb: 'Stand before the pyramids at first light, then drift the Nile past ancient temples.' },
-  { name: 'Cape Town', region: 'Western Cape, South Africa', days: '4–7 days', image: 259447, blurb: 'Table Mountain mornings, wineland afternoons and penguins at Boulders Beach.' },
-  { name: 'Dubai', region: 'United Arab Emirates', days: '3–5 days', image: 3787839, blurb: 'Record-breaking towers, desert safaris and souks — the city break that does everything.' },
-  { name: 'Türkiye', region: 'Istanbul & Cappadocia', days: '6–9 days', image: 221457, blurb: 'Sunrise balloons over fairy chimneys and two continents in a single Istanbul afternoon.' },
+  { name: 'Egypt', region: 'Cairo, Giza & the Nile', days: '5–8 days', image: 1059349, blurb: 'Stand before the pyramids at first light, then drift the Nile past ancient temples.' },
+  { name: 'Cape Town', region: 'Western Cape, South Africa', days: '4–7 days', image: 3225538, blurb: 'Table Mountain mornings, wineland afternoons and penguins at Boulders Beach.' },
+  { name: 'Dubai', region: 'United Arab Emirates', days: '3–5 days', image: 1526493, blurb: 'Record-breaking towers, desert safaris and souks — the city break that does everything.' },
+  { name: 'Türkiye', region: 'Istanbul & Cappadocia', days: '6–9 days', image: 1805139, blurb: 'Sunrise balloons over fairy chimneys and two continents in a single Istanbul afternoon.' },
 ];
 
 const EXPERIENCES = [
@@ -43,27 +43,55 @@ const FAQS = [
   { q: 'Do you arrange group and corporate trips?', a: 'We do — family reunions, faith groups, school tours and company retreats. Share your group size in the booking bar above and we’ll build around it.' },
 ];
 
+const HERO_SLIDES = [
+  { image: 3601426, caption: 'Kenya', sub: 'Masai Mara & Nairobi', alt: 'Elephants grazing before Mount Kilimanjaro at sunset' },
+  { image: 247502, caption: 'African Safari', sub: 'Big cats, up close', alt: 'A lion resting in golden grassland' },
+  { image: 457882, caption: 'Zanzibar', sub: 'Tanzanian coast', alt: 'Turquoise lagoon and white-sand beach in Zanzibar' },
+  { image: 1805139, caption: 'Türkiye', sub: 'Cappadocia balloon sunrise', alt: 'Hot-air balloons drifting over Cappadocia fairy chimneys at sunrise' },
+  { image: 3225538, caption: 'Cape Town', sub: 'Table Mountain by cable car', alt: 'Cable car ascending a green mountainside towards Table Mountain' },
+  { image: 1526493, caption: 'Dubai', sub: 'A modern skyline', alt: 'Glass towers of Dubai rising against a blue sky' },
+];
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export default function Tourism() {
   const [where, setWhere] = useState(DESTINATIONS[0].name);
   const [month, setMonth] = useState('June');
   const [travellers, setTravellers] = useState('2 travellers');
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (heroPaused || reduceMotion) return;
+    const id = setTimeout(() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length), 6000);
+    return () => clearTimeout(id);
+  }, [heroIdx, heroPaused, reduceMotion]);
+
+  const hero = HERO_SLIDES[heroIdx];
 
   const bookMsg = `Hello Dresberg, I'd like to book a trip to ${where} in ${month} for ${travellers}. Please share the itinerary and price.`;
 
   return (
     <main>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-deep text-white">
-        <motion.img
-          src={img(247502, 1920)}
-          alt="Elephants crossing golden grassland at sunset"
-          className="absolute inset-0 h-full w-full object-cover"
-          initial={{ scale: 1.12 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.4, ease: EASE }}
-        />
+      <section
+        className="relative overflow-hidden bg-deep text-white"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+      >
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={hero.image}
+            src={img(hero.image, 1920)}
+            alt={hero.alt}
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1.12 }}
+            exit={{ opacity: 0 }}
+            transition={{ opacity: { duration: 1.1, ease: EASE }, scale: { duration: 7, ease: 'linear' } }}
+          />
+        </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/35 to-deep/20" aria-hidden />
         <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-end px-4 pb-14 pt-36 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.15 }} className="max-w-3xl">
@@ -113,6 +141,36 @@ export default function Tourism() {
               Book now <ArrowUpRight className="h-4 w-4" />
             </button>
           </motion.form>
+
+          {/* Rotating hero caption + slide controls */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={hero.image}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="text-sm text-white/85"
+                aria-live="polite"
+              >
+                <span className="font-display text-base font-bold text-white">{hero.caption}</span>
+                <span className="mx-2 text-white/50" aria-hidden>·</span>
+                {hero.sub}
+              </motion.p>
+            </AnimatePresence>
+            <div className="flex items-center gap-2">
+              {HERO_SLIDES.map((slide, i) => (
+                <button
+                  key={slide.image}
+                  onClick={() => setHeroIdx(i)}
+                  aria-label={`Show ${slide.caption} photo`}
+                  aria-current={i === heroIdx}
+                  className={`h-2 rounded-full backdrop-blur transition-all duration-500 ${i === heroIdx ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
