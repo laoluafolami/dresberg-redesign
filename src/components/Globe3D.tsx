@@ -37,29 +37,81 @@ function latLonToVec3(lat: number, lon: number, r: number): THREE.Vector3 {
   );
 }
 
+/** A recognisable little airliner: lathe fuselage with nose/tail cone, swept
+ *  extruded wings + winglets, under-wing engines, tailplane and teal fin,
+ *  cockpit glass and a cabin-window line. Nose faces +Z (lookAt direction). */
 function makePlane(): THREE.Group {
   const g = new THREE.Group();
-  const body = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const accent = new THREE.MeshBasicMaterial({ color: 0xff7a59 });
+  const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.25, emissive: 0x555f66 });
+  const grey = new THREE.MeshStandardMaterial({ color: 0xcfe0ea, roughness: 0.45, metalness: 0.2 });
+  const teal = new THREE.MeshStandardMaterial({ color: 0x0e7c86, roughness: 0.4, metalness: 0.2 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x16303c, roughness: 0.2, metalness: 0.4 });
 
-  const fuselage = new THREE.Mesh(new THREE.CapsuleGeometry(0.017, 0.075, 3, 8), body);
-  fuselage.rotation.x = Math.PI / 2; // capsule axis -> Z, nose toward +Z
+  // fuselage — lathe profile (nose at +Y), rotated so the nose points +Z
+  const profile: [number, number][] = [
+    [0.001, 1.18], [0.055, 1.1], [0.1, 0.92], [0.135, 0.62], [0.148, 0.2],
+    [0.148, -0.45], [0.125, -0.8], [0.085, -1.05], [0.035, -1.2], [0.001, -1.26],
+  ];
+  const fuselage = new THREE.Mesh(
+    new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 24),
+    white,
+  );
+  fuselage.rotation.x = Math.PI / 2;
   g.add(fuselage);
 
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.035, 10), accent);
-  nose.rotation.x = Math.PI / 2;
-  nose.position.z = 0.065;
-  g.add(nose);
+  // cockpit glass
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), dark);
+  glass.position.set(0, 0.062, 0.88);
+  glass.scale.set(0.75, 0.45, 1.1);
+  g.add(glass);
 
-  const wings = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.005, 0.03), body);
-  wings.position.set(0, 0, -0.005);
-  g.add(wings);
+  // cabin window lines
+  for (const s of [-1, 1]) {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.03, 1.15), dark);
+    strip.position.set(s * 0.146, 0.045, -0.08);
+    g.add(strip);
+  }
 
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.005, 0.018), accent);
-  tail.position.set(0, 0.012, -0.055);
-  g.add(tail);
+  // swept main wing (extruded planform; shape Y maps to -Z after rotation)
+  const ws = new THREE.Shape();
+  ws.moveTo(0.1, -0.18); ws.lineTo(1.02, 0.32); ws.lineTo(1.02, 0.5); ws.lineTo(0.1, 0.42); ws.closePath();
+  const wingGeo = new THREE.ExtrudeGeometry(ws, { depth: 0.028, bevelEnabled: false });
+  wingGeo.rotateX(-Math.PI / 2);
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(wingGeo, grey);
+    wing.scale.x = s;
+    wing.position.y = -0.055;
+    g.add(wing);
+    // winglet
+    const winglet = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.17, 0.12), teal);
+    winglet.position.set(s * 1.0, 0.03, -0.42);
+    winglet.rotation.z = -s * 0.35;
+    g.add(winglet);
+    // engine nacelle + dark intake + pylon
+    const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.055, 0.3, 16), white);
+    engine.rotation.x = Math.PI / 2;
+    engine.position.set(s * 0.46, -0.11, 0.02);
+    g.add(engine);
+    const intake = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), dark);
+    intake.position.set(s * 0.46, -0.11, 0.175);
+    g.add(intake);
+    const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.09, 0.14), grey);
+    pylon.position.set(s * 0.46, -0.03, -0.02);
+    g.add(pylon);
+    // tailplane (scaled wing planform at the tail)
+    const tailplane = new THREE.Mesh(wingGeo, grey);
+    tailplane.scale.set(s * 0.55, 1, 0.55);
+    tailplane.position.set(0, 0.055, -0.82);
+    g.add(tailplane);
+  }
 
-  g.scale.setScalar(2.1);
+  // vertical fin, swept back, in brand teal
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.44, 0.52), teal);
+  fin.position.set(0, 0.26, -1.0);
+  fin.rotation.x = -0.38;
+  g.add(fin);
+
+  g.scale.setScalar(0.14);
   return g;
 }
 
@@ -158,8 +210,25 @@ export default function Globe3D({ className = '' }: { className?: string }) {
     group.add(halo);
 
     // --- flight routes: great-circle arcs with planes ---
-    interface Flight { curve: THREE.Curve<THREE.Vector3>; plane: THREE.Group; speed: number; offset: number }
+    interface Flight {
+      curve: THREE.Curve<THREE.Vector3>; plane: THREE.Group; speed: number; offset: number;
+      trail: THREE.Line; trailPos: Float32Array;
+    }
     const flights: Flight[] = [];
+    const TRAIL_N = 18;
+    const trailMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uColor: { value: new THREE.Color(0xffb37a) } },
+      vertexShader: `
+        attribute float aT;
+        varying float vT;
+        void main() { vT = aT; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `
+        uniform vec3 uColor;
+        varying float vT;
+        void main() { gl_FragColor = vec4(uColor, pow(1.0 - vT, 1.8) * 0.8); }`,
+    });
     const arcMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.7 });
     const cityDotMat = new THREE.MeshBasicMaterial({ color: 0xff7a59 });
 
@@ -189,7 +258,18 @@ export default function Globe3D({ className = '' }: { className?: string }) {
 
       const plane = makePlane();
       group.add(plane);
-      flights.push({ curve, plane, speed: 0.0055 + (i % 3) * 0.0016, offset: i * 0.37 });
+
+      const trailPos = new Float32Array(TRAIL_N * 3);
+      const trailGeo = new THREE.BufferGeometry();
+      trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+      const aT = new Float32Array(TRAIL_N);
+      for (let k = 0; k < TRAIL_N; k++) aT[k] = k / (TRAIL_N - 1);
+      trailGeo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+      const trail = new THREE.Line(trailGeo, trailMat);
+      trail.frustumCulled = false;
+      group.add(trail);
+
+      flights.push({ curve, plane, speed: 0.0055 + (i % 3) * 0.0016, offset: i * 0.37, trail, trailPos });
 
       for (const v of [va, vb]) {
         const dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), cityDotMat);
@@ -238,6 +318,15 @@ export default function Globe3D({ className = '' }: { className?: string }) {
         f.plane.position.copy(pos);
         tmpTarget.copy(ahead);
         f.plane.lookAt(group.localToWorld(tmpTarget.clone()));
+
+        // contrail: last ~1/12 of the arc behind the plane, fading out
+        for (let k = 0; k < TRAIL_N; k++) {
+          const back = Math.max(0, p - (k / (TRAIL_N - 1)) * 0.09);
+          const tp = f.curve.getPointAt(back);
+          tp.multiplyScalar(1.002);
+          f.trailPos[k * 3] = tp.x; f.trailPos[k * 3 + 1] = tp.y; f.trailPos[k * 3 + 2] = tp.z;
+        }
+        (f.trail.geometry as THREE.BufferGeometry).attributes.position.needsUpdate = true;
       }
       renderer.render(scene, camera);
     };
