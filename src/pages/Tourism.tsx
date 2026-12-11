@@ -289,29 +289,46 @@ export default function Tourism() {
               { icon: Compass, title: 'We craft & book it', text: 'Your consultant draws the route and handles visas, flights and stays, then sends one clear itinerary and price.' },
               { icon: MessagesSquare, title: 'Travel, supported', text: 'One contact from first call to final touchdown, with help on the road if plans shift. You just enjoy the trip.' },
             ].map((step, i) => (
-              <Reveal key={step.title} delay={i * 0.08}>
-                <div className="h-full rounded-[1.5rem] border border-black/[0.07] bg-white p-7 shadow-card">
-                  <step.icon className="h-7 w-7 text-coral-deep" />
-                  <h3 className="mt-4 font-display text-xl font-bold text-deep">{step.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate-600">{step.text}</p>
+              <Reveal key={step.title} delay={i * 0.08} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-[1.75rem] border border-black/[0.06] bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-coral/30 hover:shadow-glow sm:p-8">
+                  <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 font-display text-[5.5rem] font-extrabold leading-none text-deep/[0.06] transition-colors duration-500 group-hover:text-coral/15">0{i + 1}</span>
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+                    <step.icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="relative mt-5 font-display text-[1.35rem] font-bold text-deep">{step.title}</h3>
+                  <p className="relative mt-2.5 text-[15px] leading-relaxed text-slate-600">{step.text}</p>
                 </div>
               </Reveal>
             ))}
           </div>
 
           <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-            <Reveal>
-              <p className="text-sm font-semibold text-coral-deep">Why Dresberg</p>
-              <h2 className="mt-3 font-display text-4xl font-extrabold text-deep">Travel with a team, not a call centre</h2>
-              <p className="mt-4 leading-relaxed text-slate-600">Tourism sits inside Travel & Global Mobility — one of our live divisions — so the people planning your holiday are the same people who handle visas and study placements every day.</p>
+            <Reveal className="h-full">
+              <div className="lg:sticky lg:top-28">
+                <p className="text-sm font-semibold text-coral-deep">Why Dresberg</p>
+                <h2 className="mt-3 font-display text-4xl font-extrabold text-deep">Travel with a team, not a call centre</h2>
+                <p className="mt-4 leading-relaxed text-slate-600">Tourism sits inside Travel & Global Mobility — one of our live divisions — so the people planning your holiday are the same people who handle visas and study placements every day.</p>
+                <div className="mt-8 rounded-[1.5rem] border border-black/[0.06] bg-white p-6 shadow-card">
+                  <p className="font-display text-lg font-bold text-deep">Talk it through first — no commitment</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">A two-minute call is often enough to price a trip properly, dates, visas and all.</p>
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <a href={wa('Hello Dresberg, I would like to talk through a trip before booking.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
+                      Chat with a consultant <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                    <a href={`tel:${COMPANY.phoneHref.replace('tel:', '')}`} className="text-sm font-bold text-brand-deep hover:text-coral-deep">{COMPANY.phoneDisplay}</a>
+                  </div>
+                </div>
+              </div>
             </Reveal>
             <div className="grid gap-6 sm:grid-cols-2">
               {WHY.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.06}>
-                  <div className="h-full rounded-[1.5rem] border border-black/[0.07] bg-white p-6 shadow-card">
-                    <w.icon className="h-6 w-6 text-brand-deep" />
-                    <h3 className="mt-3 font-display text-lg font-bold text-deep">{w.title}</h3>
-                    <p className="mt-2 leading-relaxed text-slate-600">{w.text}</p>
+                <Reveal key={w.title} delay={i * 0.06} className="h-full">
+                  <div className="group h-full rounded-[1.5rem] border border-black/[0.06] bg-white p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-brand-deep/30 sm:p-7">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-deep/10 text-brand-deep transition-all duration-500 group-hover:bg-brand-deep group-hover:text-white">
+                      <w.icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-4 font-display text-lg font-bold text-deep">{w.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.text}</p>
                   </div>
                 </Reveal>
               ))}
