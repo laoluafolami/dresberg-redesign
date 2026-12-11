@@ -64,7 +64,7 @@ export default function Blog() {
         eyebrow="Insights & journal"
         title="Stories from the global frontier"
         lead="Practical guidance on mobility, study, tourism and trade — written by the Dresberg team, for the journeys you're planning."
-        image="https://images.pexels.com/photos/261763/pexels-photo-261763.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        image="https://images.pexels.com/photos/1181676/pexels-photo-1181676.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
       <section className="relative py-16 sm:py-24">
