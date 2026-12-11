@@ -225,4 +225,9 @@ export const HERO_IMAGES = [
   { url: 'https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Education & Development' },
   { url: 'https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'International Business' },
   { url: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Global Opportunities' },
+  { url: 'https://images.pexels.com/photos/2013153/pexels-photo-2013153.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Journeys Beyond Borders' },
+  { url: 'https://images.pexels.com/photos/672532/pexels-photo-672532.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Travel & Tourism, Worldwide' },
+  { url: 'https://images.pexels.com/photos/1089306/pexels-photo-1089306.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Nature, Unfiltered' },
+  { url: 'https://images.pexels.com/photos/3152124/pexels-photo-3152124.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Discover Iconic Places' },
+  { url: 'https://images.pexels.com/photos/2422347/pexels-photo-2422347.jpeg?auto=compress&cs=tinysrgb&w=1920', title: 'Your Next Journey Starts Here' },
 ];
