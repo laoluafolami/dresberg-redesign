@@ -67,6 +67,10 @@ export default function Tourism() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    HERO_SLIDES.forEach((s) => { const im = new Image(); im.src = img(s.image, 1920); });
+  }, []);
+
+  useEffect(() => {
     if (heroPaused || reduceMotion) return;
     const id = setTimeout(() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length), 6000);
     return () => clearTimeout(id);
@@ -79,11 +83,7 @@ export default function Tourism() {
   return (
     <main>
       {/* Hero */}
-      <section
-        className="relative overflow-hidden bg-deep text-white"
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-      >
+      <section className="relative overflow-hidden bg-deep text-white">
         <AnimatePresence initial={false}>
           <motion.img
             key={hero.image}
@@ -147,7 +147,13 @@ export default function Tourism() {
           </motion.form>
 
           {/* Rotating hero caption + slide controls */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div
+            className="mt-5 flex flex-wrap items-center justify-between gap-3"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+            onFocus={() => setHeroPaused(true)}
+            onBlur={() => setHeroPaused(false)}
+          >
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={hero.image}
