@@ -1,0 +1,146 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { COMPANY, NAV_LINKS } from '../data/content';
+
+export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  return (
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled ? 'bg-navy-950/85 shadow-card backdrop-blur-xl' : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="group flex items-center gap-3" aria-label="Dresberg Global home">
+          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-bright via-sky-500 to-indigo-600 shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+            <img src="/Dresberg.png" alt="" className="h-8 w-8 object-contain" />
+          </span>
+          <span className="leading-tight">
+            <span className="block font-display text-lg font-bold tracking-tight text-white">
+              DRES<span className="text-brand-bright">BERG</span>
+            </span>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
+              Global Limited
+            </span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                `relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-white/10 ring-1 ring-white/20"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <a
+            href={COMPANY.phoneHref}
+            className="hidden items-center gap-2 text-sm font-semibold text-slate-200 transition hover:text-brand-bright md:flex"
+          >
+            <Phone className="h-4 w-4 text-brand-bright" /> {COMPANY.phoneDisplay}
+          </a>
+          <a
+            href={COMPANY.selar}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full bg-gradient-to-r from-brand to-sky-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 sm:inline-flex"
+          >
+            Book Consultation
+          </a>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-11 w-11 place-items-center rounded-full glass text-white lg:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden bg-navy-950/95 backdrop-blur-xl lg:hidden"
+            aria-label="Mobile"
+          >
+            <div className="space-y-1 px-4 pb-6 pt-2">
+              {NAV_LINKS.map((link, i) => (
+                <motion.div
+                  key={link.to}
+                  initial={{ opacity: 0, x: -18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 * i, duration: 0.3 }}
+                >
+                  <NavLink
+                    to={link.to}
+                    className={({ isActive }) =>
+                      `block rounded-xl px-4 py-3 font-display text-lg font-semibold ${
+                        isActive ? 'bg-white/10 text-brand-bright' : 'text-white hover:bg-white/5'
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                </motion.div>
+              ))}
+              <a
+                href={COMPANY.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-sky-600 px-4 py-3.5 font-bold text-white"
+              >
+                <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
+              </a>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}
