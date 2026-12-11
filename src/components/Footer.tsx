@@ -19,18 +19,18 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-navy-900">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-coral/25 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-bright via-sky-500 to-indigo-600 shadow-glow">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral via-sun to-brand shadow-glow">
                 <img src="/Dresberg.png" alt="Dresberg logo" className="h-9 w-9 object-contain" />
               </span>
               <span className="leading-tight">
                 <span className="block font-display text-xl font-bold text-white">
-                  DRES<span className="text-brand-bright">BERG</span>
+                  DRES<span className="text-sun">BERG</span>
                 </span>
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
                   Global Limited
@@ -51,7 +51,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid h-10 w-10 place-items-center rounded-full glass text-slate-200 transition hover:-translate-y-0.5 hover:bg-brand hover:text-white"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/10 text-slate-100 transition hover:-translate-y-0.5 hover:bg-coral hover:text-white"
                   >
                     <Icon className="h-4.5 w-4.5" />
                   </a>
@@ -73,7 +73,7 @@ export default function Footer() {
                 ['/contact', 'Contact Us'],
               ].map(([to, label]) => (
                 <li key={to}>
-                  <Link to={to} className="group inline-flex items-center gap-1.5 text-slate-300 transition hover:text-brand-bright">
+                  <Link to={to} className="group inline-flex items-center gap-1.5 text-slate-300 transition hover:text-sun">
                     <ArrowRight className="h-3.5 w-3.5 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
                     {label}
                   </Link>
@@ -88,7 +88,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <Link to={`/services#${s.id}`} className="text-slate-300 transition hover:text-brand-bright">
+                  <Link to={`/services#${s.id}`} className="text-slate-300 transition hover:text-sun">
                     {s.title}
                     {s.status === 'coming-soon' && (
                       <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gold">
@@ -115,21 +115,21 @@ export default function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white">Get in touch</h3>
             <ul className="mt-5 space-y-3.5 text-sm text-slate-300">
               <li className="flex gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-bright" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
                 <span>{COMPANY.addressLines.join(', ')}</span>
               </li>
               <li>
-                <a href={COMPANY.phoneHref} className="flex gap-3 transition hover:text-brand-bright">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-bright" /> {COMPANY.phoneDisplay}
+                <a href={COMPANY.phoneHref} className="flex gap-3 transition hover:text-sun">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sun" /> {COMPANY.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${COMPANY.email}`} className="flex gap-3 transition hover:text-brand-bright">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-bright" /> {COMPANY.email}
+                <a href={`mailto:${COMPANY.email}`} className="flex gap-3 transition hover:text-sun">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sun" /> {COMPANY.email}
                 </a>
               </li>
               <li className="flex gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-bright" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
                 <span>Mon – Fri: 9:00 AM – 5:00 PM<br />E-Commerce: 9 AM – 9 PM daily</span>
               </li>
             </ul>
@@ -145,11 +145,11 @@ export default function Footer() {
                 Global opportunities, monthly
               </label>
               {subscribed ? (
-                <p className="mt-3 rounded-xl bg-brand/15 px-4 py-3 text-sm font-semibold text-brand-bright">
+                <p className="mt-3 rounded-xl bg-brand/15 px-4 py-3 text-sm font-semibold text-sun">
                   You're on the list — welcome aboard! 🎉
                 </p>
               ) : (
-                <div className="mt-3 flex overflow-hidden rounded-full glass p-1">
+                <div className="mt-3 flex overflow-hidden rounded-full border border-white/15 bg-white/10 p-1">
                   <input
                     id="footer-newsletter"
                     type="email"
@@ -159,7 +159,7 @@ export default function Footer() {
                     placeholder="Your email address"
                     className="w-full bg-transparent px-4 text-sm text-white placeholder:text-slate-500 focus:outline-none"
                   />
-                  <button type="submit" className="shrink-0 rounded-full bg-gradient-to-r from-brand to-sky-600 px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
+                  <button type="submit" className="shrink-0 rounded-full bg-gradient-to-r from-coral to-sun-deep px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
                     Subscribe
                   </button>
                 </div>

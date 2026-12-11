@@ -28,19 +28,19 @@ export default function Header() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-navy-950/85 shadow-card backdrop-blur-xl' : 'bg-transparent'
+        scrolled ? 'border-b border-black/[0.06] bg-cream/90 shadow-card backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex items-center gap-3" aria-label="Dresberg Global home">
-          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-bright via-sky-500 to-indigo-600 shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-coral via-sun to-brand shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
             <img src="/Dresberg.png" alt="" className="h-8 w-8 object-contain" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-bold tracking-tight text-white">
-              DRES<span className="text-brand-bright">BERG</span>
+            <span className="block font-display text-lg font-bold tracking-tight text-deep">
+              DRES<span className="text-coral-deep">BERG</span>
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
               Global Limited
             </span>
           </span>
@@ -53,7 +53,7 @@ export default function Header() {
               to={link.to}
               className={({ isActive }) =>
                 `relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                  isActive ? 'text-deep' : 'text-slate-600 hover:text-deep'
                 }`
               }
             >
@@ -63,7 +63,7 @@ export default function Header() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/10 ring-1 ring-white/20"
+                      className="absolute inset-0 -z-10 rounded-full bg-coral/15 ring-1 ring-coral/30"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -76,21 +76,21 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={COMPANY.phoneHref}
-            className="hidden items-center gap-2 text-sm font-semibold text-slate-200 transition hover:text-brand-bright md:flex"
+            className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-coral-deep md:flex"
           >
-            <Phone className="h-4 w-4 text-brand-bright" /> {COMPANY.phoneDisplay}
+            <Phone className="h-4 w-4 text-coral-deep" /> {COMPANY.phoneDisplay}
           </a>
           <a
             href={COMPANY.selar}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-gradient-to-r from-brand to-sky-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 sm:inline-flex"
+            className="hidden rounded-full bg-gradient-to-r from-coral to-sun-deep px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 sm:inline-flex"
           >
             Book Consultation
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid h-11 w-11 place-items-center rounded-full glass text-white lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full glass text-deep lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -106,7 +106,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden bg-navy-950/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-black/[0.06] bg-cream/95 backdrop-blur-xl lg:hidden"
             aria-label="Mobile"
           >
             <div className="space-y-1 px-4 pb-6 pt-2">
@@ -121,7 +121,7 @@ export default function Header() {
                     to={link.to}
                     className={({ isActive }) =>
                       `block rounded-xl px-4 py-3 font-display text-lg font-semibold ${
-                        isActive ? 'bg-white/10 text-brand-bright' : 'text-white hover:bg-white/5'
+                        isActive ? 'bg-coral/10 text-coral-deep' : 'text-deep hover:bg-black/[0.04]'
                       }`
                     }
                   >
@@ -133,7 +133,7 @@ export default function Header() {
                 href={COMPANY.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-sky-600 px-4 py-3.5 font-bold text-white"
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-coral to-sun-deep px-4 py-3.5 font-bold text-white"
               >
                 <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
               </a>

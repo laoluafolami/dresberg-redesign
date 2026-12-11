@@ -18,19 +18,19 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${centered ? 'mx-auto text-center' : ''}`}>
       <Reveal>
-        <span className={`inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-bright ${centered ? '' : ''}`}>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
+        <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-coral-deep">
+          <span className="h-px w-9 bg-coral" aria-hidden />
           {eyebrow}
         </span>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+        <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-deep sm:text-4xl lg:text-5xl">
           {title}
         </h2>
       </Reveal>
       {lead && (
         <Reveal delay={0.16}>
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">{lead}</p>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{lead}</p>
         </Reveal>
       )}
     </div>
@@ -61,26 +61,26 @@ export function PageHero({
         transition={{ duration: 1.6, ease: EASE }}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-950/80 via-navy-950/70 to-ink" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(45,212,191,0.18),transparent_55%)]" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-b from-cream/90 via-cream/70 to-ink" aria-hidden />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,176,32,0.28),transparent_55%)]" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.span
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-bright"
+          className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-coral-deep"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
+          <span className="h-px w-9 bg-coral" aria-hidden />
           {eyebrow}
         </motion.span>
-        <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
+        <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] text-deep sm:text-5xl lg:text-6xl">
           <SplitWords text={title} delay={0.15} />
         </h1>
         <motion.p
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.55 }}
-          className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-200"
+          className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600"
         >
           {lead}
         </motion.p>
@@ -103,12 +103,12 @@ export function PageHero({
 export function Marquee({ items }: { items: string[] }) {
   const row = [...items, ...items];
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-white/[0.03] py-5" aria-hidden>
+    <div className="relative overflow-hidden border-y border-black/[0.07] bg-white/60 py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" aria-hidden>
       <div className="flex w-max animate-marquee gap-10 pr-10">
         {row.map((item, i) => (
-          <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.2em] text-slate-300">
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.2em] text-slate-600">
             {item}
-            <span className="h-1.5 w-1.5 rotate-45 bg-brand-bright" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-coral" />
           </span>
         ))}
       </div>
@@ -136,12 +136,12 @@ export function ChatWidget() {
             transition={{ duration: 0.35, ease: EASE }}
             className="w-80 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl glass shadow-card"
           >
-            <div className="bg-gradient-to-r from-brand-deep to-sky-700 px-5 py-4">
+            <div className="bg-gradient-to-r from-coral to-sun-deep px-5 py-4">
               <p className="font-display font-bold text-white">Dresbot Assistant</p>
-              <p className="text-xs text-teal-100">Typically replies within minutes</p>
+              <p className="text-xs text-white/90">Typically replies within minutes</p>
             </div>
-            <div className="space-y-3 bg-navy-900/90 p-5 text-sm text-slate-200">
-              <p className="rounded-2xl rounded-bl-md bg-white/10 p-3 leading-relaxed">
+            <div className="space-y-3 bg-white p-5 text-sm text-slate-600">
+              <p className="rounded-2xl rounded-bl-md bg-teal-50 p-3 leading-relaxed text-slate-700">
                 Hello! 👋 I'm your Dresberg assistant. Ask about visas, study abroad, e-commerce or any of our
                 services — or chat with our team instantly on WhatsApp.
               </p>
@@ -153,10 +153,10 @@ export function ChatWidget() {
               >
                 <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
               </a>
-              <p className="text-center text-xs text-slate-400">
-                Prefer email? <a className="font-semibold text-brand-bright hover:underline" href={`mailto:${COMPANY.supportEmail}`}>{COMPANY.supportEmail}</a>
+              <p className="text-center text-xs text-slate-500">
+                Prefer email? <a className="font-semibold text-brand-deep hover:underline" href={`mailto:${COMPANY.supportEmail}`}>{COMPANY.supportEmail}</a>
               </p>
-              <Link to="/contact" className="flex items-center justify-center gap-1.5 font-semibold text-brand-bright hover:underline">
+              <Link to="/contact" className="flex items-center justify-center gap-1.5 font-semibold text-brand-deep hover:underline">
                 Visit our contact page <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -167,7 +167,7 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         whileTap={{ scale: 0.92 }}
         aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
-        className="animate-pulse-ring grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-brand-bright to-sky-600 text-white shadow-glow"
+        className="animate-pulse-ring grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </motion.button>

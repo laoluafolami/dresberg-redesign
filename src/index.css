@@ -3,21 +3,19 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', system-ui, sans-serif; background: #04081a; color: #e7edff; overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #fff9f0; color: #3e4a4a; overflow-x: hidden; }
 h1, h2, h3, h4, h5, h6 { font-family: 'Sora', system-ui, sans-serif; }
-::selection { background: #2dd4bf; color: #04081a; }
+::selection { background: #ff7a59; color: #ffffff; }
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #04081a; }
-::-webkit-scrollbar-thumb { background: linear-gradient(#0d9488, #2563eb); border-radius: 8px; }
+::-webkit-scrollbar-track { background: #fff3e0; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#0d9488, #ffb020); border-radius: 8px; }
 
 @layer utilities {
-  .text-gradient {
-    background: linear-gradient(92deg, #2dd4bf 0%, #38bdf8 45%, #818cf8 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .text-gradient { color: #e85d3d; }
   .glass {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(12,43,43,0.08);
+    box-shadow: 0 10px 36px -12px rgba(12,43,43,0.14);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   }
   .perspective-1200 { perspective: 1200px; }
@@ -32,7 +30,7 @@ h1, h2, h3, h4, h5, h6 { font-family: 'Sora', system-ui, sans-serif; }
 .animate-floaty { animation: floaty 6s ease-in-out infinite; }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .animate-spin-slow { animation: spin-slow 22s linear infinite; }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.45);} 70% { box-shadow: 0 0 0 18px rgba(45,212,191,0);} 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0);} }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(255,122,89,.5);} 70% { box-shadow: 0 0 0 18px rgba(255,122,89,0);} 100% { box-shadow: 0 0 0 0 rgba(255,122,89,0);} }
 .animate-pulse-ring { animation: pulse-ring 2.4s infinite; }
 
 @media (prefers-reduced-motion: reduce) {

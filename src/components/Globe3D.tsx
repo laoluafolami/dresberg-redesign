@@ -16,7 +16,7 @@ export default function Globe3D({ className = '' }: { className?: string }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 4.2;
+    camera.position.z = 3.95;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -42,14 +42,14 @@ export default function Globe3D({ className = '' }: { className?: string }) {
     // --- inner sphere (subtle dark glass) ---
     const sphere = new THREE.Mesh(
       new THREE.SphereGeometry(R, 48, 48),
-      new THREE.MeshPhongMaterial({ color: 0x0a1a3f, shininess: 18, transparent: true, opacity: 0.55 }),
+      new THREE.MeshPhongMaterial({ color: 0x8fe3d4, shininess: 18, transparent: true, opacity: 0.38 }),
     );
     group.add(sphere);
 
     // wireframe latitude/longitude
     const wire = new THREE.Mesh(
       new THREE.SphereGeometry(R * 1.002, 24, 16),
-      new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.07 }),
+      new THREE.MeshBasicMaterial({ color: 0x0d9488, wireframe: true, transparent: true, opacity: 0.22 }),
     );
     group.add(wire);
 
@@ -57,9 +57,9 @@ export default function Globe3D({ className = '' }: { className?: string }) {
     const COUNT = 2600;
     const positions = new Float32Array(COUNT * 3);
     const colors = new Float32Array(COUNT * 3);
-    const teal = new THREE.Color('#2dd4bf');
-    const blue = new THREE.Color('#38bdf8');
-    const gold = new THREE.Color('#f5b544');
+    const teal = new THREE.Color('#0d9488');
+    const blue = new THREE.Color('#f59e0b');
+    const gold = new THREE.Color('#ff7a59');
     let seed = 42;
     const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
@@ -100,28 +100,47 @@ export default function Globe3D({ className = '' }: { className?: string }) {
     pointsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const points = new THREE.Points(
       pointsGeo,
-      new THREE.PointsMaterial({ size: 0.028, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }),
+      new THREE.PointsMaterial({ size: 0.034, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }),
     );
     group.add(points);
+
+    // --- ambient sparkle shell floating around the globe ---
+    const SPARKS = 340;
+    const sparkPos = new Float32Array(SPARKS * 3);
+    const sparkCol = new Float32Array(SPARKS * 3);
+    const sparkPalette = [new THREE.Color('#f59e0b'), new THREE.Color('#ff7a59'), new THREE.Color('#0d9488')];
+    for (let i = 0; i < SPARKS; i++) {
+      const v = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize()
+        .multiplyScalar(R * (1.55 + rand() * 0.85));
+      sparkPos[i * 3] = v.x; sparkPos[i * 3 + 1] = v.y; sparkPos[i * 3 + 2] = v.z;
+      const c = sparkPalette[i % 3];
+      const dim = 0.45 + rand() * 0.55;
+      sparkCol[i * 3] = c.r * dim; sparkCol[i * 3 + 1] = c.g * dim; sparkCol[i * 3 + 2] = c.b * dim;
+    }
+    const sparkGeo = new THREE.BufferGeometry();
+    sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+    sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkCol, 3));
+    const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false }));
+    group.add(sparks);
 
     // --- atmosphere halo (back-side fresnel-ish) ---
     const halo = new THREE.Mesh(
       new THREE.SphereGeometry(R * 1.18, 32, 32),
-      new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.08, side: THREE.BackSide }),
+      new THREE.MeshBasicMaterial({ color: 0xffb020, transparent: true, opacity: 0.12, side: THREE.BackSide }),
     );
     group.add(halo);
 
     // --- orbiting rings ---
     const rings: THREE.Mesh[] = [];
     const ringDefs = [
-      { r: R * 1.45, color: 0x2dd4bf, tilt: [1.2, 0.4, 0] as const, tube: 0.006 },
-      { r: R * 1.62, color: 0x818cf8, tilt: [0.4, 1.0, 0.6] as const, tube: 0.005 },
-      { r: R * 1.3, color: 0xf5b544, tilt: [1.9, -0.5, 0.8] as const, tube: 0.004 },
+      { r: R * 1.45, color: 0x0d9488, tilt: [1.2, 0.4, 0] as const, tube: 0.006 },
+      { r: R * 1.62, color: 0xf59e0b, tilt: [0.4, 1.0, 0.6] as const, tube: 0.005 },
+      { r: R * 1.3, color: 0xff7a59, tilt: [1.9, -0.5, 0.8] as const, tube: 0.004 },
     ];
     for (const d of ringDefs) {
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(d.r, d.tube, 8, 120),
-        new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0.55 }),
+        new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0.75 }),
       );
       ring.rotation.set(d.tilt[0], d.tilt[1], d.tilt[2]);
       group.add(ring);

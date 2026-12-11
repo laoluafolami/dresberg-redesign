@@ -32,9 +32,9 @@ function PageFallback() {
         <motion.span
           animate={{ rotate: 360 }}
           transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }}
-          className="grid h-16 w-16 place-items-center rounded-full border-2 border-white/10 border-t-brand-bright"
+          className="grid h-16 w-16 place-items-center rounded-full border-2 border-black/[0.07] border-t-brand-bright"
         />
-        <p className="text-sm font-semibold text-slate-300">Loading…</p>
+        <p className="text-sm font-semibold text-slate-600">Loading…</p>
       </div>
     </div>
   );
@@ -42,7 +42,7 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <div className="min-h-svh overflow-x-clip bg-ink font-sans text-slate-100 antialiased selection:bg-brand selection:text-white">
+    <div className="min-h-svh overflow-x-clip bg-ink font-sans text-slate-700 antialiased selection:bg-coral selection:text-white">
       <ScrollToTop />
       <Header />
       <main>
