@@ -1,0 +1,305 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight, ArrowUpRight, CalendarCheck, Camera, ChevronDown, Compass,
+  Heart, MapPin, MessagesSquare, Mountain, ShieldCheck, Umbrella, Users,
+} from 'lucide-react';
+import { COMPANY } from '../data/content';
+import { EASE, Reveal } from '../components/motion';
+
+const img = (id: number, w = 1600) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+
+const wa = (msg: string) => `${COMPANY.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+const DESTINATIONS = [
+  { name: 'Kenya', region: 'Masai Mara & Nairobi', days: '5–7 days', image: 3601426, blurb: 'Game drives across the Mara at golden hour, with Nairobi’s skyline as your bookends.' },
+  { name: 'Zanzibar', region: 'Tanzanian coast', days: '4–6 days', image: 457882, blurb: 'White-sand beaches, dhow sails at dusk and slow island days in Stone Town’s shadow.' },
+  { name: 'Egypt', region: 'Cairo, Giza & the Nile', days: '5–8 days', image: 1287460, blurb: 'Stand before the pyramids at first light, then drift the Nile past ancient temples.' },
+  { name: 'Cape Town', region: 'Western Cape, South Africa', days: '4–7 days', image: 259447, blurb: 'Table Mountain mornings, wineland afternoons and penguins at Boulders Beach.' },
+  { name: 'Dubai', region: 'United Arab Emirates', days: '3–5 days', image: 3787839, blurb: 'Record-breaking towers, desert safaris and souks — the city break that does everything.' },
+  { name: 'Türkiye', region: 'Istanbul & Cappadocia', days: '6–9 days', image: 221457, blurb: 'Sunrise balloons over fairy chimneys and two continents in a single Istanbul afternoon.' },
+];
+
+const EXPERIENCES = [
+  { icon: Camera, title: 'Safari & wildlife', image: 247502, text: 'Dawn game drives, walking safaris and sundowners where the only traffic is elephants.' },
+  { icon: Umbrella, title: 'Island escapes', image: 3581916, text: 'Barefoot luxury on quiet shores — swim, sail and do gloriously little.' },
+  { icon: Heart, title: 'Honeymoons', image: 1010657, text: 'Private, unhurried journeys built around the two of you, from first call to final sunset.' },
+  { icon: Mountain, title: 'Guided adventures', image: 888734, text: 'Highland trails, crater lakes and viewpoint lodges with guides who know every path.' },
+];
+
+const WHY = [
+  { icon: MapPin, title: 'Based in Abuja, travelling everywhere', text: 'A registered Nigerian company with an office you can walk into — and partners on the ground at every destination.' },
+  { icon: ShieldCheck, title: 'Visas handled with your trip', text: 'Our mobility team prepares your applications alongside your itinerary, so paperwork never ambushes your plans.' },
+  { icon: Compass, title: 'Tailor-made, not off-the-shelf', text: 'Every route is drawn around your dates, budget and pace. No copy-paste packages, no rushed group timetables.' },
+  { icon: MessagesSquare, title: 'One contact, start to finish', text: 'The consultant who plans your trip stays your point person while you travel — one thread, no hand-offs.' },
+];
+
+const FAQS = [
+  { q: 'How do I book a trip?', a: 'Pick a destination and tap Book now, or book a consultation (₦15,000) and we’ll shape the journey with you. Nothing is confirmed until we’ve agreed your itinerary and dates together.' },
+  { q: 'Can you handle my visa and flights too?', a: 'Yes — that is home ground for us. Travel & Global Mobility is a core Dresberg division, so visas, flights and hotels are planned as one joined-up trip.' },
+  { q: 'When is the best time for a safari?', a: 'It depends on the country and what you want to see — migration season, calving season and the green season each do something different. Tell us your month and we’ll match the right place to it.' },
+  { q: 'Do you arrange group and corporate trips?', a: 'We do — family reunions, faith groups, school tours and company retreats. Share your group size in the booking bar above and we’ll build around it.' },
+];
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+export default function Tourism() {
+  const [where, setWhere] = useState(DESTINATIONS[0].name);
+  const [month, setMonth] = useState('June');
+  const [travellers, setTravellers] = useState('2 travellers');
+
+  const bookMsg = `Hello Dresberg, I'd like to book a trip to ${where} in ${month} for ${travellers}. Please share the itinerary and price.`;
+
+  return (
+    <main>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-deep text-white">
+        <motion.img
+          src={img(247502, 1920)}
+          alt="Elephants crossing golden grassland at sunset"
+          className="absolute inset-0 h-full w-full object-cover"
+          initial={{ scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease: EASE }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/35 to-deep/20" aria-hidden />
+        <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-end px-4 pb-14 pt-36 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.15 }} className="max-w-3xl">
+            <p className="text-sm font-semibold text-sun">Dresberg Tourism</p>
+            <h1 className="mt-4 font-display text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
+              See the world,<br />beautifully handled.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+              Tailor-made holidays across Africa and beyond — visas, flights and stays planned as one journey, from our Abuja office to wherever you’re headed.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#destinations" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+                Browse destinations <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
+                Book a consultation
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Booking bar */}
+          <motion.form
+            initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
+            className="mt-12 grid gap-3 rounded-3xl bg-white p-4 text-deep shadow-card sm:grid-cols-[1.4fr_1fr_1fr_auto] sm:items-end"
+            onSubmit={(e) => { e.preventDefault(); window.open(wa(bookMsg), '_blank', 'noopener,noreferrer'); }}
+          >
+            <label className="block">
+              <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-600"><MapPin className="h-4 w-4 text-coral-deep" /> Where to?</span>
+              <select value={where} onChange={(e) => setWhere(e.target.value)} className="w-full rounded-2xl border border-black/10 bg-cream px-4 py-3 font-semibold text-deep outline-none focus:border-coral">
+                {DESTINATIONS.map((d) => <option key={d.name}>{d.name}</option>)}
+                <option>Somewhere tailor-made</option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-600"><CalendarCheck className="h-4 w-4 text-coral-deep" /> Travel month</span>
+              <select value={month} onChange={(e) => setMonth(e.target.value)} className="w-full rounded-2xl border border-black/10 bg-cream px-4 py-3 font-semibold text-deep outline-none focus:border-coral">
+                {MONTHS.map((m) => <option key={m}>{m}</option>)}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-600"><Users className="h-4 w-4 text-coral-deep" /> Travellers</span>
+              <select value={travellers} onChange={(e) => setTravellers(e.target.value)} className="w-full rounded-2xl border border-black/10 bg-cream px-4 py-3 font-semibold text-deep outline-none focus:border-coral">
+                <option>1 traveller</option><option>2 travellers</option><option>3–4 travellers</option><option>5+ travellers</option><option>A group</option>
+              </select>
+            </label>
+            <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+              Book now <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </motion.form>
+        </div>
+      </section>
+
+      {/* Destinations */}
+      <section id="destinations" className="scroll-mt-24 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <p className="text-sm font-semibold text-coral-deep">Where to next</p>
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-extrabold text-deep sm:text-5xl">Destinations we love to plan</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">Six starting points, endless variations. Every route is adjusted to your dates, interests and budget — these are simply where our travellers keep asking to go back.</p>
+          </Reveal>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {DESTINATIONS.map((d, i) => (
+              <Reveal key={d.name} delay={(i % 3) * 0.08}>
+                <article className="group relative h-[420px] overflow-hidden rounded-[1.75rem] shadow-card">
+                  <img src={img(d.image, 1200)} alt={`${d.name}: ${d.region}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-transparent" aria-hidden />
+                  <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-deep">{d.days}</span>
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <p className="text-sm font-semibold text-sun">{d.region}</p>
+                    <h3 className="mt-1 font-display text-3xl font-extrabold">{d.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/85">{d.blurb}</p>
+                    <a href={wa(`Hello Dresberg, I'd like to book a trip to ${d.name} (${d.region}). Please share the itinerary and price.`)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-deep transition hover:bg-sun hover:text-deep">
+                      Book now <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experiences */}
+      <section className="bg-sand/60 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <p className="text-sm font-semibold text-coral-deep">Ways to travel</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold text-deep sm:text-5xl">Experiences, not just places</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {EXPERIENCES.map((x, i) => (
+              <Reveal key={x.title} delay={i * 0.08}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/[0.07] bg-white shadow-card">
+                  <div className="relative h-44 overflow-hidden">
+                    <img src={img(x.image, 900)} alt={x.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
+                    <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-card">
+                      <x.icon className="h-5 w-5 text-coral-deep" />
+                    </span>
+                  </div>
+                  <div className="flex grow flex-col p-6">
+                    <h3 className="font-display text-xl font-bold text-deep">{x.title}</h3>
+                    <p className="mt-2 grow leading-relaxed text-slate-600">{x.text}</p>
+                    <a href={wa(`Hello Dresberg, I'm interested in ${x.title.toLowerCase()}. Please share ideas and prices.`)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-deep hover:gap-2.5 transition-all">
+                      Plan it with us <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Journey spotlight */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <Reveal>
+            <div className="group relative overflow-hidden rounded-[2rem] shadow-card">
+              <img src={img(1054218, 1400)} alt="Traveller with a camel among golden desert dunes" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 sm:aspect-[5/4] lg:aspect-[4/5]" />
+              <span className="absolute bottom-4 left-4 rounded-full bg-deep/80 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Merzouga dunes, Morocco</span>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-sm font-semibold text-coral-deep">Journey spotlight</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold text-deep sm:text-5xl">Morocco, from medina to Sahara</h2>
+            <p className="mt-4 leading-relaxed text-slate-600">A tailor-made week the way we like to build them: unhurried mornings, local guides, and one unforgettable night under desert stars.</p>
+            <ul className="mt-8 space-y-5">
+              {[
+                ['Days 1–2 · Marrakech', 'Arrive to the medina’s rhythm — palaces, spice markets and a rooftop sunset over the Koutoubia.'],
+                ['Days 3–4 · Atlas Mountains', 'Winding passes and a kasbah stay with mint tea on the terrace and snowline views.'],
+                ['Days 5–7 · Merzouga Sahara', 'Camel trek into the dunes, dinner by the fire and a sky full of stars before the ride out at dawn.'],
+              ].map(([h, t]) => (
+                <li key={h} className="flex gap-4">
+                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-coral/15 text-coral-deep"><Compass className="h-4 w-4" /></span>
+                  <div><h3 className="font-display font-bold text-deep">{h}</h3><p className="mt-1 leading-relaxed text-slate-600">{t}</p></div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={wa("Hello Dresberg, I'd like to book the Morocco journey (medina to Sahara). Please share dates and prices.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+                Book this journey <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <Link to="/services#travel" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-7 py-3.5 font-bold text-deep transition hover:border-coral/50">
+                All travel services
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* How it works + why */}
+      <section className="bg-sand/60 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <p className="text-sm font-semibold text-coral-deep">How it works</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold text-deep sm:text-5xl">Three steps to wheels-up</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {[
+              { icon: CalendarCheck, title: 'Tell us the trip', text: 'Tap Book now anywhere on this page, or book a consultation. Dates, budget, dream list — two minutes is plenty to start.' },
+              { icon: Compass, title: 'We craft & book it', text: 'Your consultant draws the route and handles visas, flights and stays, then sends one clear itinerary and price.' },
+              { icon: MessagesSquare, title: 'Travel, supported', text: 'One contact from first call to final touchdown, with help on the road if plans shift. You just enjoy the trip.' },
+            ].map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.08}>
+                <div className="h-full rounded-[1.5rem] border border-black/[0.07] bg-white p-7 shadow-card">
+                  <step.icon className="h-7 w-7 text-coral-deep" />
+                  <h3 className="mt-4 font-display text-xl font-bold text-deep">{step.title}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-600">{step.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+            <Reveal>
+              <p className="text-sm font-semibold text-coral-deep">Why Dresberg</p>
+              <h2 className="mt-3 font-display text-4xl font-extrabold text-deep">Travel with a team, not a call centre</h2>
+              <p className="mt-4 leading-relaxed text-slate-600">Tourism sits inside Travel & Global Mobility — one of our live divisions — so the people planning your holiday are the same people who handle visas and study placements every day.</p>
+            </Reveal>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {WHY.map((w, i) => (
+                <Reveal key={w.title} delay={i * 0.06}>
+                  <div className="h-full rounded-[1.5rem] border border-black/[0.07] bg-white p-6 shadow-card">
+                    <w.icon className="h-6 w-6 text-brand-deep" />
+                    <h3 className="mt-3 font-display text-lg font-bold text-deep">{w.title}</h3>
+                    <p className="mt-2 leading-relaxed text-slate-600">{w.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal>
+            <p className="text-sm font-semibold text-coral-deep">Good questions</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold text-deep">Before you book</h2>
+          </Reveal>
+          <div className="mt-10 space-y-3">
+            {FAQS.map((f) => (
+              <Reveal key={f.q}>
+                <details className="group rounded-2xl border border-black/[0.07] bg-white px-6 py-5 shadow-card open:border-coral/40">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold text-deep [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <ChevronDown className="h-5 w-5 shrink-0 text-coral-deep transition-transform duration-300 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-slate-600">{f.a}</p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Book now CTA */}
+      <section className="relative overflow-hidden bg-deep text-white">
+        <img src={img(1642125, 1920)} alt="Turquoise island coast from above" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/60 to-deep/25" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl">
+            <h2 className="font-display text-4xl font-extrabold sm:text-5xl">Your next story starts with a date.</h2>
+            <p className="mt-4 leading-relaxed text-white/85">Tell us where and when — we’ll come back with a route and a price. Prefer to talk it through first? Book the ₦15,000 consultation and bring your questions.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={wa('Hello Dresberg, I’d like to book a tourism trip. Please help me plan it.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+                Book now <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
+                Book consultation (₦15,000)
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </main>
+  );
+}

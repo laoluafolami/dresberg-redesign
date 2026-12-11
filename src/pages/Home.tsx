@@ -234,7 +234,7 @@ export default function Home() {
               return (
                 <TiltCard key={s.title} className="h-full">
                   <Link
-                    to={`/services#${service.id}`}
+                    to={service.id === 'travel' ? '/tourism' : `/services#${service.id}`}
                     className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-coral/40 hover:shadow-glow"
                   >
                     <span className="relative block h-44 shrink-0 overflow-hidden">

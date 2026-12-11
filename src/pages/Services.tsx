@@ -64,6 +64,11 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           <Link to="/contact" className="text-sm font-bold text-brand-deep hover:underline">
             Talk to our team
           </Link>
+          {service.id === 'travel' && (
+            <Link to="/tourism" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white shadow-card transition hover:bg-brand-deep">
+              Explore tourism <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
         {service.note && (
           <p className="mt-5 flex items-center gap-2 rounded-2xl bg-sand px-4 py-3 text-sm font-medium text-slate-600">
