@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dresberg Admin — Inbox Dashboard</title>
+<link rel="icon" href="/Dresberg.png">
+<style>
+  :root{
+    --bg:#f4f1e8; --card:#ffffff; --ink:#14231f; --muted:#6b7a74; --line:#e5e0d2;
+    --green:#0b3d33; --green2:#10503f; --accent:#0e9f6e; --accent2:#f59e0b;
+    --red:#dc2626; --blue:#2563eb; --violet:#7c3aed; --pink:#db2777;
+    --radius:18px; --shadow:0 10px 30px rgba(11,61,51,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit}
+  a{color:var(--green2)}
+  .hidden{display:none!important}
+
+  /* ---------- auth screens ---------- */
+  .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 500px at 15% 10%,#fdf3d8 0%,transparent 55%),radial-gradient(800px 500px at 90% 90%,#d9f2e4 0%,transparent 55%),var(--bg)}
+  .auth-card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);border:1px solid var(--line);width:100%;max-width:480px;padding:36px 34px}
+  .auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .auth-logo img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+  .auth-logo b{font-size:20px;color:var(--green)}
+  .auth-sub{color:var(--muted);margin:4px 0 22px;font-size:14px;line-height:1.5}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)}
+  .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none;transition:border-color .15s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--green);color:#fff;transition:transform .12s,filter .12s}
+  .btn:hover{filter:brightness(1.15)} .btn:active{transform:translateY(1px)}
+  .btn.full{width:100%;justify-content:center}
+  .btn.secondary{background:#fff;color:var(--green);border:1.5px solid var(--line)}
+  .btn.danger{background:var(--red);color:#fff}
+  .btn.warn{background:var(--accent2);color:#3a2403}
+  .btn.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .form-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:16px}
+  .form-error.show{display:block}
+  .radio-row{display:flex;gap:10px}
+  .radio-card{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;background:#fff}
+  .radio-card small{display:block;font-weight:400;color:var(--muted);margin-top:3px;font-size:12px}
+  .radio-card input{display:none}
+  .radio-card:has(input:checked){border-color:var(--accent);background:#effaf4;box-shadow:0 0 0 3px rgba(14,159,110,.15)}
+  .steps{display:flex;gap:8px;margin:0 0 22px}
+  .steps span{flex:1;height:6px;border-radius:99px;background:var(--line)}
+  .steps span.on{background:var(--accent)}
+
+  /* ---------- app shell ---------- */
+  .shell{display:flex;min-height:100vh}
+  .sidebar{width:258px;flex:0 0 258px;background:linear-gradient(180deg,#072c25 0%,#0b3d33 55%,#0d4a3a 100%);color:#dcefe6;padding:26px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:11px;padding:2px 8px 20px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+  .brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#fff}
+  .brand b{color:#fff;font-size:17px;display:block;line-height:1.15}
+  .brand small{color:#9fc6b4;font-size:12px}
+  .nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:#cfe6da;padding:12px 14px;border-radius:13px;font-weight:600;font-size:14.5px;transition:background .15s}
+  .nav-btn:hover{background:rgba(255,255,255,.08)}
+  .nav-btn.active{background:#fff;color:var(--green)}
+  .nav-btn .ico{width:20px;text-align:center;font-size:16px}
+  .nav-btn .badge{margin-left:auto;background:var(--accent2);color:#3a2403;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px}
+  .nav-btn.active .badge{background:var(--accent);color:#fff}
+  .sidebar .spacer{flex:1}
+  .side-user{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:13px;color:#cfe6da}
+  .side-user b{color:#fff;display:block;font-size:13.5px}
+  .logout-btn{margin-top:10px;width:100%;background:transparent;border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:11px;padding:9px;font-weight:600}
+  .logout-btn:hover{background:rgba(255,255,255,.12)}
+  .main{flex:1;padding:30px 34px 60px;max-width:1240px;margin:0 auto;width:100%}
+  .page-title{font-size:27px;font-weight:800;color:var(--green);margin:0}
+  .page-sub{color:var(--muted);margin:6px 0 0;font-size:14.5px}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--kc,var(--accent))}
+  .kpi .label{color:var(--muted);font-size:13px;font-weight:600}
+  .kpi .num{font-size:34px;font-weight:800;color:var(--green);margin:6px 0 2px;line-height:1}
+  .kpi .sub{font-size:12.5px;color:var(--muted)}
+  .kpi .kico{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:color-mix(in srgb,var(--kc,var(--accent)) 14%,#fff);color:var(--kc,var(--accent))}
+  .alert{background:#fff7e8;border:1px solid #fde3ae;color:#7c4a03;border-radius:14px;padding:13px 17px;font-size:14px;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card h3{margin:0 0 4px;font-size:17px;color:var(--green)}
+  .card .csub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .grid-2{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+  .chart{display:flex;align-items:flex-end;gap:7px;height:180px;padding-top:8px}
+  .chart .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+  .chart .bar{width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#14b37e,#0b3d33);min-height:3px;transition:height .5s ease}
+  .chart .bar.today{background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+  .chart .dl{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .type-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .type-row:last-child{border-bottom:0}
+  .type-row .n{margin-left:auto;font-weight:800;color:var(--green)}
+
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:3.5px 10px;white-space:nowrap}
+  .pill.new{background:#eff6ff;color:var(--blue)}
+  .pill.contacted{background:#fff7e8;color:#92600a}
+  .pill.completed{background:#ecfdf5;color:#047857}
+  .pill.archived{background:#f1f5f9;color:#475569}
+  .pill.spam{background:#fef2f2;color:#b91c1c}
+  .pill.trash{background:#f3f4f6;color:#6b7280}
+  .pill.type{background:#f0fdf4;color:var(--green2);border:1px solid #bbf7d0}
+  .pill.contact{background:#fdf4ff;color:#a21caf;border:1px solid #f5d0fe}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:99px;padding:8px 15px;font-weight:600;font-size:13.5px}
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--green);border-color:var(--green);color:#fff}
+  .search-box{flex:1;min-width:210px;position:relative}
+  .search-box input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
+  .search-box input:focus{border-color:var(--accent)}
+  .search-box span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+  .table-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 18px;background:#faf8f2;border-bottom:1px solid var(--line)}
+  td{padding:15px 18px;border-bottom:1px solid #f0ece0;font-size:14px;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .12s}
+  tbody tr.clickable{cursor:pointer}
+  tbody tr.clickable:hover{background:#f6fbf7}
+  .cell-name{font-weight:700;color:var(--green)}
+  .cell-sub{color:var(--muted);font-size:12.5px;margin-top:2px;word-break:break-all}
+  .cell-preview{color:#43554e;max-width:420px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ref{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .empty{padding:52px 20px;text-align:center;color:var(--muted)}
+  .empty .eico{font-size:40px;margin-bottom:10px}
+  .pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:14px;color:var(--muted);font-size:13.5px}
+
+  /* drawer */
+  .overlay{position:fixed;inset:0;background:rgba(7,44,37,.45);backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);background:#fff;z-index:41;transform:translateX(105%);transition:transform .28s cubic-bezier(.32,.72,.24,1);overflow-y:auto;padding:26px 28px 40px;box-shadow:-20px 0 50px rgba(0,0,0,.18)}
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:4px}
+  .drawer h2{font-size:21px;margin:0;color:var(--green);line-height:1.25}
+  .close-x{margin-left:auto;background:#f4f1e8;border:0;width:38px;height:38px;border-radius:12px;font-size:17px;flex:0 0 38px}
+  .close-x:hover{background:#ece7d8}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:9px 14px;font-size:14px;margin:18px 0}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0;word-break:break-word}
+  .msg-body{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:16px 18px;white-space:pre-wrap;line-height:1.6;font-size:14.5px;margin:14px 0}
+  .drawer textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:76px;resize:vertical;outline:none}
+  .drawer textarea:focus{border-color:var(--accent)}
+  .status-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .danger-zone{border:1px solid #fecaca;background:#fff7f7;border-radius:14px;padding:15px 17px;margin-top:22px}
+  .danger-zone p{margin:0 0 10px;font-size:13.5px;color:#991b1b}
+  .bubble{max-width:82%;padding:11px 15px;border-radius:16px;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+  .bubble.user{background:var(--green);color:#fff;border-bottom-right-radius:5px;margin-left:auto}
+  .bubble.bot{background:#f0f4f1;color:var(--ink);border-bottom-left-radius:5px}
+  .bubble-row{display:flex;margin:8px 0}
+  .bubble-row.user{justify-content:flex-end}
+  .transcript{display:flex;flex-direction:column;margin:16px 0}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--green);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;z-index:60;transition:transform .25s;box-shadow:0 16px 40px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  .toast.err{background:var(--red)}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .switch-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .switch{position:relative;width:50px;height:28px;flex:0 0 50px}
+  .switch input{opacity:0;width:0;height:0}
+  .switch .track{position:absolute;inset:0;background:#d8d2c2;border-radius:99px;transition:.2s;cursor:pointer}
+  .switch .track::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .switch input:checked + .track{background:var(--accent)}
+  .switch input:checked + .track::after{transform:translateX(22px)}
+  .mobile-nav{display:none}
+
+  @media (max-width:980px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid-2{grid-template-columns:1fr}
+    .settings-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .shell{flex-direction:column}
+    .sidebar{width:100%;flex:none;height:auto;position:static;padding:16px}
+    .sidebar .nav-btn,.sidebar .spacer,.side-user{display:none}
+    .mobile-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+    .mobile-nav .nav-btn{display:flex;width:auto;flex:0 0 auto;background:rgba(255,255,255,.1)}
+    .mobile-nav .nav-btn.active{background:#fff}
+    .main{padding:22px 16px 50px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi .num{font-size:26px}
+    td:nth-child(1),th:nth-child(1){display:none}
+    .cell-preview{max-width:180px}
+  }
+</style>
+</head>
+<body>
+<!-- ===== SETUP WIZARD ===== -->
+<div id="setupView" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="auth-logo"><img src="/Dresberg.png" alt="Dresberg"><div><b>Dresberg Admin</b><div style="color:var(--muted);font-size:13px">One-time setup</div></div></div>
+    <p class="auth-sub">Welcome! This wizard connects the website forms to your database and creates your admin dashboard. It takes about a minute and only needs to run once.</p>
+    <div class="steps"><span class="on" id="stepBar1"></span><span id="stepBar2"></span><span id="stepBar3"></span></div>
+    <div class="form-error" id="setupError"></div>
+    <form id="setupForm">
+      <div id="setupStep1">
+        <div class="field">
+          <label>Where should messages be stored?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="driver" value="mysql" checked>Database (MySQL)<small>Recommended — create one in Hostinger hPanel → Databases</small></label>
+            <label class="radio-card"><input type="radio" name="driver" value="sqlite"><small>Simple file — for testing only</small></label>
+          </div>
+        </div>
+        <div id="mysqlFields">
+          <div class="field"><label>Database host</label><input name="db_host" value="localhost" required><div class="hint">Usually <b>localhost</b> on Hostinger.</div></div>
+          <div class="field"><label>Database name</label><input name="db_name" placeholder="u123456789_dresberg" required></div>
+          <div class="field"><label>Database username</label><input name="db_user" placeholder="u123456789_dresberg" required></div>
+          <div class="field"><label>Database password</label><input name="db_pass" type="password" autocomplete="off"></div>
+        </div>
+        <button type="button" class="btn full" id="setupNext1">Continue →</button>
+      </div>
+      <div id="setupStep2" class="hidden">
+        <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresberg-global.com" required><div class="hint">Must be an email you created on your domain in Hostinger (you have up to 5). Automatic replies are sent from this address.</div></div>
+        <div class="field"><label>Send new-message alerts to</label><input name="notify_emails" placeholder="info@dresberg-global.com, sales@dresberg-global.com"><div class="hint">Comma-separated. Every form submission and chat is emailed here as well as stored. Leave blank to only store them.</div></div>
+        <button type="button" class="btn secondary" id="setupBack2">← Back</button>
+        <button type="button" class="btn" id="setupNext2">Continue →</button>
+      </div>
+      <div id="setupStep3" class="hidden">
+        <div class="field"><label>Create your admin password</label><input name="admin_password" type="password" autocomplete="new-password" required><div class="hint">At least 8 characters. You will use this to sign in to this dashboard. Keep it safe — there is no “forgot password” email.</div></div>
+        <div class="field"><label>Repeat password</label><input name="admin_password2" type="password" autocomplete="new-password" required></div>
+        <button type="button" class="btn secondary" id="setupBack3">← Back</button>
+        <button type="submit" class="btn" id="setupSubmit">Create dashboard ✓</button>
+      </div>
+    </form>
+    <p class="auth-sub" style="margin:18px 0 0;font-size:12.5px">On Hostinger: hPanel → <b>Websites → Databases</b> (or <b>MySQL Databases</b>) → create a database + user, then paste the details here.</p>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginView" class="auth-wrap hidden">
+  <div class="auth-card" style="max-width:420px">
+    <div class="auth-logo"><img src="/Dresberg.png" alt="Dresberg"><div><b>Dresberg Admin</b><div style="color:var(--muted);font-size:13px">Inbox dashboard</div></div></div>
+    <p class="auth-sub">Sign in to see every message, application, booking and chat from the website — all in one place.</p>
+    <div class="form-error" id="loginError"></div>
+    <form id="loginForm">
+      <div class="field"><label>Admin password</label><input name="password" type="password" autocomplete="current-password" required autofocus></div>
+      <button type="submit" class="btn full" id="loginBtn">Sign in →</button>
+    </form>
+    <p class="auth-sub" style="margin:16px 0 0;font-size:12.5px">Wrong password 8 times locks sign-in for 15 minutes.</p>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="appView" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><img src="/Dresberg.png" alt="Dresberg"><div><b>Dresberg</b><small>Admin Dashboard</small></div></div>
+    <nav class="mobile-nav" id="mobileNav"></nav>
+    <button class="nav-btn active" data-view="dashboard"><span class="ico">▦</span>Overview</button>
+    <button class="nav-btn" data-view="submissions"><span class="ico">✉</span>Inbox<span class="badge hidden" id="navNewBadge">0</span></button>
+    <button class="nav-btn" data-view="chats"><span class="ico">💬</span>Dresbot Chats<span class="badge hidden" id="navChatBadge">0</span></button>
+    <button class="nav-btn" data-view="settings"><span class="ico">⚙</span>Settings</button>
+    <div class="spacer"></div>
+    <div class="side-user"><b>🔒 Secure session</b>Signed in on this device.<br><a href="/" style="color:#9fe8c9">← Back to website</a></div>
+    <button class="logout-btn" id="logoutBtn">Sign out</button>
+  </aside>
+
+  <main class="main">
+    <!-- Dashboard -->
+    <section id="view-dashboard">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+        <div><h1 class="page-title">Good day 👋</h1><p class="page-sub">Here is everything happening across the Dresberg website.</p></div>
+        <div class="top-actions"><button class="btn secondary small" id="exportBtn">⬇ Export CSV</button><button class="btn small" id="refreshBtn">↻ Refresh</button></div>
+      </div>
+      <div id="staleAlert" class="alert hidden" style="margin-top:20px"><span>⏰</span><div><b id="staleText"></b> These arrived over 48 hours ago and are still marked “New”. <a href="#" id="staleLink">Review them now →</a></div></div>
+      <div class="kpis">
+        <div class="kpi" style="--kc:#2563eb"><div class="kico">✉</div><div class="label">New messages</div><div class="num" id="kNew">–</div><div class="sub">waiting for a reply</div></div>
+        <div class="kpi" style="--kc:#f59e0b"><div class="kico">☎</div><div class="label">Contacted</div><div class="num" id="kContacted">–</div><div class="sub">already replied to</div></div>
+        <div class="kpi" style="--kc:#0e9f6e"><div class="kico">✓</div><div class="label">Completed</div><div class="num" id="kCompleted">–</div><div class="sub">all done 🎉</div></div>
+        <div class="kpi" style="--kc:#7c3aed"><div class="kico">💬</div><div class="label">Dresbot chats</div><div class="num" id="kChats">–</div><div class="sub" id="kChatsSub">saved conversations</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Messages — last 14 days</h3><p class="csub">Form submissions received per day</p><div class="chart" id="chart"></div></div>
+        <div class="card"><h3>By type</h3><p class="csub">All time, active messages</p><div id="byTypeList"></div></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Latest submissions</h3><p class="csub">Click any row to open it</p><div id="latestWrap"></div></div>
+    </section>
+
+    <!-- Inbox -->
+    <section id="view-submissions" class="hidden">
+      <h1 class="page-title">Inbox</h1><p class="page-sub">Every form on the website, stored safely. Click a message to reply, change its status, archive or delete it.</p>
+      <div class="toolbar">
+        <div class="chips" id="statusChips"></div>
+        <select id="typeFilter" class="chip" style="padding-right:10px">
+          <option value="all">All types</option><option value="contact">Contact</option><option value="careers">Careers</option><option value="tourism">Tourism booking</option><option value="newsletter">Newsletter</option><option value="quote">Quote</option>
+        </select>
+        <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search name, email, reference…"></div>
+      </div>
+      <div class="table-card"><div id="subsWrap"></div></div>
+      <div class="pager"><button class="btn secondary small" id="prevPage">← Prev</button><span id="pageInfo"></span><button class="btn secondary small" id="nextPage">Next →</button></div>
+    </section>
+
+    <!-- Chats -->
+    <section id="view-chats" class="hidden">
+      <h1 class="page-title">Dresbot Chats</h1><p class="page-sub">Full conversations visitors had with Dresbot. Chats with an email or phone are highlighted — those are your leads.</p>
+      <div class="toolbar">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px"><input type="checkbox" id="chatContactOnly" style="width:17px;height:17px;accent-color:var(--accent)"> Only chats with contact details</label>
+        <div class="search-box"><span>⌕</span><input id="chatSearch" placeholder="Search chats…"></div>
+      </div>
+      <div class="table-card"><div id="chatsWrap"></div></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="hidden">
+      <h1 class="page-title">Settings</h1><p class="page-sub">Email notifications, auto-replies and your admin password.</p>
+      <div class="card" style="margin-top:22px">
+        <h3>Email &amp; auto-reply</h3><p class="csub">Changes apply immediately to new submissions.</p>
+        <form id="settingsForm">
+          <div class="settings-grid">
+            <div>
+              <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresberg-global.com"><div class="hint">An address on your own domain, created in Hostinger.</div></div>
+              <div class="field"><label>Sender name</label><input name="from_name" placeholder="Dresberg Global"></div>
+              <div class="field"><label>Alert emails (comma-separated)</label><input name="notify_emails" placeholder="info@dresberg-global.com"><div class="hint">Up to your 5 mailboxes — each gets a copy of every new message.</div></div>
+            </div>
+            <div>
+              <div class="switch-row"><label class="switch"><input type="checkbox" name="notify_enabled"><span class="track"></span></label><div><b>Alert the team</b><div style="color:var(--muted);font-size:13px">Email me on every new submission</div></div></div>
+              <div class="switch-row"><label class="switch"><input type="checkbox" name="autoreply_enabled"><span class="track"></span></label><div><b>Auto-reply to visitors</b><div style="color:var(--muted);font-size:13px">Instant confirmation email with their reference number</div></div></div>
+              <div class="field" style="margin-top:16px"><label>Auto-reply subject</label><input name="autoreply_subject"></div>
+              <div class="field"><label>Auto-reply message</label><textarea name="autoreply_body" rows="5"></textarea><div class="hint">Placeholders: {name} · {ref} · {type}</div></div>
+            </div>
+          </div>
+          <button type="submit" class="btn" id="settingsSaveBtn">Save settings ✓</button>
+        </form>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>Admin password</h3><p class="csub">Change the password you use to sign in here.</p>
+        <form id="passwordForm" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+          <div class="field" style="margin:0;flex:1;min-width:200px"><label>Current password</label><input name="current" type="password" autocomplete="current-password" required></div>
+          <div class="field" style="margin:0;flex:1;min-width:200px"><label>New password (8+ chars)</label><input name="next" type="password" autocomplete="new-password" required></div>
+          <button type="submit" class="btn secondary">Change password</button>
+        </form>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Data</h3><p class="csub">Download a spreadsheet of all active messages.</p><button class="btn secondary" id="exportBtn2">⬇ Export submissions CSV</button></div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== DRAWER ===== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><div id="drawerContent"></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var fmtDate = function(s){
+    if(!s) return "—";
+    var d = new Date(String(s).replace(" ", "T") + (String(s).indexOf("Z") < 0 ? "Z" : ""));
+    if (isNaN(d)) return esc(s);
+    return d.toLocaleString(undefined, {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+  };
+  var TYPE_LABELS = {contact:"Contact", careers:"Careers", newsletter:"Newsletter", tourism:"Tourism", quote:"Quote"};
+  var STATUS_LABELS = {new:"New", contacted:"Contacted", completed:"Completed", archived:"Archived", spam:"Spam", trash:"Deleted"};
+
+  function toast(msg, isErr){
+    var t = $("toast"); t.textContent = msg; t.className = "toast show" + (isErr ? " err" : "");
+    clearTimeout(t._hide); t._hide = setTimeout(function(){ t.className = "toast"; }, 3200);
+  }
+  function api(action, body){
+    body = body || {}; body.action = action;
+    return fetch("/api/admin.php", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      credentials:"same-origin", body: JSON.stringify(body)
+    }).then(function(r){ return r.json().catch(function(){ return {ok:false, error:"Server error (" + r.status + ")"}; }); })
+      .catch(function(){ return {ok:false, error:"Could not reach the server. Is PHP running?"}; });
+  }
+  function show(view){
+    ["setupView","loginView","appView"].forEach(function(id){ $(id).classList.toggle("hidden", id !== view); });
+  }
+  function showError(id, msg){
+    var el = $(id); el.textContent = msg; el.classList.toggle("show", !!msg);
+  }
+
+  /* ---------- boot ---------- */
+  function boot(){
+    api("status").then(function(r){
+      if (!r.installed) { show("setupView"); return; }
+      if (r.authed) { enterApp(); return; }
+      show("loginView");
+    });
+  }
+
+  /* ---------- setup wizard ---------- */
+  var setupStep = 1;
+  function gotoStep(n){
+    setupStep = n;
+    [1,2,3].forEach(function(i){
+      $("setupStep" + i).classList.toggle("hidden", i !== n);
+      $("stepBar" + i).classList.toggle("on", i <= n);
+    });
+    showError("setupError", "");
+  }
+  function setupData(){
+    var f = $("setupForm"); var out = {};
+    ["driver","db_host","db_name","db_user","db_pass","from_email","notify_emails","admin_password","admin_password2"].forEach(function(k){
+      var el = f.elements[k]; if (el) out[k] = el.value;
+    });
+    var r = f.elements["driver"];
+    out.driver = (r && r.value) || "mysql";
+    return out;
+  }
+  document.querySelectorAll('input[name="driver"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      $("mysqlFields").style.display = (setupData().driver === "sqlite") ? "none" : "";
+      document.querySelectorAll("#mysqlFields input").forEach(function(i){ i.required = (setupData().driver !== "sqlite" && i.name !== "db_pass"); });
+    });
+  });
+  $("setupNext1").addEventListener("click", function(){
+    var d = setupData();
+    if (d.driver === "mysql" && (!d.db_name || !d.db_user)) { showError("setupError", "Database name and username are required. Create them in Hostinger → Databases first."); return; }
+    gotoStep(2);
+  });
+  $("setupBack2").addEventListener("click", function(){ gotoStep(1); });
+  $("setupNext2").addEventListener("click", function(){
+    var d = setupData();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.from_email || "")) { showError("setupError", "Please enter a valid sender email, e.g. website@dresberg-global.com"); return; }
+    gotoStep(3);
+  });
+  $("setupBack3").addEventListener("click", function(){ gotoStep(2); });
+  $("setupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = setupData();
+    if (d.admin_password !== d.admin_password2) { showError("setupError", "The two passwords do not match."); return; }
+    if ((d.admin_password || "").length < 8) { showError("setupError", "Password must be at least 8 characters."); return; }
+    var btn = $("setupSubmit"); btn.disabled = true; btn.textContent = "Creating…";
+    api("install", d).then(function(r){
+      btn.disabled = false; btn.textContent = "Create dashboard ✓";
+      if (r.ok) { toast("Dashboard created 🎉 Welcome!"); enterApp(); }
+      else { showError("setupError", r.error || "Setup failed."); if (r.error && r.error.indexOf("Already installed") === 0) show("loginView"); }
+    });
+  });
+
+  /* ---------- login / logout ---------- */
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = $("loginBtn"); btn.disabled = true; btn.textContent = "Signing in…";
+    api("login", {password: this.elements["password"].value}).then(function(r){
+      btn.disabled = false; btn.textContent = "Sign in →";
+      if (r.ok) { showError("loginError", ""); toast("Welcome back 👋"); enterApp(); }
+      else showError("loginError", r.error || "Incorrect password.");
+    });
+  });
+  $("logoutBtn").addEventListener("click", function(){
+    api("logout").then(function(){ location.reload(); });
+  });
+
+  /* ---------- navigation ---------- */
+  var currentView = "dashboard";
+  function switchView(v){
+    currentView = v;
+    ["dashboard","submissions","chats","settings"].forEach(function(id){
+      $("view-" + id).classList.toggle("hidden", id !== v);
+    });
+    document.querySelectorAll(".nav-btn[data-view]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-view") === v);
+    });
+    renderMobileNav();
+    if (v === "dashboard") loadDashboard();
+    if (v === "submissions") loadSubmissions(true);
+    if (v === "chats") loadChats();
+    if (v === "settings") loadSettings();
+  }
+  function renderMobileNav(){
+    var nav = $("mobileNav"); if (!nav) return;
+    nav.innerHTML = "";
+    document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(function(b){
+      if (b.parentNode !== document.querySelector(".sidebar")) return;
+      var c = b.cloneNode(true);
+      c.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
+      nav.appendChild(c);
+    });
+  }
+  document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(function(b){
+    b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
+  });
+
+  function setBadges(newCount, chatCount){
+    // querySelectorAll (not getElementById): the mobile nav clones these buttons,
+    // duplicating the badge ids — every copy must update.
+    document.querySelectorAll("#navNewBadge").forEach(function(b){
+      b.textContent = newCount;
+      b.classList.toggle("hidden", !(newCount > 0));
+    });
+    document.querySelectorAll("#navChatBadge").forEach(function(b){
+      b.textContent = chatCount;
+      b.classList.toggle("hidden", !(chatCount > 0));
+    });
+  }
+
+  /* ---------- dashboard ---------- */
+  function pill(status){
+    var s = status || "new";
+    return '<span class="pill ' + esc(s) + '">' + esc(STATUS_LABELS[s] || s) + '</span>';
+  }
+  function typePill(t){ return '<span class="pill type">' + esc(TYPE_LABELS[t] || t) + '</span>'; }
+
+  function submissionsTable(rows, emptyMsg){
+    if (!rows || !rows.length) return '<div class="empty"><div class="eico">📭</div>' + esc(emptyMsg || "Nothing here yet.") + '</div>';
+    var h = '<table><thead><tr><th>Reference</th><th>From</th><th>Message</th><th>Type</th><th>Status</th><th>Received</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr class="clickable" data-sub-id="' + r.id + '">' +
+        '<td><span class="ref">' + esc(r.ref) + '</span></td>' +
+        '<td><div class="cell-name">' + esc(r.name || "—") + '</div><div class="cell-sub">' + esc(r.email || "") + '</div></td>' +
+        '<td><div class="cell-preview">' + esc(r.preview || r.subject || "") + '</div></td>' +
+        '<td>' + typePill(r.type) + '</td><td>' + pill(r.deleted_at ? "trash" : r.status) + '</td>' +
+        '<td style="white-space:nowrap;color:var(--muted)">' + fmtDate(r.created_at) + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  function loadDashboard(){
+    api("dashboard").then(function(r){
+      if (!r.ok) { if (r.auth === false) show("loginView"); return; }
+      $("kNew").textContent = (r.byStatus && r.byStatus.new) || 0;
+      $("kContacted").textContent = (r.byStatus && r.byStatus.contacted) || 0;
+      $("kCompleted").textContent = (r.byStatus && r.byStatus.completed) || 0;
+      $("kChats").textContent = r.chatsTotal || 0;
+      $("kChatsSub").textContent = (r.chatsWithContact || 0) + " with contact details · " + (r.chatsNew || 0) + " unread";
+      setBadges((r.byStatus && r.byStatus.new) || 0, r.chatsNew || 0);
+      // stale alert
+      if (r.staleNew > 0) {
+        $("staleAlert").classList.remove("hidden");
+        $("staleText").textContent = r.staleNew + " message" + (r.staleNew === 1 ? "" : "s") + " waiting over 48 hours.";
+      } else $("staleAlert").classList.add("hidden");
+      // chart
+      var days = r.last14 || [], max = 1;
+      days.forEach(function(d){ if (d.count > max) max = d.count; });
+      var ch = "";
+      days.forEach(function(d, i){
+        var pct = Math.round((d.count / max) * 100);
+        var label = new Date(d.date + "T12:00:00").toLocaleDateString(undefined, {day:"numeric"});
+        ch += '<div class="bar-col" title="' + esc(d.date) + ': ' + d.count + '"><div class="bar' + (i === days.length - 1 ? " today" : "") + '" style="height:' + Math.max(pct, 2) + '%"></div><div class="dl">' + label + '</div></div>';
+      });
+      $("chart").innerHTML = ch || '<p style="color:var(--muted)">No data yet.</p>';
+      // by type
+      var bt = "";
+      var entries = Object.keys(r.byType || {});
+      if (!entries.length) bt = '<p style="color:var(--muted)">No submissions yet. Share your website link to get the first one!</p>';
+      entries.forEach(function(t){
+        bt += '<div class="type-row">' + typePill(t) + '<span style="color:var(--muted)">' + esc(TYPE_LABELS[t] || t) + '</span><span class="n">' + r.byType[t] + '</span></div>';
+      });
+      if (r.trash > 0) bt += '<div class="type-row"><span class="pill trash">Deleted</span><span style="color:var(--muted)">in trash — restorable</span><span class="n">' + r.trash + '</span></div>';
+      $("byTypeList").innerHTML = bt;
+      $("latestWrap").innerHTML = submissionsTable(r.latest, "No submissions yet — new form messages will appear here.");
+      bindRowClicks($("latestWrap"));
+    });
+  }
+  $("refreshBtn").addEventListener("click", function(){ loadDashboard(); toast("Refreshed ↻"); });
+  $("staleLink").addEventListener("click", function(e){ e.preventDefault(); state.status = "new"; renderChips(); switchView("submissions"); });
+  function doExport(){
+    var a = document.createElement("a");
+    a.href = "/api/admin.php?action=export_csv&status=all";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Export started ⬇");
+  }
+  $("exportBtn").addEventListener("click", doExport);
+  var eb2 = $("exportBtn2"); if (eb2) eb2.addEventListener("click", doExport);
+  /* ---------- inbox ---------- */
+  var state = {status:"all", type:"all", q:"", page:1, pages:1};
+  var CHIP_DEFS = [
+    ["all","All"],["new","✉ New"],["contacted","☎ Contacted"],["completed","✓ Completed"],
+    ["archived","🗄 Archived"],["spam","🚫 Spam"],["trash","🗑 Trash"]
+  ];
+  function renderChips(){
+    var h = "";
+    CHIP_DEFS.forEach(function(c){
+      h += '<button class="chip' + (state.status === c[0] ? " active" : "") + '" data-status="' + c[0] + '">' + c[1] + '</button>';
+    });
+    $("statusChips").innerHTML = h;
+    $("statusChips").querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){ state.status = b.getAttribute("data-status"); state.page = 1; renderChips(); loadSubmissions(); });
+    });
+  }
+  function loadSubmissions(resetPage){
+    if (resetPage) state.page = 1;
+    api("submissions", {status:state.status, type:state.type, q:state.q, page:state.page, per:15}).then(function(r){
+      if (!r.ok) { if (r.auth === false) show("loginView"); return; }
+      state.pages = r.pages || 1;
+      $("subsWrap").innerHTML = submissionsTable(r.rows, state.status === "trash" ? "Trash is empty." : "No messages match. New website submissions will appear here.");
+      $("pageInfo").textContent = "Page " + r.page + " of " + r.pages + " · " + r.total + " total";
+      $("prevPage").disabled = r.page <= 1;
+      $("nextPage").disabled = r.page >= r.pages;
+      bindRowClicks($("subsWrap"));
+    });
+  }
+  $("prevPage").addEventListener("click", function(){ if (state.page > 1) { state.page--; loadSubmissions(); } });
+  $("nextPage").addEventListener("click", function(){ if (state.page < state.pages) { state.page++; loadSubmissions(); } });
+  $("typeFilter").addEventListener("change", function(){ state.type = this.value; state.page = 1; loadSubmissions(); });
+  var searchTimer = null;
+  $("searchInput").addEventListener("input", function(){
+    var v = this.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){ state.q = v; state.page = 1; loadSubmissions(); }, 350);
+  });
+  function bindRowClicks(wrap){
+    wrap.querySelectorAll("[data-sub-id]").forEach(function(tr){
+      tr.addEventListener("click", function(){ openSubmission(parseInt(tr.getAttribute("data-sub-id"), 10)); });
+    });
+  }
+
+  /* ---------- drawer helpers ---------- */
+  function openDrawer(html){
+    $("drawerContent").innerHTML = html;
+    $("drawer").classList.add("show");
+    $("overlay").classList.add("show");
+    $("drawer").setAttribute("aria-hidden", "false");
+    $("drawer").scrollTop = 0;
+  }
+  function closeDrawer(){
+    $("drawer").classList.remove("show");
+    $("overlay").classList.remove("show");
+    $("drawer").setAttribute("aria-hidden", "true");
+  }
+  $("overlay").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
+  function drawerHead(title, right){
+    return '<div class="drawer-head"><div><h2>' + title + '</h2>' + (right || "") + '</div><button class="close-x" id="drawerClose" aria-label="Close">✕</button></div>';
+  }
+  function bindDrawerClose(){ var b = $("drawerClose"); if (b) b.addEventListener("click", closeDrawer); }
+  function waLink(phoneDigits){
+    var d = String(phoneDigits || "").replace(/[^\d]/g, "");
+    if (d.length >= 10) return '<a class="btn small" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/' + (d.indexOf("234") === 0 ? d : "234" + d.replace(/^0+/, "")) + '">💬 WhatsApp</a>';
+    return "";
+  }
+  function mailLink(email){
+    return email ? '<a class="btn small secondary" href="mailto:' + esc(email) + '">✉ Email</a>' : "";
+  }
+
+  /* ---------- submission detail ---------- */
+  function openSubmission(id){
+    api("submission", {id:id}).then(function(r){
+      if (!r.ok) { toast(r.error || "Could not load.", true); return; }
+      var row = r.row, inTrash = !!row.deleted_at;
+      var extra = row.extra_decoded || {};
+      var extraHtml = "";
+      Object.keys(extra).forEach(function(k){
+        if (extra[k] !== "" && extra[k] != null) extraHtml += '<dt>' + esc(k) + '</dt><dd>' + esc(extra[k]) + '</dd>';
+      });
+      var statusBtn = function(s, label, cls){
+        var active = row.status === s;
+        return '<button class="btn small ' + (active ? "" : "secondary") + '" data-set-status="' + s + '" ' + (active ? "disabled" : "") + '>' + label + '</button>';
+      };
+      var html = drawerHead(esc(row.subject || TYPE_LABELS[row.type] || row.type),
+        '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' + typePill(row.type) + pill(inTrash ? "trash" : row.status) +
+        '<span class="ref" style="align-self:center">' + esc(row.ref) + '</span></div>') +
+        '<dl class="kv">' +
+        '<dt>Name</dt><dd>' + esc(row.name || "—") + '</dd>' +
+        '<dt>Email</dt><dd>' + (row.email ? '<a href="mailto:' + esc(row.email) + '">' + esc(row.email) + '</a>' : "—") + '</dd>' +
+        '<dt>Phone</dt><dd>' + esc(row.phone || "—") + '</dd>' +
+        '<dt>Received</dt><dd>' + fmtDate(row.created_at) + ' (UTC)</dd>' +
+        '<dt>Source page</dt><dd>' + esc(row.source || "—") + '</dd>' + extraHtml +
+        '</dl>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + mailLink(row.email) + waLink(row.phone) + '</div>' +
+        (row.message ? '<h3 style="margin:22px 0 0;color:var(--green);font-size:15px">Message</h3><div class="msg-body">' + esc(row.message) + '</div>' : "") +
+        '<label style="font-weight:600;color:var(--green);font-size:14px">Internal notes <span style="color:var(--muted);font-weight:400">(only you see these)</span></label>' +
+        '<textarea id="subNotes" placeholder="e.g. Called them back, visa docs requested…" style="margin-top:8px">' + esc(row.notes || "") + '</textarea>' +
+        '<div style="margin-top:10px"><button class="btn small secondary" id="saveNotesBtn">Save notes</button></div>' +
+        '<h3 style="margin:22px 0 0;color:var(--green);font-size:15px">Status</h3>' +
+        '<div class="status-actions">' +
+          statusBtn("new","✉ New") + statusBtn("contacted","☎ Contacted") + statusBtn("completed","✓ Completed") +
+          statusBtn("archived","🗄 Archive") + statusBtn("spam","🚫 Spam") +
+        '</div>' +
+        '<div class="danger-zone"><p><b>Delete?</b> ' + (inTrash ? "This message is in the trash. Deleting forever cannot be undone." : "It moves to Trash first, where you can restore it.") + '</p>' +
+        (inTrash
+          ? '<button class="btn small secondary" id="restoreSubBtn">↩ Restore</button> <button class="btn small danger" id="purgeSubBtn">Delete forever</button>'
+          : '<button class="btn small danger" id="deleteSubBtn">🗑 Move to trash</button>') +
+        '</div>';
+      openDrawer(html);
+      bindDrawerClose();
+      $("drawerContent").querySelectorAll("[data-set-status]").forEach(function(b){
+        b.addEventListener("click", function(){
+          api("submission_update", {id:row.id, status:b.getAttribute("data-set-status")}).then(function(rr){
+            if (rr.ok) { toast("Status updated ✓"); closeDrawer(); refreshLists(); }
+            else toast(rr.error || "Failed.", true);
+          });
+        });
+      });
+      $("saveNotesBtn").addEventListener("click", function(){
+        api("submission_update", {id:row.id, notes:$("subNotes").value}).then(function(rr){
+          toast(rr.ok ? "Notes saved ✓" : (rr.error || "Failed."), !rr.ok);
+        });
+      });
+      var del = $("deleteSubBtn"), res = $("restoreSubBtn"), pur = $("purgeSubBtn");
+      if (del) del.addEventListener("click", function(){
+        if (!confirm("Move this message to Trash? You can restore it later.")) return;
+        api("submission_delete", {id:row.id}).then(function(rr){ if (rr.ok) { toast("Moved to trash 🗑"); closeDrawer(); refreshLists(); } else toast(rr.error || "Failed.", true); });
+      });
+      if (res) res.addEventListener("click", function(){
+        api("submission_restore", {id:row.id}).then(function(rr){ if (rr.ok) { toast("Restored ↩"); closeDrawer(); refreshLists(); } else toast(rr.error || "Failed.", true); });
+      });
+      if (pur) pur.addEventListener("click", function(){
+        if (!confirm("DELETE FOREVER? This cannot be undone.")) return;
+        api("submission_delete", {id:row.id, permanent:true}).then(function(rr){ if (rr.ok) { toast("Deleted forever."); closeDrawer(); refreshLists(); } else toast(rr.error || "Failed.", true); });
+      });
+    });
+  }
+  function refreshLists(){
+    if (currentView === "submissions") loadSubmissions();
+    else if (currentView === "dashboard") loadDashboard();
+    else if (currentView === "chats") loadChats();
+  }
+
+  /* ---------- chats ---------- */
+  function loadChats(){
+    api("chats", {q:$("chatSearch").value, contact:$("chatContactOnly").checked}).then(function(r){
+      if (!r.ok) { if (r.auth === false) show("loginView"); return; }
+      var wrap = $("chatsWrap");
+      if (!r.rows.length) { wrap.innerHTML = '<div class="empty"><div class="eico">💬</div>No chats found yet. Conversations with Dresbot will be saved here.</div>'; return; }
+      var h = '<table><thead><tr><th>Visitor</th><th>Contact</th><th>Page</th><th>Messages</th><th>Status</th><th>Last active</th></tr></thead><tbody>';
+      r.rows.forEach(function(c){
+        var hasContact = c.email || c.phone;
+        h += '<tr class="clickable" data-chat-id="' + c.id + '">' +
+          '<td><div class="cell-name">' + esc(c.name || "Website visitor") + '</div><div class="cell-sub">' + esc(c.session_id || "") + '</div></td>' +
+          '<td>' + (hasContact ? '<span class="pill contact">★ Lead</span><div class="cell-sub">' + esc(c.email || c.phone || "") + '</div>' : '<span style="color:var(--muted)">—</span>') + '</td>' +
+          '<td>' + esc(c.page || "—") + '</td><td>' + (c.msg_count || 0) + '</td>' +
+          '<td><span class="pill ' + (c.status === "new" ? "new" : (c.status === "archived" ? "archived" : "contacted")) + '">' + esc(c.status || "new") + '</span></td>' +
+          '<td style="white-space:nowrap;color:var(--muted)">' + fmtDate(c.updated_at) + '</td></tr>';
+      });
+      wrap.innerHTML = h + '</tbody></table>';
+      wrap.querySelectorAll("[data-chat-id]").forEach(function(tr){
+        tr.addEventListener("click", function(){ openChat(parseInt(tr.getAttribute("data-chat-id"), 10)); });
+      });
+    });
+  }
+  $("chatContactOnly").addEventListener("change", loadChats);
+  var chatTimer = null;
+  $("chatSearch").addEventListener("input", function(){ clearTimeout(chatTimer); chatTimer = setTimeout(loadChats, 350); });
+
+  function openChat(id){
+    api("chat", {id:id}).then(function(r){
+      if (!r.ok) { toast(r.error || "Could not load.", true); return; }
+      var row = r.row, msgs = row.messages_decoded || [];
+      var bubbles = "";
+      msgs.forEach(function(m){
+        var user = m.role === "user";
+        bubbles += '<div class="bubble-row' + (user ? " user" : "") + '"><div class="bubble ' + (user ? "user" : "bot") + '">' + esc(m.text) + '</div></div>';
+      });
+      var html = drawerHead("Dresbot conversation",
+        '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' +
+        (row.email || row.phone ? '<span class="pill contact">★ Lead — has contact details</span>' : "") +
+        '<span class="pill ' + (row.status === "archived" ? "archived" : "contacted") + '">' + esc(row.status || "read") + '</span></div>') +
+        '<dl class="kv">' +
+        '<dt>Page</dt><dd>' + esc(row.page || "—") + '</dd>' +
+        '<dt>Started</dt><dd>' + fmtDate(row.created_at) + ' (UTC)</dd>' +
+        '<dt>Email</dt><dd>' + (row.email ? '<a href="mailto:' + esc(row.email) + '">' + esc(row.email) + '</a>' : "—") + '</dd>' +
+        '<dt>Phone</dt><dd>' + esc(row.phone || "—") + '</dd>' +
+        '<dt>Messages</dt><dd>' + (row.msg_count || msgs.length) + '</dd></dl>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + mailLink(row.email) + waLink(row.phone) +
+        (row.email || row.phone ? '<a class="btn small secondary" href="/?chat=1" target="_blank" rel="noopener">Open Dresbot</a>' : "") + '</div>' +
+        '<div class="transcript">' + bubbles + '</div>' +
+        '<label style="font-weight:600;color:var(--green);font-size:14px">Internal notes</label>' +
+        '<textarea id="chatNotes" placeholder="e.g. Followed up on WhatsApp, quoted Dubai package" style="margin-top:8px">' + esc(row.notes || "") + '</textarea>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+          '<button class="btn small secondary" id="saveChatNotesBtn">Save notes</button>' +
+          '<button class="btn small secondary" id="archiveChatBtn">🗄 Archive chat</button>' +
+          '<button class="btn small danger" id="deleteChatBtn">🗑 Delete chat</button>' +
+        '</div>';
+      openDrawer(html);
+      bindDrawerClose();
+      $("saveChatNotesBtn").addEventListener("click", function(){
+        api("chat_update", {id:row.id, notes:$("chatNotes").value}).then(function(rr){ toast(rr.ok ? "Notes saved ✓" : (rr.error || "Failed."), !rr.ok); });
+      });
+      $("archiveChatBtn").addEventListener("click", function(){
+        api("chat_update", {id:row.id, status:"archived"}).then(function(rr){ if (rr.ok) { toast("Chat archived 🗄"); closeDrawer(); loadChats(); } else toast(rr.error || "Failed.", true); });
+      });
+      $("deleteChatBtn").addEventListener("click", function(){
+        if (!confirm("Delete this conversation?")) return;
+        api("chat_delete", {id:row.id}).then(function(rr){ if (rr.ok) { toast("Chat deleted 🗑"); closeDrawer(); loadChats(); } else toast(rr.error || "Failed.", true); });
+      });
+    });
+  }
+
+  /* ---------- settings ---------- */
+  function loadSettings(){
+    api("settings_get").then(function(r){
+      if (!r.ok) { if (r.auth === false) show("loginView"); return; }
+      var s = r.settings || {}, f = $("settingsForm");
+      f.elements["from_email"].value = s.from_email || "";
+      f.elements["from_name"].value = s.from_name || "";
+      f.elements["notify_emails"].value = s.notify_emails || "";
+      f.elements["notify_enabled"].checked = s.notify_enabled === "1";
+      f.elements["autoreply_enabled"].checked = s.autoreply_enabled === "1";
+      f.elements["autoreply_subject"].value = s.autoreply_subject || "";
+      f.elements["autoreply_body"].value = s.autoreply_body || "";
+    });
+  }
+  $("settingsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = this, btn = $("settingsSaveBtn");
+    btn.disabled = true; btn.textContent = "Saving…";
+    api("settings_update", {
+      from_email: f.elements["from_email"].value,
+      from_name: f.elements["from_name"].value,
+      notify_emails: f.elements["notify_emails"].value,
+      notify_enabled: f.elements["notify_enabled"].checked ? "1" : "0",
+      autoreply_enabled: f.elements["autoreply_enabled"].checked ? "1" : "0",
+      autoreply_subject: f.elements["autoreply_subject"].value,
+      autoreply_body: f.elements["autoreply_body"].value
+    }).then(function(r){
+      btn.disabled = false; btn.textContent = "Save settings ✓";
+      toast(r.ok ? "Settings saved ✓" : (r.error || "Failed."), !r.ok);
+    });
+  });
+  $("passwordForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = this;
+    api("change_password", {current:f.elements["current"].value, next:f.elements["next"].value}).then(function(r){
+      if (r.ok) { f.reset(); toast("Password changed ✓ Use it next time you sign in."); }
+      else toast(r.error || "Failed.", true);
+    });
+  });
+
+  /* ---------- enter ---------- */
+  function enterApp(){
+    show("appView");
+    renderChips();
+    renderMobileNav();
+    api("me").then(function(r){
+      if (r.ok && r.usingDefaultPassword) toast("Tip: change your admin password in Settings →", true);
+    });
+    switchView("dashboard");
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

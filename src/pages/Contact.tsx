@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { PageHero } from '../components/shared';
 import { EASE, Reveal } from '../components/motion';
 import { COMPANY, SERVICES, SOCIALS } from '../data/content';
+import { markFormStart, submitForm } from '../lib/api';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
@@ -13,14 +14,29 @@ export default function Contact() {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = (e: FormEvent) => {
+  useEffect(() => { markFormStart('contact'); }, []);
+  const [sending, setSending] = useState(false);
+  const [ref, setRef] = useState('');
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) || form.message.trim().length < 10) {
       setError('Please add your name, a valid email, and a message of at least 10 characters.');
       return;
     }
     setError('');
-    setSubmitted(true);
+    setSending(true);
+    const res = await submitForm('contact', { ...form });
+    setSending(false);
+    if (res.ok) {
+      setRef(res.ref ?? '');
+      setSubmitted(true);
+      return;
+    }
+    // No PHP backend (preview hosting): hand the message to WhatsApp instead.
+    const text = `Hello Dresberg, I'm ${form.name} (${form.email}). ${form.subject ? form.subject + ': ' : ''}${form.message}`;
+    window.open(`${COMPANY.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    setError('Our form server is not reachable from this preview, so we opened WhatsApp with your message ready to send.');
   };
 
   const inputCls =
@@ -121,7 +137,7 @@ export default function Contact() {
                   <h3 className="mt-4 font-display text-2xl font-bold text-deep">Message sent — thank you, {form.name.split(' ')[0]}! 🎉</h3>
                   <p className="mx-auto mt-3 max-w-md text-slate-600">
                     We've received your message{form.service ? <> about <strong className="text-deep">{form.service}</strong></> : ''} and
-                    will reply to <strong className="text-deep">{form.email}</strong> shortly. Need us faster? WhatsApp us at {COMPANY.phoneDisplay}.
+                    will reply to <strong className="text-deep">{form.email}</strong> shortly.{ref && <> Your reference is <strong className="text-deep">{ref}</strong>.</>} Need us faster? WhatsApp us at {COMPANY.phoneDisplay}.
                   </p>
                   <div className="mt-7 flex flex-wrap justify-center gap-3">
                     <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-bold text-white transition hover:brightness-110">
@@ -178,7 +194,7 @@ export default function Contact() {
                     type="submit"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110"
                   >
-                    <Send className="h-4 w-4" /> Send message
+                    <Send className="h-4 w-4" /> {sending ? 'Sending…' : 'Send message'}
                   </motion.button>
                   <p className="text-center text-xs text-slate-500">
                     Prefer a structured consultation? <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="font-bold text-brand-deep hover:underline">Book on Selar ({COMPANY.selarFee}) <ArrowRight className="inline h-3 w-3" /></a>

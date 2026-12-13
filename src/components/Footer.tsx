@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { submitForm } from '../lib/api';
 import { ArrowRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter, Youtube } from 'lucide-react';
 import { COMPANY, SERVICES, SOCIALS } from '../data/content';
 import { useState } from 'react';
@@ -138,7 +139,10 @@ export default function Footer() {
               className="mt-6"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (email.trim()) setSubscribed(true);
+                if (email.trim()) {
+                  setSubscribed(true);
+                  void submitForm('newsletter', { email: email.trim() }, { source: 'footer-newsletter' });
+                }
               }}
             >
               <label htmlFor="footer-newsletter" className="text-xs font-semibold text-slate-400">

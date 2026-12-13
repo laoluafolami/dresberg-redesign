@@ -5,6 +5,7 @@ import { Bot, MessageCircle, Send, X } from 'lucide-react';
 import { COMPANY } from '../../data/content';
 import { EASE } from '../motion';
 import { freshSession, respond, welcomeReply, type BotLink, type Session } from './engine';
+import { saveChat } from '../../lib/api';
 
 interface Msg {
   id: number;
@@ -26,6 +27,16 @@ export function Dresbot() {
   const [draft, setDraft] = useState('');
   const [typing, setTyping] = useState(false);
   const sessionRef = useRef<Session>(freshSession());
+  const chatSessionIdRef = useRef<string>(`chat-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (messages.length === 0) return;
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      saveChat(chatSessionIdRef.current, messages.map((m) => ({ role: m.role, text: m.text })));
+    }, 2500);
+  }, [messages]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

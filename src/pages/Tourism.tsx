@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { COMPANY } from '../data/content';
 import { EASE, Reveal } from '../components/motion';
+import { submitFormQuiet } from '../lib/api';
 
 const img = (id: number, w = 1600) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -120,7 +121,7 @@ export default function Tourism() {
           <motion.form
             initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
             className="mt-12 grid gap-3 rounded-3xl bg-white p-4 text-deep shadow-card sm:grid-cols-[1.4fr_1fr_1fr_auto] sm:items-end"
-            onSubmit={(e) => { e.preventDefault(); window.open(wa(bookMsg), '_blank', 'noopener,noreferrer'); }}
+            onSubmit={(e) => { e.preventDefault(); submitFormQuiet('tourism', { destination: where, month, travellers, message: bookMsg }); window.open(wa(bookMsg), '_blank', 'noopener,noreferrer'); }}
           >
             <label className="block">
               <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-600"><MapPin className="h-4 w-4 text-coral-deep" /> Where to?</span>
