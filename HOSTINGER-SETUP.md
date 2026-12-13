@@ -47,6 +47,29 @@ Upload the contents of the built `dist/` folder to the domain's
   `admin` folder for a second layer.
 - The dashboard sets an HttpOnly session cookie; sign out when done.
 
+## Forgotten admin password
+
+Don't panic — you can reset it yourself any time without touching the
+database:
+
+1. In hPanel → **File Manager**, open the `api` folder (the one with
+   `admin.php` in it) and create a new file named exactly `reset.key`.
+2. Edit it and put a secret phrase inside — anything only you know, e.g.
+   `my mums maiden name and the year...`. Save.
+3. Open `yourdomain.com/admin/`, click **Forgot your password?**, type
+   that exact phrase plus your new admin password (twice), and submit.
+4. The reset works **once only**: the `reset.key` file deletes itself from
+   the server immediately after a successful reset, so nobody can reuse
+   it. Sign in with your new password.
+
+Notes: the phrase is compared exactly (capital letters matter, spaces at
+the ends are ignored). The `api/.htaccess` already blocks anyone from
+downloading `reset.key` from the web. Only someone signed in to your
+Hostinger account can create the file — keep your hPanel login safe.
+Tip: save the real admin password in a password manager (browser built-in
+is fine) so you'll rarely need this.
+
+
 ## How it works day to day
 
 | What | Where it lands |

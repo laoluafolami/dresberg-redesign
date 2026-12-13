@@ -140,6 +140,37 @@ if ($action === 'logout') {
     dresberg_json_out(['ok' => true]);
 }
 
+// One-time password recovery: the site owner places a secret phrase in
+// api/reset.key via the hosting File Manager (only reachable with the
+// hosting account login). A correct phrase sets a new admin password
+// once, then the key file deletes itself.
+if ($action === 'reset_with_key') {
+    if ($cfg === null) {
+        dresberg_json_out(['ok' => false, 'error' => 'Backend not installed yet.'], 503);
+    }
+    $keyFile = __DIR__ . '/reset.key';
+    if (!is_file($keyFile)) {
+        dresberg_json_out(['ok' => false, 'error' => 'No reset key found on the server. Create the file api/reset.key in your hosting File Manager containing your secret reset phrase, then try again.'], 400);
+    }
+    $expected = trim((string) file_get_contents($keyFile));
+    $provided = trim((string) ($in['reset_key'] ?? ''));
+    if ($expected === '' || !hash_equals($expected, $provided)) {
+        dresberg_json_out(['ok' => false, 'error' => 'That reset phrase does not match the file on the server.'], 401);
+    }
+    $next = (string) ($in['next'] ?? '');
+    if (strlen($next) < 8) {
+        dresberg_json_out(['ok' => false, 'error' => 'New password must be at least 8 characters.'], 400);
+    }
+    try {
+        $pdo = dresberg_pdo($cfg);
+    } catch (Throwable $e) {
+        dresberg_json_out(['ok' => false, 'error' => 'Database connection failed.'], 503);
+    }
+    dresberg_set_setting($pdo, 'admin_pass_hash', password_hash($next, PASSWORD_BCRYPT));
+    @unlink($keyFile);
+    dresberg_json_out(['ok' => true]);
+}
+
 // ---------- authenticated actions ----------
 $pdo = require_admin($cfg);
 

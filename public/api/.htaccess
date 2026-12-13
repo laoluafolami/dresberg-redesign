@@ -1,5 +1,5 @@
 # Keep configuration and local databases private. PHP handlers stay reachable.
-<FilesMatch "(^config\.php$|\.(sqlite3|sqlite|db)$)">
+<FilesMatch "(^config\.php$|^reset\.key$|\.(sqlite3|sqlite|db)$)">
     Require all denied
 </FilesMatch>
 Options -Indexes
