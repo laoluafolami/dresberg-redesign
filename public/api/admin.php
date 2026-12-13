@@ -199,6 +199,15 @@ if ($action === 'dashboard') {
     ]);
 }
 
+function dresberg_apply_date_range(array $in, string $col, array &$where, array &$args): void {
+    $from = dresberg_str($in['from'] ?? '', 10);
+    $to = dresberg_str($in['to'] ?? '', 10);
+    $valid = fn(string $d): bool => preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) === 1 && strtotime($d) !== false;
+    if ($valid($from) && $valid($to) && $from > $to) { [$from, $to] = [$to, $from]; }
+    if ($valid($from)) { $where[] = "$col >= ?"; $args[] = $from . ' 00:00:00'; }
+    if ($valid($to)) { $where[] = "$col < ?"; $args[] = date('Y-m-d', strtotime($to . ' +1 day')) . ' 00:00:00'; }
+}
+
 if ($action === 'submissions') {
     $status = dresberg_str($in['status'] ?? 'all', 24);
     $type = dresberg_str($in['type'] ?? 'all', 40);
@@ -222,10 +231,11 @@ if ($action === 'submissions') {
         $args[] = $type;
     }
     if ($q !== '') {
-        $where[] = '(name LIKE ? OR email LIKE ? OR subject LIKE ? OR message LIKE ? OR ref LIKE ?)';
+        $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR subject LIKE ? OR message LIKE ? OR ref LIKE ?)';
         $like = '%' . $q . '%';
-        array_push($args, $like, $like, $like, $like, $like);
+        array_push($args, $like, $like, $like, $like, $like, $like);
     }
+    dresberg_apply_date_range($in, 'created_at', $where, $args);
     $whereSql = 'WHERE ' . implode(' AND ', $where);
     $st = $pdo->prepare("SELECT COUNT(*) c FROM dres_submissions $whereSql");
     $st->execute($args);
@@ -302,6 +312,7 @@ if ($action === 'chats') {
         $like = '%' . $q . '%';
         array_push($args, $like, $like, $like, $like);
     }
+    dresberg_apply_date_range($in, 'updated_at', $where, $args);
     $whereSql = 'WHERE ' . implode(' AND ', $where);
     $st = $pdo->prepare("SELECT COUNT(*) c FROM dres_chats $whereSql");
     $st->execute($args);
