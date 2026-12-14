@@ -68,8 +68,8 @@ export default function Home() {
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/75 to-cream/15" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-cream/40" aria-hidden />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_78%_35%,rgba(255,176,32,0.30),transparent_65%)]" aria-hidden />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_40%_at_8%_80%,rgba(255,122,89,0.20),transparent_60%)]" aria-hidden />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_78%_35%,rgba(56,189,248,0.30),transparent_65%)]" aria-hidden />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_40%_at_8%_80%,rgba(14,165,233,0.20),transparent_60%)]" aria-hidden />
 
         <motion.div style={{ opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
@@ -140,7 +140,7 @@ export default function Home() {
           {/* 3D globe — free-floating in the hero scene, no card */}
           <motion.div style={{ y: springY }} className="relative mx-auto w-full max-w-[640px] lg:mr-0">
             {/* warm sun-glow the globe sits inside */}
-            <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,176,32,0.42)_0%,rgba(255,122,89,0.18)_45%,transparent_70%)] blur-2xl" aria-hidden />
+            <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.42)_0%,rgba(14,165,233,0.18)_45%,transparent_70%)] blur-2xl" aria-hidden />
             {/* slow dashed orbit rings */}
             <div className="animate-spin-slow pointer-events-none absolute inset-[2%] rounded-full border-2 border-dashed border-brand/25" aria-hidden />
             <div className="animate-pulse-ring pointer-events-none absolute inset-[16%] rounded-full border border-sun/40" aria-hidden />

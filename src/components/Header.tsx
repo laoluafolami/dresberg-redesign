@@ -38,7 +38,7 @@ export default function Header() {
           </span>
           <span className="leading-tight">
             <span className="block font-display text-lg font-bold tracking-tight text-deep">
-              DRES<span className="text-coral-deep">BERG</span>
+              DRESBERG
             </span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
               Global Limited

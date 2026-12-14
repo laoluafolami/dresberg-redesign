@@ -60,7 +60,7 @@ export function PageHero({
       />
       <div className="absolute inset-0 bg-gradient-to-b from-cream/85 via-cream/40 to-ink" aria-hidden />
       <div className="absolute inset-0 bg-gradient-to-r from-cream/60 via-cream/20 to-transparent" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,176,32,0.28),transparent_55%)]" aria-hidden />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.28),transparent_55%)]" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.span
           initial={{ opacity: 0, y: 16 }}

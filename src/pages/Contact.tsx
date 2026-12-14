@@ -93,7 +93,7 @@ export default function Contact() {
             </Reveal>
             <Reveal delay={0.24}>
               <div className="rounded-[1.75rem] glass p-7">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white shadow-glow">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white shadow-glow">
                   <Clock3 className="h-6 w-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-deep">Office hours</h3>

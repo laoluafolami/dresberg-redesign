@@ -31,7 +31,7 @@ export default function Footer() {
               </span>
               <span className="leading-tight">
                 <span className="block font-display text-xl font-bold text-white">
-                  DRES<span className="text-sun">BERG</span>
+                  DRESBERG
                 </span>
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
                   Global Limited
