@@ -92,7 +92,7 @@ export default function Footer() {
                   <Link to={`/services#${s.id}`} className="text-slate-300 transition hover:text-sun">
                     {s.title}
                     {s.status === 'coming-soon' && (
-                      <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-gold">
+                      <span className="ml-2 rounded-full bg-sky-300/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-200 ring-1 ring-inset ring-sky-300/40">
                         Soon
                       </span>
                     )}
