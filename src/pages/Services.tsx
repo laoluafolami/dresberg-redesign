@@ -366,7 +366,7 @@ export default function Services() {
             <Reveal delay={0.08}>
               <div className="grid grid-cols-2 gap-4">
                 <img src="/images/agri-1.jpg" alt="From our farms and ponds" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
-                <img src="/images/agri-2.jpg" alt="Farm produce, ready for supply" loading="lazy" className="mt-8 aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
+                <img src="/images/agri-2.jpg" alt="Full-grown broiler chicken reared on the farm" loading="lazy" className="mt-8 aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
               </div>
             </Reveal>
           </div>
@@ -594,7 +594,7 @@ export default function Services() {
                   'E-commerce business development.',
                   'Digital product and market access.',
                 ],
-                img: '/images/ecommerce-digital.jpg',
+                img: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=1200',
               },
               {
                 id: 'realestate',
@@ -609,6 +609,7 @@ export default function Services() {
                   'Property development partnerships.',
                   'Residential and commercial property.',
                 ],
+                img: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200',
               },
               {
                 id: 'learning',
@@ -623,6 +624,7 @@ export default function Services() {
                   'Training and capacity-building initiatives.',
                   'Leadership and entrepreneurship development.',
                 ],
+                img: 'https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1200',
               },
               {
                 id: 'trade',
@@ -637,6 +639,7 @@ export default function Services() {
                   'International sourcing and procurement.',
                   'Logistics and supply-chain collaborations.',
                 ],
+                img: 'https://images.pexels.com/photos/2226458/pexels-photo-2226458.jpeg?auto=compress&cs=tinysrgb&w=1200',
               },
             ].map((d, i) => {
               const Icon = d.icon;
