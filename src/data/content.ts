@@ -14,7 +14,7 @@ export const COMPANY = {
     { label: 'Saturday – Sunday', value: 'Closed' },
   ],
   selar: 'https://selar.com/776j679167',
-  selarFee: '₦15,000',
+  selarFee: '₦20,000',
 };
 
 export const SOCIALS = [
@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
     ],
     status: 'active',
     accent: 'from-coral to-sun-deep',
-    cta: { label: 'Book Consultation (₦15,000)', href: COMPANY.selar, external: true },
+    cta: { label: 'Book Consultation (₦20,000)', href: COMPANY.selar, external: true },
     image: 'https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
   {

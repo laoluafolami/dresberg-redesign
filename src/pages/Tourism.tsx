@@ -38,7 +38,7 @@ const WHY = [
 ];
 
 const FAQS = [
-  { q: 'How do I book a trip?', a: 'Pick a destination and tap Book now, or book a consultation (₦15,000) and we’ll shape the journey with you. Nothing is confirmed until we’ve agreed your itinerary and dates together.' },
+  { q: 'How do I book a trip?', a: 'Pick a destination and tap Book now, or book a consultation (₦20,000) and we’ll shape the journey with you. Nothing is confirmed until we’ve agreed your itinerary and dates together.' },
   { q: 'Can you handle my visa and flights too?', a: 'Yes — that is home ground for us. Travel & Global Mobility is a core Dresberg division, so visas, flights and hotels are planned as one joined-up trip.' },
   { q: 'When is the best time for a safari?', a: 'It depends on the country and what you want to see — migration season, calving season and the green season each do something different. Tell us your month and we’ll match the right place to it.' },
   { q: 'Do you arrange group and corporate trips?', a: 'We do — family reunions, faith groups, school tours and company retreats. Share your group size in the booking bar above and we’ll build around it.' },
@@ -374,13 +374,13 @@ export default function Tourism() {
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl">
             <h2 className="font-display text-4xl font-extrabold sm:text-5xl">Your next story starts with a date.</h2>
-            <p className="mt-4 leading-relaxed text-white/85">Tell us where and when — we’ll come back with a route and a price. Prefer to talk it through first? Book the ₦15,000 consultation and bring your questions.</p>
+            <p className="mt-4 leading-relaxed text-white/85">Tell us where and when — we’ll come back with a route and a price. Prefer to talk it through first? Book the ₦20,000 consultation and bring your questions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={wa('Hello Dresberg, I’d like to book a tourism trip. Please help me plan it.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                 Book now <ArrowUpRight className="h-4 w-4" />
               </a>
               <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
-                Book consultation (₦15,000)
+                Book consultation (₦20,000)
               </a>
             </div>
           </Reveal>

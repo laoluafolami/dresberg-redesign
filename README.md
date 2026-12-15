@@ -20,7 +20,7 @@ filter pills, layout-animated galleries and word-by-word headline reveals.
 | `*` | Custom 404 |
 
 External links kept from the original site: Selar consultation
-(`https://selar.com/776j679167`, ₦15,000), WhatsApp `+234 707 899 8979`,
+(`https://selar.com/776j679167`, ₦20,000), WhatsApp `+234 707 899 8979`,
 `info@dresbergglobal.com`, phone, and all seven social profiles (Facebook, X,
 LinkedIn, Instagram, TikTok, YouTube, WhatsApp).
 

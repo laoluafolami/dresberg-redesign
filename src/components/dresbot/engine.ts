@@ -187,10 +187,10 @@ function bookingComplete(session: Session): BotReply {
   return {
     text:
       `Here’s your trip summary so far:\n• Destination: ${b.destination}\n• When: ${b.month}\n• Travellers: ${b.travellers}\n\n` +
-      `Tap below and our travel consultant will pick it up from here with an itinerary and price. Prefer to talk first? The ₦15,000 consultation covers shaping the whole journey with you.`,
+      `Tap below and our travel consultant will pick it up from here with an itinerary and price. Prefer to talk first? The ₦20,000 consultation covers shaping the whole journey with you.`,
     links: [
       { label: 'Send to travel consultant', href: wa(`Hello Dresberg, I'd like to book ${summary}. Please share the itinerary and price.`) },
-      { label: `Book ₦15,000 consultation`, href: COMPANY.selar },
+      { label: `Book ₦20,000 consultation`, href: COMPANY.selar },
     ],
     quick: ['What services do you offer?', 'Talk to a human'],
   };
@@ -260,10 +260,10 @@ export function respond(session: Session, rawInput: string): BotReply {
       return reply({
         text:
           `For ${d.name}, trips are tailor-made (typically ${d.days}), so the price depends on your dates, flights and hotels — we quote one clear figure after shaping the itinerary with you.\n\n` +
-          `To start, tap “Book now” to send us your dates, or book the ₦15,000 consultation and we'll build the route and price with you.`,
+          `To start, tap “Book now” to send us your dates, or book the ₦20,000 consultation and we'll build the route and price with you.`,
         links: [
           { label: `Get my ${d.name} price on WhatsApp`, href: wa(`Hello Dresberg, I'd like the price for a ${d.name} trip (${d.region}). Please share the itinerary and price.`) },
-          { label: 'Book ₦15,000 consultation', href: COMPANY.selar },
+          { label: 'Book ₦20,000 consultation', href: COMPANY.selar },
         ],
         quick: ['Plan this trip', 'Other destinations'],
       });
@@ -271,17 +271,17 @@ export function respond(session: Session, rawInput: string): BotReply {
     if (session.lastTopic === 'travel') {
       return reply({
         text:
-          `Our Travel & Global Mobility consultation is ₦15,000 — a one-to-one session where we map out your visa route, study-abroad plan or trip and the exact next steps.\n\n` +
+          `Our Travel & Global Mobility consultation is ₦20,000 — a one-to-one session where we map out your visa route, study-abroad plan or trip and the exact next steps.\n\n` +
           `Beyond the consultation, visa and application fees depend on the country, so we confirm them in your session before anything is submitted.`,
-        links: [{ label: 'Book consultation (₦15,000)', href: COMPANY.selar }],
+        links: [{ label: 'Book consultation (₦20,000)', href: COMPANY.selar }],
         quick: ['I need visa help', 'Study abroad', 'Talk to a human'],
       });
     }
     return reply({
       text:
-        `Our published price is the Travel & Tourism consultation: ₦15,000, one-to-one with a consultant who maps your journey and next steps.\n\n` +
+        `Our published price is the Travel & Tourism consultation: ₦20,000, one-to-one with a consultant who maps your journey and next steps.\n\n` +
         `Trips, visas and business services are quoted after we understand your case — no hidden fees, and nothing is confirmed until you agree. Which service is your question about?`,
-      links: [{ label: 'Book consultation (₦15,000)', href: COMPANY.selar }],
+      links: [{ label: 'Book consultation (₦20,000)', href: COMPANY.selar }],
       quick: ['I need visa help', 'Plan a trip', 'What services do you offer?'],
     });
   }
@@ -307,9 +307,9 @@ export function respond(session: Session, rawInput: string): BotReply {
   if (has(t, 'book now', 'book consultation', 'book a consultation', 'appointment', 'schedule')) {
     return reply({
       text:
-        `You can book in two ways:\n• Book the ₦15,000 consultation — a one-to-one with our team to shape your visa route, studies or trip.\n• Or message us on WhatsApp with your destination and dates and we'll take it from there.`,
+        `You can book in two ways:\n• Book the ₦20,000 consultation — a one-to-one with our team to shape your visa route, studies or trip.\n• Or message us on WhatsApp with your destination and dates and we'll take it from there.`,
       links: [
-        { label: 'Book consultation (₦15,000)', href: COMPANY.selar },
+        { label: 'Book consultation (₦20,000)', href: COMPANY.selar },
         { label: 'WhatsApp the team', href: wa('Hello Dresberg, I would like to make a booking. Please help me.') },
       ],
       quick: ['Plan a trip', 'I need visa help'],
@@ -391,10 +391,10 @@ export function respond(session: Session, rawInput: string): BotReply {
   if (has(t, 'pay', 'payment', 'how do i pay', 'transfer', 'bank')) {
     return reply({
       text:
-        `The consultation (₦15,000) is paid securely on our booking page. For trips and services, we send you one clear agreed price first — nothing is charged until you approve your itinerary or plan.\n\n` +
+        `The consultation (₦20,000) is paid securely on our booking page. For trips and services, we send you one clear agreed price first — nothing is charged until you approve your itinerary or plan.\n\n` +
         `If you'd like to pay any other way, WhatsApp us and the team will guide you.`,
       links: [
-        { label: 'Book consultation (₦15,000)', href: COMPANY.selar },
+        { label: 'Book consultation (₦20,000)', href: COMPANY.selar },
         { label: 'Ask on WhatsApp', href: wa('Hello Dresberg, I would like to ask about payment options.') },
       ],
       quick: ['How much does booking cost?', 'Talk to a human'],
@@ -455,8 +455,8 @@ function serviceReply(s: Service, t = ''): BotReply {
       return {
         text:
           `Yes — Study Abroad Programs are part of our Travel & Global Mobility division, alongside Edu-Tourism & Academic Exchange.\n\n` +
-          `We help you choose the right destination and program, then handle the application and visa paperwork with you. The ₦15,000 consultation is the fastest way to map your options properly.`,
-        links: serviceLinks(s).concat([{ label: 'Book consultation (₦15,000)', href: COMPANY.selar }]),
+          `We help you choose the right destination and program, then handle the application and visa paperwork with you. The ₦20,000 consultation is the fastest way to map your options properly.`,
+        links: serviceLinks(s).concat([{ label: 'Book consultation (₦20,000)', href: COMPANY.selar }]),
         quick: ['I need visa help', 'How much does booking cost?', 'Plan a trip'],
       };
     }
@@ -464,8 +464,8 @@ function serviceReply(s: Service, t = ''): BotReply {
       return {
         text:
           `We can help. Our Travel & Global Mobility team handles:\n• Visa Advisory & Applications\n• Study Abroad Programs\n• Citizenship & Residency by Investment\n• Corporate Travel Solutions\n\n` +
-          `Requirements differ by country, so a consultant will check your exact case first — book the ₦15,000 consultation or message us your destination country and we'll advise.`,
-        links: serviceLinks(s).concat([{ label: 'Book consultation (₦15,000)', href: COMPANY.selar }]),
+          `Requirements differ by country, so a consultant will check your exact case first — book the ₦20,000 consultation or message us your destination country and we'll advise.`,
+        links: serviceLinks(s).concat([{ label: 'Book consultation (₦20,000)', href: COMPANY.selar }]),
         quick: ['Study abroad', 'How much does booking cost?', 'Talk to a human'],
       };
     }
