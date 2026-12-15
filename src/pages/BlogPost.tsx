@@ -1,5 +1,5 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CalendarDays, Clock3, User, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, Clock3, ExternalLink, User, Share2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EASE, Reveal, TiltCard } from '../components/motion';
 import { POSTS } from '../data/blog';
@@ -61,6 +61,16 @@ export default function BlogPost() {
           >
             {post.title}
           </motion.h1>
+          {post.subtitle && (
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: EASE, delay: 0.28 }}
+              className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-slate-700"
+            >
+              {post.subtitle}
+            </motion.p>
+          )}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,11 +93,44 @@ export default function BlogPost() {
           <Reveal>
             <p className="text-xl font-medium leading-relaxed text-slate-700">{post.excerpt}</p>
           </Reveal>
-          {post.body.map((para, i) => (
+          {post.body.map((block, i) => (
             <Reveal key={i} delay={0.05} y={18}>
-              <p className="mt-6 leading-[1.85] text-slate-600">{para}</p>
+              {typeof block === 'string' ? (
+                <p className="mt-6 leading-[1.85] text-slate-600">{block}</p>
+              ) : 'heading' in block ? (
+                <h2 className="mt-12 font-display text-2xl font-bold leading-snug text-deep sm:text-3xl">{block.heading}</h2>
+              ) : (
+                <figure className="mt-10">
+                  <img src={block.image} alt={block.alt} loading="lazy" className="aspect-[16/9] w-full rounded-[1.75rem] object-cover shadow-card" />
+                </figure>
+              )}
             </Reveal>
           ))}
+
+          {post.externalUrl && (
+            <Reveal delay={0.08} className="mt-10">
+              <a
+                href={post.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110"
+              >
+                Read the full article on LinkedIn <ExternalLink className="h-4 w-4" />
+              </a>
+            </Reveal>
+          )}
+
+          {post.tags && post.tags.length > 0 && (
+            <Reveal delay={0.1} className="mt-10">
+              <div className="flex flex-wrap gap-2">
+                {post.tags.map((t) => (
+                  <span key={t} className="rounded-full bg-sky-100 px-3.5 py-1.5 text-xs font-semibold text-[#1A2456] ring-1 ring-sky-200">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+          )}
 
           <Reveal delay={0.1} className="mt-12">
             <div className="rounded-[2rem] border border-coral/30 bg-gradient-to-br from-brand/15 to-sun-deep/15 p-8 text-center">
@@ -115,9 +158,8 @@ export default function BlogPost() {
             <h2 className="font-display text-3xl font-bold text-deep">Keep <span className="text-gradient">reading</span></h2>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {related.map((p, i) => (
-              <TiltCard key={p.slug}>
-                <Link to={`/blog/${p.slug}`} className="group block h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card">
+{related.map((p, i) => {
+              const inner = (<>
                   <div className="relative h-44 overflow-hidden">
                     <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" aria-hidden />
@@ -126,12 +168,20 @@ export default function BlogPost() {
                     <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">{p.date} · {p.readTime}</p>
                     <h3 className="mt-2 font-display text-lg font-bold text-deep transition group-hover:text-brand-deep">{p.title}</h3>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-deep">
-                      Read <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      {p.externalUrl ? 'Read on LinkedIn' : 'Read'} {p.externalUrl ? <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1" /> : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />}
                     </span>
                   </div>
-                </Link>
+</>);
+              return (
+              <TiltCard key={p.slug}>
+                {p.externalUrl ? (
+                  <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="group block h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card">{inner}</a>
+                ) : (
+                  <Link to={`/blog/${p.slug}`} className="group block h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card">{inner}</Link>
+                )}
               </TiltCard>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

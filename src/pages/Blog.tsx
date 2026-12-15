@@ -1,22 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, CalendarDays, Clock3, Search, User } from 'lucide-react';
+import { ArrowRight, CalendarDays, Clock3, ExternalLink, Search, User } from 'lucide-react';
 import { PageHero } from '../components/shared';
 import { EASE, Reveal } from '../components/motion';
 import { CATEGORIES, POSTS, type Post } from '../data/blog';
 
 function PostCard({ post, large = false }: { post: Post; large?: boolean }) {
-  return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 32 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.55, ease: EASE }}
-      className={`group overflow-hidden rounded-[1.75rem] border border-black/[0.07] bg-white shadow-card ${large ? 'md:col-span-2' : ''}`}
-    >
-      <Link to={`/blog/${post.slug}`} className="block">
+  const cardBody = (
+    <>
         <div className={`relative overflow-hidden ${large ? 'h-72 sm:h-80' : 'h-52'}`}>
           <img src={post.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-900/95 via-transparent to-transparent" aria-hidden />
@@ -35,10 +27,29 @@ function PostCard({ post, large = false }: { post: Post; large?: boolean }) {
           </h3>
           <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-deep">
-            Read article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            {post.externalUrl ? 'Read on LinkedIn' : 'Read article'} {post.externalUrl ? <ExternalLink className="h-4 w-4" /> : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />}
           </span>
         </div>
-      </Link>
+    </>
+  );
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 32 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.55, ease: EASE }}
+      className={`group overflow-hidden rounded-[1.75rem] border border-black/[0.07] bg-white shadow-card ${large ? 'md:col-span-2' : ''}`}
+    >
+      {post.externalUrl ? (
+        <a href={post.externalUrl} target="_blank" rel="noopener noreferrer" className="block">
+          {cardBody}
+        </a>
+      ) : (
+        <Link to={`/blog/${post.slug}`} className="block">
+          {cardBody}
+        </Link>
+      )}
     </motion.article>
   );
 }
@@ -52,7 +63,7 @@ export default function Blog() {
       POSTS.filter((p) => {
         const inCat = category === 'all' || p.category === category;
         const q = query.trim().toLowerCase();
-        const inQuery = !q || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(q);
+        const inQuery = !q || `${p.title} ${p.subtitle ?? ''} ${p.excerpt} ${p.category} ${(p.tags ?? []).join(' ')}`.toLowerCase().includes(q);
         return inCat && inQuery;
       }),
     [category, query],
