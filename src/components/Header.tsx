@@ -58,7 +58,7 @@ export default function Header() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                `relative rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:px-4 ${
                   isActive ? 'text-deep' : 'text-slate-600 hover:bg-sky-500/10 hover:text-deep'
                 }`
               }
@@ -79,13 +79,13 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex flex-col items-end justify-center gap-1">
+        <div className="flex items-center gap-3 xl:gap-4">
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href={COMPANY.selar}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden whitespace-nowrap rounded-full bg-[#3D5A99] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#3D5A99]/30 transition hover:-translate-y-px hover:bg-[#344E85] hover:shadow-lg hover:shadow-[#3D5A99]/40 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-[#3D5A99] px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-[#3D5A99]/30 transition hover:-translate-y-px hover:bg-[#344E85] hover:shadow-lg hover:shadow-[#3D5A99]/40 sm:inline-flex xl:px-5"
             >
               Book Consultation
             </a>
@@ -100,7 +100,7 @@ export default function Header() {
           </div>
           <a
             href={COMPANY.phoneHref}
-            className="hidden items-center gap-1.5 text-[13px] font-semibold leading-tight text-slate-600 transition hover:text-[#3D5A99] md:flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-sky-100 px-3.5 py-2 text-sm font-bold text-[#1A2456] ring-1 ring-sky-300/60 transition hover:bg-sky-200/80 md:inline-flex"
           >
             <Phone className="h-3.5 w-3.5 text-[#3D5A99]" /> {COMPANY.phoneDisplay}
           </a>
