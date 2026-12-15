@@ -75,6 +75,7 @@ export default function Footer() {
                 ['/', 'Home'],
                 ['/about', 'About Us'],
                 ['/services', 'Our Services'],
+                ['/tourism', 'Tourism'],
                 ['/partnership', 'Partner With Us'],
                 ['/blog', 'Insights & Blog'],
                 ['/careers', 'Careers'],
