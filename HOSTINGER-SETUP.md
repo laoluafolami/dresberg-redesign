@@ -19,6 +19,7 @@ Upload the contents of the built `dist/` folder to the domain's
 `public_html` (File Manager or FTP). The important parts:
 
 - `index.html` and `assets/` — the website
+- `.htaccess` (in the root) — lets page URLs like `/contact` refresh correctly
 - `admin/index.html` — your dashboard
 - `api/*.php` — the backend (includes `.htaccess` protecting `config.php`)
 

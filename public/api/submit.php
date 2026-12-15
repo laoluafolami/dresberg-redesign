@@ -125,6 +125,7 @@ if (!$isBot) {
         'newsletter' => 'Newsletter signup',
         'tourism' => 'Tourism enquiry',
         'quote' => 'Quote request',
+        'partnership' => 'Partnership enquiry',
     ][$type] ?? 'Website form';
 
     $notifyTo = dresberg_setting($pdo, 'notify_emails', (string) ($cfg['notify_emails'] ?? ''));
