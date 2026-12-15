@@ -16,7 +16,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 $in = dresberg_input();
 $type = dresberg_str($in['type'] ?? 'contact', 40);
-$allowed = ['contact', 'careers', 'newsletter', 'tourism', 'quote'];
+$allowed = ['contact', 'careers', 'newsletter', 'tourism', 'quote', 'partnership'];
 if (!in_array($type, $allowed, true)) {
     $type = 'contact';
 }

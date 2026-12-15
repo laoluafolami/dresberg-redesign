@@ -367,10 +367,11 @@ export function respond(session: Session, rawInput: string): BotReply {
   if (has(t, 'about', 'who are you', 'what is dresberg', 'what does dresberg do', 'company')) {
     return reply({
       text:
-        `${COMPANY.name} — “${COMPANY.tagline}.” We're a diversified group based in Abuja connecting Nigeria to the world (and the world to Nigeria) across travel & tourism, e-commerce, and — launching soon — agribusiness, real estate, ICT, learning and trade.\n\n` +
-        `Two divisions are live today, five more are on the way. Want the details?`,
+        `${COMPANY.name} — “${COMPANY.tagline}.” We're a diversified group based in Abuja connecting Nigeria to the world (and the world to Nigeria) across travel & tourism, e-commerce and learning & development — with agribusiness, real estate, ICT and trade launching soon.\n\n` +
+        `Three divisions are live today, four more are on the way. Want the details?`,
       links: [
         { label: 'About us', href: '/about' },
+        { label: 'Partner with us', href: '/partnership' },
         { label: 'Meet our services', href: '/services' },
       ],
       quick: ['What services do you offer?', 'Plan a trip'],

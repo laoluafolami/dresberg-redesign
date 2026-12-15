@@ -33,15 +33,15 @@ export default function Header() {
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex items-center gap-3" aria-label="Dresberg Global home">
-          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-[#3D5A99] shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-            <img src="/Dresberg.png" alt="" className="h-8 w-8 object-contain" />
+          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+            <img src="/Dresberg.png" alt="" className="h-9 w-9 rounded-md object-contain" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-bold tracking-tight text-deep">
-              DRESBERG
+            <span className="block font-display text-lg font-bold tracking-tight text-slate-900">
+              DRES<span className="text-black">BERG</span>
             </span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-              Global Limited
+              Global Limited · {COMPANY.rc}
             </span>
           </span>
         </Link>

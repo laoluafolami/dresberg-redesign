@@ -11,7 +11,6 @@ const ICONS: Record<string, typeof Facebook> = {
   'X (Twitter)': Twitter,
   YouTube: Youtube,
   WhatsApp: MessageCircle,
-  TikTok: MessageCircle,
 };
 
 export default function Footer() {
@@ -26,21 +25,28 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#3D5A99] shadow-glow">
-                <img src="/Dresberg.png" alt="Dresberg logo" className="h-9 w-9 object-contain" />
+              <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-glow">
+                <img src="/Dresberg.png" alt="Dresberg logo" className="h-10 w-10 rounded-md object-contain" />
               </span>
               <span className="leading-tight">
                 <span className="block font-display text-xl font-bold text-white">
                   DRESBERG
                 </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-200">
                   Global Limited
+                </span>
+                <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-200">
+                  {COMPANY.rc}
+                </span>
+                <span className="mt-0.5 block text-[11px] italic text-slate-300">
+                  …{COMPANY.shortTagline}
                 </span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300">
-              Driving Opportunities Beyond Borders — a diversified group connecting people, businesses and
-              ideas across travel, commerce, agriculture, technology and trade from Abuja to the world.
+              Driving Opportunities Beyond Borders — a diversified enterprise connecting people, businesses
+              and opportunities across industries through innovation, strategic partnerships and
+              sustainable enterprise.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {SOCIALS.map((s) => {
@@ -69,6 +75,7 @@ export default function Footer() {
                 ['/', 'Home'],
                 ['/about', 'About Us'],
                 ['/services', 'Our Services'],
+                ['/partnership', 'Partner With Us'],
                 ['/blog', 'Insights & Blog'],
                 ['/careers', 'Careers'],
                 ['/contact', 'Contact Us'],
@@ -131,7 +138,7 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
-                <span>Mon – Fri: 9:00 AM – 5:00 PM<br />E-Commerce: 9 AM – 9 PM daily</span>
+                <span>Mon – Fri: 9:00 AM – 5:00 PM</span>
               </li>
             </ul>
 

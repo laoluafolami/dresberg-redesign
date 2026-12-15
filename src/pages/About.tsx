@@ -96,7 +96,7 @@ export default function About() {
           <SectionHeading
             eyebrow="Our divisions"
             title={<>One group, <span className="text-gradient">many doors to the world</span></>}
-            lead="Six divisions work as one team, so a client can start with a visa consultation and grow into trade, study, shopping or investment — without ever leaving the Dresberg family."
+            lead="Seven divisions work as one team, so a client can start with a visa consultation and grow into trade, study, shopping or investment — without ever leaving the Dresberg family."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {DIVISIONS.map((d, i) => (

@@ -4,7 +4,7 @@
  * back to WhatsApp / email so visitors are never stranded.
  */
 
-export type FormType = 'contact' | 'careers' | 'newsletter' | 'tourism' | 'quote';
+export type FormType = 'contact' | 'careers' | 'newsletter' | 'tourism' | 'quote' | 'partnership';
 
 export interface SubmitResult {
   ok: boolean;

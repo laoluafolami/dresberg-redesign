@@ -98,8 +98,9 @@ export default function Home() {
               transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600"
             >
-              From visa advisory and study abroad to e-commerce, agribusiness and international trade —
-              one diversified group, one promise: <strong className="text-deep">opportunities beyond borders</strong>.
+              Connecting people, businesses and opportunities across borders and industries — through
+              innovation, strategic partnerships and sustainable enterprise.{' '}
+              <strong className="text-deep">One diversified group. One vision. Endless possibilities.</strong>
             </motion.p>
 
             <motion.div
@@ -108,19 +109,14 @@ export default function Home() {
               transition={{ duration: 0.8, ease: EASE, delay: 1.05 }}
               className="mt-9 flex flex-wrap gap-3"
             >
-              <motion.a
-                href={COMPANY.selar}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow"
-              >
-                Book Free Visa Consultation <ArrowRight className="h-4 w-4" />
-              </motion.a>
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-                <Link to="/services" className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-bold text-deep transition hover:bg-white">
-                  Explore Our Services <ArrowUpRight className="h-4 w-4 text-brand-deep" />
+                <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3.5 font-bold text-white shadow-glow">
+                  Explore Our Services <ArrowRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                <Link to="/partnership" className="inline-flex items-center gap-2 rounded-full glass px-6 py-3.5 font-bold text-deep transition hover:bg-white">
+                  Partner With Us <ArrowUpRight className="h-4 w-4 text-brand-deep" />
                 </Link>
               </motion.div>
             </motion.div>
@@ -131,8 +127,8 @@ export default function Home() {
               transition={{ duration: 1, delay: 1.3 }}
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600"
             >
-              <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-brand-deep" /> RC-registered Nigerian company</span>
-              <span className="inline-flex items-center gap-1.5"><Handshake className="h-4 w-4 text-brand-deep" /> Partner with us</span>
+              <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-brand-deep" /> {COMPANY.rc} registered</span>
+              <Link to="/partnership" className="inline-flex items-center gap-1.5 transition hover:text-deep"><Handshake className="h-4 w-4 text-brand-deep" /> Partner with us</Link>
               <span className="inline-flex items-center gap-1.5"><Compass className="h-4 w-4 text-brand-deep" /> 25+ countries reached</span>
             </motion.div>
           </div>
@@ -225,7 +221,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="What we do"
             title={<>Seven divisions. <span className="text-gradient">One global promise.</span></>}
-            lead="A diversified group built to connect Nigeria to the world — and the world to Nigeria. Two divisions are live today; five more are launching soon."
+            lead="A diversified group built to connect Nigeria to the world — and the world to Nigeria. Three divisions are live today; four more are launching soon."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {HOME_SERVICES.map((s, i) => {
@@ -383,20 +379,21 @@ export default function Home() {
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <Reveal>
             <h2 className="font-display text-4xl font-extrabold leading-tight text-deep sm:text-5xl">
-              Ready to go <span className="text-gradient">beyond borders?</span>
+              Ready to explore <span className="text-gradient">what's possible?</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-              Book a consultation, explore a service, or partner with us on your next venture.
-              The world is closer than you think.
+              Whether you are looking for innovative solutions, exploring new opportunities or seeking
+              a strategic business partner, Dresberg is ready to connect with you. Let's build something
+              meaningful together.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
-                Book Consultation ({COMPANY.selarFee}) <ArrowRight className="h-4 w-4" />
-              </a>
+              <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+                Explore Our Services <ArrowRight className="h-4 w-4" />
+              </Link>
               <Link to="/contact" className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-bold text-deep transition hover:bg-white">
                 Talk to our team
               </Link>

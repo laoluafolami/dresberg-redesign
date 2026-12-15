@@ -1,6 +1,8 @@
 export const COMPANY = {
   name: 'Dresberg Global Limited',
+  rc: 'RC 9245679',
   tagline: 'Driving Opportunities Beyond Borders',
+  shortTagline: 'empowering innovation, expanding possibilities!',
   email: 'info@dresbergglobal.com',
   supportEmail: 'support@dresbergglobal.com',
   phoneDisplay: '+234 707 899 8979',
@@ -10,7 +12,6 @@ export const COMPANY = {
   hours: [
     { label: 'Monday – Friday', value: '9:00 AM – 5:00 PM' },
     { label: 'Saturday – Sunday', value: 'Closed' },
-    { label: 'E-Commerce', value: 'Open 9:00 AM – 9:00 PM daily' },
   ],
   selar: 'https://selar.com/776j679167',
   selarFee: '₦15,000',
@@ -21,7 +22,6 @@ export const SOCIALS = [
   { label: 'X (Twitter)', href: 'https://x.com/dresbergglobal' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/dresberg-global-limited/' },
   { label: 'Instagram', href: 'https://www.instagram.com/dresbergglobal/' },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@dresbergglobal?lang=en' },
   { label: 'YouTube', href: 'https://www.youtube.com/@DresbergGlobal' },
   { label: 'WhatsApp', href: 'https://wa.me/2347078998979' },
 ];
@@ -30,6 +30,7 @@ export const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/services', label: 'Services' },
+  { to: '/partnership', label: 'Partner With Us' },
   { to: '/blog', label: 'Blog' },
   { to: '/careers', label: 'Careers' },
   { to: '/contact', label: 'Contact' },
@@ -157,9 +158,8 @@ export const SERVICES: Service[] = [
       'Educational Solutions',
       'Next-Gen Learning',
     ],
-    status: 'coming-soon',
+    status: 'active',
     accent: 'from-coral to-sun-deep',
-    note: 'Advanced programs in development.',
     image: 'https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
   {

@@ -100,7 +100,7 @@ export default function Services() {
       <PageHero
         eyebrow="Our services"
         title="Seven divisions. One standard: excellence."
-        lead="Travel and e-commerce are live today. Five more divisions are in active development — join the waitlist and be first in line."
+        lead="Travel, e-commerce and learning & development are live today. Four more divisions are in active development — join the waitlist and be first in line."
         image="https://images.pexels.com/photos/2226458/pexels-photo-2226458.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
