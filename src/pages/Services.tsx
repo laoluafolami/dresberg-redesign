@@ -411,7 +411,7 @@ export default function Services() {
                 ))}
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <img src="/images/agri-3.jpg" alt="Full-grown chicken reared on the farm" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover sm:h-full sm:aspect-auto" />
+                <img src="/images/agri-3.jpg" alt="Full-grown white hen, shown head-to-toe" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover sm:h-full sm:aspect-auto" />
                 <img src="/images/agri-4.jpg" alt="Freshly harvested yams" loading="lazy" className="aspect-[16/8] w-full rounded-[1.5rem] object-cover sm:h-full sm:aspect-auto" />
               </div>
             </div>
