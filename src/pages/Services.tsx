@@ -365,8 +365,8 @@ export default function Services() {
             </Reveal>
             <Reveal delay={0.08}>
               <div className="grid grid-cols-2 gap-4">
-                <img src="/images/agri-1.jpg" alt="From our farms and ponds" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
-                <img src="/images/agri-2.jpg" alt="Full-grown broiler chicken reared on the farm" loading="lazy" className="mt-8 aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
+                <img src="/images/agri-1.jpg" alt="Fresh Premium Benue Yams from our farms" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
+                <img src="/images/agri-2.jpg" alt="Farmer holding a freshly harvested catfish at our fish pond" loading="lazy" className="mt-8 aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
               </div>
             </Reveal>
           </div>
@@ -411,8 +411,8 @@ export default function Services() {
                 ))}
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <img src="/images/agri-3.jpg" alt="Livestock rearing" loading="lazy" className="aspect-[16/8] w-full rounded-[1.5rem] object-cover" />
-                <img src="/images/agri-4.jpg" alt="Agricultural produce supply" loading="lazy" className="aspect-[16/8] w-full rounded-[1.5rem] object-cover" />
+                <img src="/images/agri-3.jpg" alt="Full-grown chicken reared on the farm" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover sm:h-full sm:aspect-auto" />
+                <img src="/images/agri-4.jpg" alt="Freshly harvested yams" loading="lazy" className="aspect-[16/8] w-full rounded-[1.5rem] object-cover sm:h-full sm:aspect-auto" />
               </div>
             </div>
           </Reveal>
