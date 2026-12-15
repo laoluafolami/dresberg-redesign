@@ -60,7 +60,7 @@ export default function Contact() {
           <div className="space-y-5 lg:col-span-2">
             <Reveal>
               <div className="rounded-[1.75rem] glass p-7">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow">
                   <MapPin className="h-6 w-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-deep">Head office</h3>
@@ -73,7 +73,7 @@ export default function Contact() {
             </Reveal>
             <Reveal delay={0.08}>
               <a href={`mailto:${COMPANY.email}`} className="group block rounded-[1.75rem] glass p-7 transition hover:bg-white/[0.08]">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow transition-transform group-hover:-rotate-6">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow transition-transform group-hover:-rotate-6">
                   <Mail className="h-6 w-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-deep">Email us</h3>
@@ -192,7 +192,7 @@ export default function Contact() {
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110"
                   >
                     <Send className="h-4 w-4" /> {sending ? 'Sending…' : 'Send message'}
                   </motion.button>

@@ -114,7 +114,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow"
+                className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow"
               >
                 Book Free Visa Consultation <ArrowRight className="h-4 w-4" />
               </motion.a>
@@ -168,7 +168,7 @@ export default function Home() {
               className="animate-floaty absolute -left-3 top-14 lg:-left-12"
             >
               <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-card">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-coral to-sun-deep text-white"><Plane className="h-5 w-5" /></span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#3D5A99] hover:bg-[#344E85] text-white"><Plane className="h-5 w-5" /></span>
                 <span className="leading-tight">
                   <span className="block font-display text-sm font-bold text-deep">Global Mobility</span>
                   <span className="block text-xs text-slate-600">Visas · Study · Tourism</span>
@@ -182,7 +182,7 @@ export default function Home() {
               className="animate-floaty absolute -right-3 bottom-28 [animation-delay:1.2s] lg:-right-10"
             >
               <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-card">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-deep text-white"><ShoppingBag className="h-5 w-5" /></span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#3D5A99] hover:bg-[#344E85] text-white"><ShoppingBag className="h-5 w-5" /></span>
                 <span className="leading-tight">
                   <span className="block font-display text-sm font-bold text-deep">E-Commerce</span>
                   <span className="block text-xs text-slate-600">Open 9 AM – 9 PM daily</span>
@@ -274,7 +274,7 @@ export default function Home() {
             })}
           </div>
           <Reveal delay={0.1} className="mt-10 text-center">
-            <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+            <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
               View all services <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
@@ -394,7 +394,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+              <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                 Book Consultation ({COMPANY.selarFee}) <ArrowRight className="h-4 w-4" />
               </a>
               <Link to="/contact" className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-bold text-deep transition hover:bg-white">

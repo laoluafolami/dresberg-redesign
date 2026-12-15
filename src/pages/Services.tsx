@@ -21,7 +21,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         <img src={service.image} alt={service.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" aria-hidden />
         <div className={`absolute inset-0 bg-gradient-to-br ${service.accent} opacity-10 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-20`} aria-hidden />
-        <span className={`absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold shadow-lg ${active ? 'bg-brand text-white' : 'bg-deep text-cream'}`}>
+        <span className={`absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold shadow-lg ${active ? 'bg-[#3D5A99] hover:bg-[#344E85] text-white' : 'bg-deep text-cream'}`}>
           {active ? <><CheckCircle2 className="h-3.5 w-3.5" /> Available now</> : <><Clock3 className="h-3.5 w-3.5" /> Coming soon</>}
         </span>
         <span className="absolute bottom-4 right-5 font-display text-5xl font-extrabold text-deep/15">
@@ -48,12 +48,12 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
               href={service.cta.href}
               target={service.cta.external ? '_blank' : undefined}
               rel={service.cta.external ? 'noopener noreferrer' : undefined}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110"
             >
               {service.cta.label} <ArrowRight className="h-4 w-4" />
             </a>
           ) : active ? (
-            <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
+            <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
               Get started <ArrowRight className="h-4 w-4" />
             </a>
           ) : (
@@ -65,7 +65,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
             Talk to our team
           </Link>
           {service.id === 'travel' && (
-            <Link to="/tourism" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white shadow-card transition hover:bg-brand-deep">
+            <Link to="/tourism" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] px-6 py-3 font-bold text-white shadow-card transition hover:bg-[#344E85]">
               Explore tourism <ArrowRight className="h-4 w-4" />
             </Link>
           )}
@@ -127,7 +127,7 @@ export default function Services() {
                   {filter === id && (
                     <motion.span
                       layoutId="service-filter"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-coral to-sun-deep shadow-glow"
+                      className="absolute inset-0 rounded-full bg-[#3D5A99] shadow-glow"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -153,7 +153,7 @@ export default function Services() {
                 lead={`A ${COMPANY.selarFee} visa consultation with our mobility team — credited when you proceed with your application. No obligation, just clarity.`}
               />
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+                <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                   Book now on Selar <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link to="/contact" className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-bold text-deep transition hover:bg-white">

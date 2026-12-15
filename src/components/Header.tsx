@@ -33,7 +33,7 @@ export default function Header() {
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex items-center gap-3" aria-label="Dresberg Global home">
-          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-coral via-sun to-brand shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-[#3D5A99] shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
             <img src="/Dresberg.png" alt="" className="h-8 w-8 object-contain" />
           </span>
           <span className="leading-tight">
@@ -84,7 +84,7 @@ export default function Header() {
             href={COMPANY.selar}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-gradient-to-r from-coral to-sun-deep px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 sm:inline-flex"
+            className="hidden rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 sm:inline-flex"
           >
             Book Consultation
           </a>
@@ -133,7 +133,7 @@ export default function Header() {
                 href={COMPANY.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-coral to-sun-deep px-4 py-3.5 font-bold text-white"
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#3D5A99] hover:bg-[#344E85] px-4 py-3.5 font-bold text-white"
               >
                 <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
               </a>

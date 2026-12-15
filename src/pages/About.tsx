@@ -15,7 +15,7 @@ export default function About() {
         image="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1920"
       >
         <div className="flex flex-wrap gap-3">
-          <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
+          <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
             Explore our services <ArrowRight className="h-4 w-4" />
           </Link>
           <Link to="/careers" className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 font-bold text-deep transition hover:bg-white">
@@ -102,7 +102,7 @@ export default function About() {
             {DIVISIONS.map((d, i) => (
               <TiltCard key={d.title}>
                 <div className="group h-full rounded-3xl border border-black/[0.07] bg-white p-7 transition hover:border-brand-bright/40">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep font-display text-lg font-extrabold text-white shadow-glow">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] font-display text-lg font-extrabold text-white shadow-glow">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <h3 className="mt-5 font-display text-xl font-bold text-deep">{d.title}</h3>
@@ -148,7 +148,7 @@ export default function About() {
                   or reach us instantly on WhatsApp, email and phone.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
+                  <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
                     <Globe2 className="h-4 w-4" /> Contact us
                   </Link>
                   <Link to="/services" className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 font-bold text-deep transition hover:bg-white">

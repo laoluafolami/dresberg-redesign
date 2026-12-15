@@ -98,7 +98,7 @@ export default function Blog() {
                     {category === c.id && (
                       <motion.span
                         layoutId="blog-cat"
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-coral to-sun-deep shadow-glow"
+                        className="absolute inset-0 rounded-full bg-[#3D5A99] shadow-glow"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -115,7 +115,7 @@ export default function Blog() {
               <p className="mt-2 text-slate-600">Try a different keyword — or browse everything.</p>
               <button
                 onClick={() => { setQuery(''); setCategory('all'); }}
-                className="mt-6 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110"
+                className="mt-6 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110"
               >
                 Show all articles
               </button>

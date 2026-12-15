@@ -108,7 +108,7 @@ export default function Tourism() {
               Tailor-made holidays across Africa and beyond — visas, flights and stays planned as one journey, from our Abuja office to wherever you’re headed.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#destinations" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+              <a href="#destinations" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                 Browse destinations <ArrowRight className="h-4 w-4" />
               </a>
               <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
@@ -142,7 +142,7 @@ export default function Tourism() {
                 <option>1 traveller</option><option>2 travellers</option><option>3–4 travellers</option><option>5+ travellers</option><option>A group</option>
               </select>
             </label>
-            <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+            <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
               Book now <ArrowUpRight className="h-4 w-4" />
             </button>
           </motion.form>
@@ -272,7 +272,7 @@ export default function Tourism() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={wa("Hello Dresberg, I'd like to book the Morocco journey (medina to Sahara). Please share dates and prices.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+              <a href={wa("Hello Dresberg, I'd like to book the Morocco journey (medina to Sahara). Please share dates and prices.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                 Book this journey <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link to="/services#travel" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-7 py-3.5 font-bold text-deep transition hover:border-coral/50">
@@ -299,7 +299,7 @@ export default function Tourism() {
               <Reveal key={step.title} delay={i * 0.08} className="h-full">
                 <div className="group relative h-full overflow-hidden rounded-[1.75rem] border border-black/[0.06] bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-coral/30 hover:shadow-glow sm:p-8">
                   <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 font-display text-[5.5rem] font-extrabold leading-none text-deep/[0.06] transition-colors duration-500 group-hover:text-coral/15">0{i + 1}</span>
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
                     <step.icon className="h-6 w-6" />
                   </span>
                   <h3 className="relative mt-5 font-display text-[1.35rem] font-bold text-deep">{step.title}</h3>
@@ -319,7 +319,7 @@ export default function Tourism() {
                   <p className="font-display text-lg font-bold text-deep">Talk it through first — no commitment</p>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">A two-minute call is often enough to price a trip properly, dates, visas and all.</p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a href={wa('Hello Dresberg, I would like to talk through a trip before booking.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
+                    <a href={wa('Hello Dresberg, I would like to talk through a trip before booking.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
                       Chat with a consultant <ArrowUpRight className="h-4 w-4" />
                     </a>
                     <a href={`tel:${COMPANY.phoneHref.replace('tel:', '')}`} className="text-sm font-bold text-brand-deep hover:text-coral-deep">{COMPANY.phoneDisplay}</a>
@@ -376,7 +376,7 @@ export default function Tourism() {
             <h2 className="font-display text-4xl font-extrabold sm:text-5xl">Your next story starts with a date.</h2>
             <p className="mt-4 leading-relaxed text-white/85">Tell us where and when — we’ll come back with a route and a price. Prefer to talk it through first? Book the ₦15,000 consultation and bring your questions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={wa('Hello Dresberg, I’d like to book a tourism trip. Please help me plan it.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+              <a href={wa('Hello Dresberg, I’d like to book a tourism trip. Please help me plan it.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                 Book now <ArrowUpRight className="h-4 w-4" />
               </a>
               <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">

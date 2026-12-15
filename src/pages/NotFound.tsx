@@ -16,7 +16,7 @@ export default function NotFound() {
         <motion.div
           animate={{ y: [0, -12, 0], rotate: [0, 4, -4, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          className="mx-auto grid h-20 w-20 place-items-center rounded-[1.6rem] bg-gradient-to-br from-coral to-sun-deep shadow-glow"
+          className="mx-auto grid h-20 w-20 place-items-center rounded-[1.6rem] bg-[#3D5A99] shadow-glow"
         >
           <Compass className="h-10 w-10 text-deep" />
         </motion.div>
@@ -28,7 +28,7 @@ export default function NotFound() {
           The page you're looking for doesn't exist — but plenty of global opportunities do. Let's get you back on course.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link to="/" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+          <Link to="/" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
             <Home className="h-4 w-4" /> Back home
           </Link>
           <Link to="/services" className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-bold text-deep transition hover:bg-white">

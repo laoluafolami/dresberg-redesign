@@ -88,7 +88,7 @@ export function Dresbot() {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-coral to-sun-deep px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
         >
           {l.label}
         </a>
@@ -97,7 +97,7 @@ export function Dresbot() {
           key={l.label}
           to={l.href ?? '/'}
           onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-coral to-sun-deep px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
         >
           {l.label}
         </Link>
@@ -117,7 +117,7 @@ export function Dresbot() {
             className="flex h-[min(34rem,calc(100dvh-7rem))] w-80 max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-3xl glass shadow-card sm:w-96"
           >
             {/* header */}
-            <div className="flex items-center gap-3 bg-gradient-to-r from-coral to-sun-deep px-5 py-4 text-white">
+            <div className="flex items-center gap-3 bg-[#3D5A99] hover:bg-[#344E85] px-5 py-4 text-white">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/20 ring-1 ring-white/40">
                 <Bot className="h-5 w-5" />
               </span>
@@ -151,7 +151,7 @@ export function Dresbot() {
               {messages.map((m) =>
                 m.role === 'user' ? (
                   <div key={m.id} className="flex justify-end">
-                    <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-gradient-to-br from-coral to-sun-deep px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm">
+                    <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-[#3D5A99] hover:bg-[#344E85] px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm">
                       {m.text}
                     </p>
                   </div>
@@ -226,7 +226,7 @@ export function Dresbot() {
                   type="submit"
                   disabled={!draft.trim() || typing}
                   aria-label="Send message"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow transition hover:brightness-110 disabled:opacity-40"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow transition hover:brightness-110 disabled:opacity-40"
                 >
                   <Send className="h-4.5 w-4.5" />
                 </button>
@@ -249,7 +249,7 @@ export function Dresbot() {
         whileTap={{ scale: 0.92 }}
         aria-label={open ? 'Close chat assistant' : 'Open chat assistant — Dresbot'}
         aria-expanded={open}
-        className="animate-pulse-ring grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow"
+        className="animate-pulse-ring grid h-14 w-14 place-items-center rounded-full bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </motion.button>

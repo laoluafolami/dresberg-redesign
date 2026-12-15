@@ -66,7 +66,7 @@ function JobCard({ job, index }: { job: Job; index: number }) {
               sessionStorage.setItem('dresberg-position', job.title);
               window.dispatchEvent(new CustomEvent('dresberg-select-position', { detail: job.title }));
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-coral to-sun-deep px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110"
           >
             Apply now <ArrowRight className="h-4 w-4" />
           </a>
@@ -134,7 +134,7 @@ export default function Careers() {
         lead="Join a diversified, growing group where your work touches travel, commerce, food, technology and trade. Your next chapter starts here."
         image="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1920"
       >
-        <a href="#openings" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
+        <a href="#openings" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
           See open roles <ArrowRight className="h-4 w-4" />
         </a>
       </PageHero>
@@ -149,7 +149,7 @@ export default function Careers() {
               return (
                 <Reveal key={b.title} delay={(i % 3) * 0.07} y={26}>
                   <div className="group h-full rounded-3xl glass p-7 transition hover:-translate-y-1">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-sun-deep text-white shadow-glow transition-transform group-hover:-rotate-6 group-hover:scale-110">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow transition-transform group-hover:-rotate-6 group-hover:scale-110">
                       <Icon className="h-6 w-6" />
                     </span>
                     <h3 className="mt-4 font-display text-lg font-bold text-deep">{b.title}</h3>
@@ -179,7 +179,7 @@ export default function Careers() {
                   className={`relative rounded-full px-5 py-2.5 text-sm font-bold transition ${dept === d.id ? 'text-deep' : 'glass text-slate-600 hover:text-deep'}`}
                 >
                   {dept === d.id && (
-                    <motion.span layoutId="career-dept" className="absolute inset-0 rounded-full bg-gradient-to-r from-coral to-sun-deep shadow-glow" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                    <motion.span layoutId="career-dept" className="absolute inset-0 rounded-full bg-[#3D5A99] shadow-glow" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                   )}
                   <span className="relative">{d.name}</span>
                 </button>
@@ -268,7 +268,7 @@ export default function Careers() {
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110"
                   >
                     <Send className="h-4 w-4" /> {sending ? 'Sending…' : 'Submit application'}
                   </motion.button>

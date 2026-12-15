@@ -66,7 +66,7 @@ export function LegalShell({
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-coral/30 bg-gradient-to-br from-brand/15 to-sun-deep/15 p-7">
               <p className="font-display text-lg font-bold text-deep">Questions about this policy?</p>
               <div className="flex flex-wrap gap-2.5">
-                <a href={`mailto:${COMPANY.supportEmail}`} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
+                <a href={`mailto:${COMPANY.supportEmail}`} className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
                   {COMPANY.supportEmail} <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link to="/contact" className="rounded-full glass px-5 py-2.5 text-sm font-bold text-deep transition hover:bg-white">

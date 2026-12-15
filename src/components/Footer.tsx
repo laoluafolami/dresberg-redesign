@@ -19,21 +19,21 @@ export default function Footer() {
   const [subscribed, setSubscribed] = useState(false);
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-navy-900">
+    <footer className="relative overflow-hidden border-t border-white/10" style={{ background: 'linear-gradient(to bottom, #1A2456 0%, #2C3E7A 55%, #46679F 100%)' }}>
       <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-coral/25 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral via-sun to-brand shadow-glow">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#3D5A99] shadow-glow">
                 <img src="/Dresberg.png" alt="Dresberg logo" className="h-9 w-9 object-contain" />
               </span>
               <span className="leading-tight">
                 <span className="block font-display text-xl font-bold text-white">
                   DRESBERG
                 </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
                   Global Limited
                 </span>
               </span>
@@ -100,13 +100,13 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link to="/privacy" className="text-slate-400 transition hover:text-white">Privacy Policy</Link>
+                <Link to="/privacy" className="text-slate-300 transition hover:text-white">Privacy Policy</Link>
               </li>
               <li>
-                <Link to="/terms" className="text-slate-400 transition hover:text-white">Terms of Service</Link>
+                <Link to="/terms" className="text-slate-300 transition hover:text-white">Terms of Service</Link>
               </li>
               <li>
-                <Link to="/cookies" className="text-slate-400 transition hover:text-white">Cookie Policy</Link>
+                <Link to="/cookies" className="text-slate-300 transition hover:text-white">Cookie Policy</Link>
               </li>
             </ul>
           </nav>
@@ -145,7 +145,7 @@ export default function Footer() {
                 }
               }}
             >
-              <label htmlFor="footer-newsletter" className="text-xs font-semibold text-slate-400">
+              <label htmlFor="footer-newsletter" className="text-xs font-semibold text-slate-300">
                 Global opportunities, monthly
               </label>
               {subscribed ? (
@@ -163,7 +163,7 @@ export default function Footer() {
                     placeholder="Your email address"
                     className="w-full bg-transparent px-4 text-sm text-white placeholder:text-slate-500 focus:outline-none"
                   />
-                  <button type="submit" className="shrink-0 rounded-full bg-gradient-to-r from-coral to-sun-deep px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
+                  <button type="submit" className="shrink-0 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110">
                     Subscribe
                   </button>
                 </div>
@@ -172,7 +172,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-400 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-200 sm:flex-row">
           <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/privacy" className="transition hover:text-white">Privacy Policy</Link>

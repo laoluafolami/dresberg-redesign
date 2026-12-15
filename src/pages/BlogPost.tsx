@@ -96,7 +96,7 @@ export default function BlogPost() {
                 Talk to the Dresberg team — first consultations are free, and structured visa assessments start at {COMPANY.selarFee}.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-coral to-sun-deep px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
+                <a href={COMPANY.selar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 font-bold text-white shadow-glow transition hover:brightness-110">
                   Book a consultation <ArrowRight className="h-4 w-4" />
                 </a>
                 <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 font-bold text-deep transition hover:bg-white">
