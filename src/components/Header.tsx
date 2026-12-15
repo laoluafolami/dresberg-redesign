@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { COMPANY, NAV_LINKS } from '../data/content';
 
+// Partnership is reached via hero/footer/Dresbot — kept out of the header nav.
+const HEADER_LINKS = NAV_LINKS.filter((l) => l.to !== '/partnership');
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -47,7 +50,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
+          {HEADER_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -73,29 +76,31 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-col items-end justify-center gap-1">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href={COMPANY.selar}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden whitespace-nowrap rounded-full bg-[#3D5A99] px-5 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#344E85] sm:inline-flex"
+            >
+              Book Consultation
+            </a>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="grid h-10 w-10 place-items-center rounded-full glass text-deep lg:hidden"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
           <a
             href={COMPANY.phoneHref}
-            className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-coral-deep md:flex"
+            className="hidden items-center gap-1.5 text-[13px] font-semibold leading-tight text-slate-600 transition hover:text-[#3D5A99] md:flex"
           >
-            <Phone className="h-4 w-4 text-coral-deep" /> {COMPANY.phoneDisplay}
+            <Phone className="h-3.5 w-3.5 text-[#3D5A99]" /> {COMPANY.phoneDisplay}
           </a>
-          <a
-            href={COMPANY.selar}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 sm:inline-flex"
-          >
-            Book Consultation
-          </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="grid h-11 w-11 place-items-center rounded-full glass text-deep lg:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
 
@@ -110,7 +115,7 @@ export default function Header() {
             aria-label="Mobile"
           >
             <div className="space-y-1 px-4 pb-6 pt-2">
-              {NAV_LINKS.map((link, i) => (
+              {HEADER_LINKS.map((link, i) => (
                 <motion.div
                   key={link.to}
                   initial={{ opacity: 0, x: -18 }}
