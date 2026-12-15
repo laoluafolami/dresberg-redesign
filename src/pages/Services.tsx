@@ -366,7 +366,7 @@ export default function Services() {
             <Reveal delay={0.08}>
               <div className="grid grid-cols-2 gap-4">
                 <img src="/images/agri-1.jpg" alt="Fresh Premium Benue Yams from our farms" loading="lazy" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
-                <img src="/images/agri-2.jpg" alt="Farmer holding a freshly harvested catfish at our fish pond" loading="lazy" className="mt-8 aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
+                <img src="/images/agri-2.jpg" alt="Catfish growing in our farm tank" loading="lazy" className="mt-8 aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-card" />
               </div>
             </Reveal>
           </div>
