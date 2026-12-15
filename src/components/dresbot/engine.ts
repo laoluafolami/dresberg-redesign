@@ -266,6 +266,11 @@ function leadAnswer(session: Session, rawInput: string, t: string): BotReply | n
       quick: QUICK_MAIN,
     });
   }
+  if (t.includes('?')) {
+    // Visitor asked a question instead of sharing details — answer it.
+    session.lead.stage = 0;
+    return null;
+  }
   if (session.lead.stage === 1) {
     const name = cleanName(rawInput);
     if (!name || name.split(' ').length > 4) {

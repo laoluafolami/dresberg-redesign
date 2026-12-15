@@ -107,15 +107,41 @@ export function Dresbot() {
     }
   };
 
+  const userCountRef = useRef(0);
+  const leadPromptedRef = useRef(false);
+
   const send = (raw: string) => {
     const text = raw.trim();
     if (!text || typing) return;
+    userCountRef.current += 1;
     setMessages((m) => [...m, { id: nextId++, role: 'user', text }]);
     setDraft('');
     setQuick([]);
-    const reply = respond(sessionRef.current, text);
-    persistLead(sessionRef.current.lead);
+    const session = sessionRef.current;
+    const reply = respond(session, text);
+    persistLead(session.lead);
     pushBot(reply);
+
+    // Proactive lead capture: after the second answered question, politely
+    // ask for name/email once per conversation if we don't have them yet.
+    // (Without this, a plain Q&A never triggers the capture flow.)
+    if (
+      userCountRef.current >= 2 &&
+      !leadPromptedRef.current &&
+      session.lead.stage === 0 &&
+      !session.lead.name &&
+      !session.lead.email
+    ) {
+      leadPromptedRef.current = true;
+      session.lead.stage = 1;
+      session.lead.purpose = 'following up on your chat';
+      const promptText =
+        "Quick one before you go — so the Dresberg team can follow up with you properly, what's your name? Just type it, or tap Skip and we'll keep chatting here.";
+      setTimeout(() => {
+        pushBot({ text: promptText, quick: ['Skip'] });
+      }, typingDelay(reply.text) + 500);
+    }
+
     inputRef.current?.focus();
   };
 
