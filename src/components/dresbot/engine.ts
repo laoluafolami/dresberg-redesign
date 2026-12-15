@@ -236,7 +236,7 @@ function leadComplete(session: Session, context?: string): BotReply {
   });
 }
 
-function leadAskName(session: Session, purpose: string, context?: string): BotReply {
+export function leadAskName(session: Session, purpose: string, context?: string): BotReply {
   session.lead.stage = 1;
   session.lead.purpose = purpose;
   return reply({
@@ -245,7 +245,7 @@ function leadAskName(session: Session, purpose: string, context?: string): BotRe
   });
 }
 
-function leadAskEmail(session: Session, context?: string): BotReply {
+export function leadAskEmail(session: Session, context?: string): BotReply {
   session.lead.stage = 2;
   return reply({
     text: `${context ? `${context}\n\n` : ''}Nice to meet you, ${firstName(session.lead.name)}! What's the best email address for a reply? (e.g. you@example.com) — or type "skip" and we'll just use this chat.`,
@@ -254,7 +254,8 @@ function leadAskEmail(session: Session, context?: string): BotReply {
 }
 
 function leadAnswer(session: Session, rawInput: string, t: string): BotReply | null {
-  if (has(t, 'plan a trip', 'what services', 'visa help', 'how much', 'talk to a human', 'study abroad')) {
+  const atStartGate = session.lead.purpose === 'starting your chat';
+  if (!atStartGate && has(t, 'plan a trip', 'what services', 'visa help', 'how much', 'talk to a human', 'study abroad')) {
     session.lead.stage = 0;
     return null;
   }
@@ -266,7 +267,7 @@ function leadAnswer(session: Session, rawInput: string, t: string): BotReply | n
       quick: QUICK_MAIN,
     });
   }
-  if (t.includes('?')) {
+  if (!atStartGate && t.includes('?')) {
     // Visitor asked a question instead of sharing details — answer it.
     session.lead.stage = 0;
     return null;

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, MessageCircle, Send, X } from 'lucide-react';
 import { COMPANY } from '../../data/content';
 import { EASE } from '../motion';
-import { freshSession, respond, welcomeReply, type BotLink, type Session } from './engine';
+import { freshSession, leadAskEmail, leadAskName, respond, welcomeReply, type BotLink, type Session } from './engine';
 import { saveChat } from '../../lib/api';
 
 interface Msg {
@@ -59,6 +59,7 @@ export function Dresbot() {
   const [quick, setQuick] = useState<string[]>([]);
   const [draft, setDraft] = useState('');
   const [typing, setTyping] = useState(false);
+  const [leadGate, setLeadGate] = useState(false);
   const sessionRef = useRef<Session>(initialSession());
   const chatSessionIdRef = useRef<string>(`chat-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -101,7 +102,21 @@ export function Dresbot() {
     if (next) {
       if (!started) {
         setStarted(true);
-        pushBot(welcomeReply(sessionRef.current.lead.name || undefined));
+        const session = sessionRef.current;
+        const welcome = welcomeReply(session.lead.name || undefined);
+        pushBot(welcome);
+
+        // Start-of-chat gate: new visitors give name + email (and see them
+        // confirmed) before topic questions unlock. Returning visitors who
+        // already shared both skip straight in.
+        if (!(session.lead.name && session.lead.email)) {
+          setLeadGate(true);
+          leadPromptedRef.current = true;
+          const prompt = session.lead.name
+            ? leadAskEmail(session)
+            : leadAskName(session, 'starting your chat');
+          setTimeout(() => pushBot(prompt), typingDelay(welcome.text) + 500);
+        }
       }
       setTimeout(() => inputRef.current?.focus(), 350);
     }
@@ -120,6 +135,9 @@ export function Dresbot() {
     const session = sessionRef.current;
     const reply = respond(session, text);
     persistLead(session.lead);
+    if (leadGate && (session.lead.stage === 0 || session.lead.stage === 3)) {
+      setLeadGate(false);
+    }
     pushBot(reply);
 
     // Proactive lead capture: after the second answered question, politely
