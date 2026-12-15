@@ -34,17 +34,20 @@ export default function Header() {
         scrolled ? 'border-b border-black/[0.06] bg-cream/90 shadow-card backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="group flex items-center gap-3" aria-label="Dresberg Global home">
-          <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-glow transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-            <img src="/Dresberg.png" alt="" className="h-9 w-9 rounded-md object-contain" />
+      <div className="mx-auto flex h-[84px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="group flex items-center gap-3.5" aria-label="Dresberg Global home">
+          <span className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-400 via-sky-500 to-[#3D5A99] shadow-glow ring-2 ring-white/70 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+            <img src="/Dresberg.png" alt="" className="h-12 w-12 rounded-lg object-contain drop-shadow-sm" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-bold tracking-tight text-slate-900">
-              DRES<span className="text-black">BERG</span>
+            <span className="block font-display text-[22px] font-extrabold tracking-tight text-deep">
+              DRESBERG
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-              Global Limited · {COMPANY.rc}
+            <span className="block text-[10px] font-bold uppercase tracking-[0.28em] text-slate-500">
+              Global Limited
+            </span>
+            <span className="mt-1 inline-flex items-center rounded-full bg-sky-500/15 px-2 py-px text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#3D5A99] ring-1 ring-sky-500/30">
+              {COMPANY.rc}
             </span>
           </span>
         </Link>
@@ -56,7 +59,7 @@ export default function Header() {
               to={link.to}
               className={({ isActive }) =>
                 `relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  isActive ? 'text-deep' : 'text-slate-600 hover:text-deep'
+                  isActive ? 'text-deep' : 'text-slate-600 hover:bg-sky-500/10 hover:text-deep'
                 }`
               }
             >
@@ -82,7 +85,7 @@ export default function Header() {
               href={COMPANY.selar}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden whitespace-nowrap rounded-full bg-[#3D5A99] px-5 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#344E85] sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-[#3D5A99] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#3D5A99]/30 transition hover:-translate-y-px hover:bg-[#344E85] hover:shadow-lg hover:shadow-[#3D5A99]/40 sm:inline-flex"
             >
               Book Consultation
             </a>
@@ -103,6 +106,7 @@ export default function Header() {
           </a>
         </div>
       </div>
+      <div className={`h-[3px] bg-gradient-to-r from-sky-400 via-[#3D5A99] to-sky-300 transition-opacity duration-500 ${scrolled ? 'opacity-90' : 'opacity-40'}`} aria-hidden />
 
       <AnimatePresence>
         {open && (
