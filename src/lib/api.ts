@@ -73,13 +73,23 @@ export function extractContacts(messages: ChatMessageLite[]) {
 }
 
 /** Save a Dresbot transcript. Called debounced from the chat component. */
-export function saveChat(sessionId: string, messages: ChatMessageLite[]) {
+export function saveChat(
+  sessionId: string,
+  messages: ChatMessageLite[],
+  contactOverride?: { name?: string; email?: string; phone?: string },
+) {
   if (!sessionId || messages.length === 0) return;
+  const extracted = extractContacts(messages);
+  const contact = {
+    name: contactOverride?.name || extracted.name,
+    email: (contactOverride?.email || extracted.email).toLowerCase(),
+    phone: contactOverride?.phone || extracted.phone,
+  };
   const body = {
     sessionId,
     page: typeof window !== 'undefined' ? window.location.pathname : '',
     messages,
-    contact: extractContacts(messages),
+    contact,
   };
   // sendBeacon survives page close; fetch fallback for older browsers.
   try {

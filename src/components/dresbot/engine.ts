@@ -1,4 +1,6 @@
-import { COMPANY, SERVICES, type Service } from '../../data/content';
+import { COMPANY, SERVICES, SOCIALS, type Service } from '../../data/content';
+import { JOBS } from '../../data/jobs';
+import { POSTS } from '../../data/blog';
 
 /**
  * Dresbot knowledge engine.
@@ -29,12 +31,21 @@ export interface Booking {
   stage: 0 | 1 | 2 | 3; // 0 idle, then asks destination -> month -> travellers
 }
 
+export interface Lead {
+  name: string;
+  email: string;
+  /** 0 none, 1 awaiting name, 2 awaiting email, 3 captured */
+  stage: 0 | 1 | 2 | 3;
+  purpose: string;
+}
+
 export interface Session {
+  turns: number;
+  greeted: boolean;
   lastTopic: string | null;
   lastDestination: string | null;
-  greeted: boolean;
   booking: Booking;
-  turns: number;
+  lead: Lead;
 }
 
 export const freshSession = (): Session => ({
@@ -43,6 +54,7 @@ export const freshSession = (): Session => ({
   greeted: false,
   booking: { stage: 0 },
   turns: 0,
+  lead: { name: '', email: '', stage: 0, purpose: '' },
 });
 
 const wa = (msg: string) => `${COMPANY.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -65,15 +77,16 @@ export const DESTINATIONS: Destination[] = [
   { name: 'Cape Town', region: 'Western Cape, South Africa', days: '4–7 days', blurb: 'Table Mountain mornings, wineland afternoons and penguins at Boulders Beach.', aliases: ['cape town', 'south africa', 'capetown'], bestFor: 'city-and-sea breaks with great food' },
   { name: 'Dubai', region: 'United Arab Emirates', days: '3–5 days', blurb: 'Record-breaking towers, desert safaris and souks — the city break that does everything.', aliases: ['dubai', 'uae', 'emirates', 'abu dhabi'], bestFor: 'shopping, skyline city breaks and family trips' },
   { name: 'Türkiye', region: 'Istanbul & Cappadocia', days: '6–9 days', blurb: 'Sunrise balloons over fairy chimneys and two continents in a single Istanbul afternoon.', aliases: ['türkiye', 'turkiye', 'turkey', 'istanbul', 'cappadocia'], bestFor: 'culture, food and once-in-a-lifetime balloon flights' },
+  { name: 'Morocco', region: 'North Africa', days: '7 days', blurb: 'Medinas, Atlas views and a night in the Sahara — a tailor-made week from Marrakech to the desert.', aliases: ['moroccan', 'marrakech', 'casablanca', 'sahara'], bestFor: 'colourful cities, culture and desert nights' },
 ];
 
 const SERVICE_KEYWORDS: Record<string, string[]> = {
-  travel: ['visa', 'travel', 'tourism', 'mobility', 'passport', 'study abroad', 'abroad', 'residency', 'citizenship', 'destination management', 'corporate travel', 'flight'],
+  travel: ['visa', 'travel', 'tourism', 'mobility', 'passport', 'study abroad', 'abroad', 'residency', 'citizenship', 'destination management', 'corporate travel', 'flight', 'relocat', 'work abroad', 'live abroad', 'move abroad', 'trip', 'holiday', 'tour', 'hotel', 'schengen', 'japa'],
   ecommerce: ['ecommerce', 'e-commerce', 'e commerce', 'shop', 'marketplace', 'online store', 'sell online', 'digital market'],
-  agribusiness: ['agribusiness', 'agriculture', 'farming', 'farm', 'food processing', 'livestock', 'crop'],
+  agribusiness: ['agribusiness', 'agriculture', 'farming', 'farm', 'food processing', 'livestock', 'crop', 'yam', 'catfish', 'chicken', 'poultry', 'maize', 'groundnut'],
   realestate: ['real estate', 'property', 'house', 'housing', 'land', 'apartment', 'rent'],
-  ict: ['ict', 'it services', 'software', 'technology', 'tech', 'app', 'website', 'digital transformation', 'innovation hub'],
-  learning: ['learning', 'training', 'course', 'education program', 'professional development', 'class', 'coaching'],
+  ict: ['ict', 'it services', 'software', 'technology', 'tech', 'app', 'website', 'digital transformation', 'innovation hub', 'dlie', 'crm'],
+  learning: ['learning', 'training', 'course', 'education program', 'professional development', 'class', 'coaching', 'edu-tourism', 'edu tourism', 'exchange program', 'summer school'],
   trade: ['trade', 'logistics', 'import', 'export', 'procurement', 'shipping', 'cargo', 'supply chain'],
 };
 
@@ -88,7 +101,7 @@ export const JOB_TITLES = [
   'Marketing Specialist',
 ];
 
-const QUICK_MAIN = ['What services do you offer?', 'I need visa help', 'Plan a trip', 'How much does booking cost?', 'Talk to a human'];
+const QUICK_MAIN = ['What services do you offer?', 'I need visa help', 'Plan a trip', 'How much does booking cost?', 'Talk to a human', 'Leave my details'];
 
 /* --------------------------------------------------------------- helpers */
 
@@ -153,10 +166,10 @@ function destinationListReply(): BotReply {
 
 /* ------------------------------------------------------------ main brain */
 
-export function welcomeReply(): BotReply {
+export function welcomeReply(name?: string): BotReply {
   return {
     text:
-      `Hello! 👋 I'm Dresbot, Dresberg's assistant. I can answer questions about our services, visas and study abroad, tourism trips and prices, careers, and how to reach the team.\n\n` +
+      `Hello${name ? `, ${String(name).trim().split(' ')[0]}` : ''}! 👋 I'm Dresbot, Dresberg's assistant. I can answer questions about our services, visas and study abroad, tourism trips and prices, careers, and how to reach the team.\n\n` +
       `Try asking, for example: “Do you help with UK visas?”, “Show me safari destinations”, or tap a topic below.`,
     quick: [...QUICK_MAIN],
   };
@@ -180,14 +193,121 @@ function bookingQuestions(session: Session): BotReply | null {
   return null;
 }
 
+const reply = (r: BotReply): BotReply => r;
+
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+
+export const extractEmail = (raw: string): string => raw.match(EMAIL_RE)?.[0].toLowerCase() ?? '';
+
+const NAME_STOP = new Set(['back', 'later', 'please', 'when', 'tomorrow', 'today', 'at', 'on', 'now', 'me', 'us', 'a', 'an', 'the', 'it', 'again']);
+
+export function cleanName(raw: string): string {
+  let n = raw.trim().replace(/[.!?,;]+$/g, '');
+  n = n.replace(/^(my name is|i am|i'm|this is|it's|call me|name is)\s+/i, '');
+  n = n.replace(/\s+(please|thank you|thanks)$/i, '');
+  n = n.replace(/[^A-Za-z .'-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = n.split(' ').filter((w) => w.length > 0);
+  if (words.length === 0 || NAME_STOP.has(words[0].toLowerCase())) return '';
+  return words
+    .map((w) => (w.length > 1 && /[A-Z]/.test(w.slice(1)) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()))
+    .join(' ')
+    .slice(0, 60);
+}
+
+const firstName = (name: string) => name.split(' ')[0] || name;
+
+function leadComplete(session: Session, context?: string): BotReply {
+  session.lead.stage = 3;
+  const name = session.lead.name;
+  const email = session.lead.email;
+  const purpose = session.lead.purpose || 'your enquiry';
+  return reply({
+    text:
+      `Thank you${name ? `, ${firstName(name)}` : ''}! ✅ I've saved your details${email ? ` (${email})` : ''} on ${purpose}, and the Dresberg team can now reply to you directly from your inbox — no need to repeat yourself.
+
+` +
+      (context ? `${context}\n\n` : '') +
+      `For an instant reply, you can also continue on WhatsApp — I've put your name and email in the message so the team has them straight away.`,
+    links: [
+      { label: 'Continue on WhatsApp', href: wa(`Hello Dresberg, I'm ${name || 'reaching out'}${email ? ` (${email})` : ''}. I'm following up on ${purpose}.`) },
+      { label: 'Contact page', href: '/contact' },
+    ],
+    quick: QUICK_MAIN,
+  });
+}
+
+function leadAskName(session: Session, purpose: string, context?: string): BotReply {
+  session.lead.stage = 1;
+  session.lead.purpose = purpose;
+  return reply({
+    text: `${context ? `${context}\n\n` : ''}I can take your details right here so the team can reply to you directly — what's your name? Just type it, or say "skip".`,
+    quick: ['Skip for now'],
+  });
+}
+
+function leadAskEmail(session: Session, context?: string): BotReply {
+  session.lead.stage = 2;
+  return reply({
+    text: `${context ? `${context}\n\n` : ''}Nice to meet you, ${firstName(session.lead.name)}! What's the best email address for a reply? (e.g. you@example.com) — or type "skip" and we'll just use this chat.`,
+    quick: ['Skip for now'],
+  });
+}
+
+function leadAnswer(session: Session, rawInput: string, t: string): BotReply | null {
+  if (has(t, 'plan a trip', 'what services', 'visa help', 'how much', 'talk to a human', 'study abroad')) {
+    session.lead.stage = 0;
+    return null;
+  }
+  if (has(t, 'skip', 'cancel', 'no thanks', 'never mind', 'not now', 'later')) {
+    session.lead.stage = 0;
+    return reply({
+      text: 'No problem at all — nothing is saved unless you share it. You can also reach us any time via WhatsApp or the Contact page, and I am still here if you have questions.',
+      links: [{ label: 'WhatsApp the team', href: wa('Hello Dresberg, I have a question.') }],
+      quick: QUICK_MAIN,
+    });
+  }
+  if (session.lead.stage === 1) {
+    const name = cleanName(rawInput);
+    if (!name || name.split(' ').length > 4) {
+      return reply({ text: 'I did not quite catch that — please type your name (first name is enough), or type "skip".', quick: ['Skip for now'] });
+    }
+    session.lead.name = name;
+    const em = extractEmail(rawInput);
+    if (em) session.lead.email = em;
+    if (session.lead.email) return leadComplete(session);
+    return leadAskEmail(session);
+  }
+  if (session.lead.stage === 2) {
+    const em = extractEmail(rawInput);
+    if (!em) {
+      return reply({ text: 'That does not look like a complete email address — please type it like you@example.com, or type "skip".', quick: ['Skip for now'] });
+    }
+    session.lead.email = em;
+    return leadComplete(session);
+  }
+  return null;
+}
+
+function startLead(session: Session, purpose: string, context?: string): BotReply | null {
+  if (session.lead.name && session.lead.email) {
+    session.lead.purpose = purpose;
+    return leadComplete(session, context);
+  }
+  if (session.lead.name) return leadAskEmail(session, context);
+  return leadAskName(session, purpose, context);
+}
+
 function bookingComplete(session: Session): BotReply {
   const b = session.booking;
   const summary = `${b.destination ?? 'a Dresberg trip'} in ${b.month ?? 'a flexible month'} for ${b.travellers ?? 'some travellers'}`;
   session.booking = { stage: 0 };
+  const summaryText =
+    `Here’s your trip summary so far:\n• Destination: ${b.destination}\n• When: ${b.month}\n• Travellers: ${b.travellers}\n\n` +
+    `Tap below and our travel consultant will pick it up from here with an itinerary and price. Prefer to talk first? The ₦20,000 consultation covers shaping the whole journey with you.`;
+  const lead = startLead(session, `my trip (${summary})`, summaryText);
+  if (lead) return lead;
   return {
-    text:
-      `Here’s your trip summary so far:\n• Destination: ${b.destination}\n• When: ${b.month}\n• Travellers: ${b.travellers}\n\n` +
-      `Tap below and our travel consultant will pick it up from here with an itinerary and price. Prefer to talk first? The ₦20,000 consultation covers shaping the whole journey with you.`,
+    text: summaryText,
     links: [
       { label: 'Send to travel consultant', href: wa(`Hello Dresberg, I'd like to book ${summary}. Please share the itinerary and price.`) },
       { label: `Book ₦20,000 consultation`, href: COMPANY.selar },
@@ -200,6 +320,33 @@ export function respond(session: Session, rawInput: string): BotReply {
   const t = norm(rawInput);
   const reply = (r: BotReply) => r;
   session.turns += 1;
+
+  /* lead capture in progress (name -> email) takes priority */
+  if (session.lead.stage === 1 || session.lead.stage === 2) {
+    const leadReply = leadAnswer(session, rawInput, t);
+    if (leadReply) return reply(leadReply);
+  }
+
+  /* explicit "leave my details" triggers — checked before name capture so
+     phrases like "call me back" are never mistaken for a name */
+  if (has(t, 'leave my details', 'my details', 'book a callback', 'callback', 'call me back', 'get back to me', 'contact me', 'email me', 'reach out to me', 'leave my email', 'leave my name', 'take my details', 'my contact details')) {
+    const purpose = session.lead.purpose || 'a reply from the Dresberg team';
+    const leadReply = startLead(session, purpose);
+    if (leadReply) return reply(leadReply);
+  }
+
+  /* details volunteered in passing, e.g. "my name is Ada" / an email address */
+  const foundEmail = extractEmail(rawInput);
+  if (foundEmail && !session.lead.email) session.lead.email = foundEmail;
+  const nameMatch = rawInput.match(/\b(my name is|i am|i'm|call me)\s+([A-Za-z][A-Za-z .'-]{1,40})/i);
+  const volName = nameMatch ? cleanName(nameMatch[2]) : '';
+  if (volName && !session.lead.name) session.lead.name = volName;
+  const contactOnly = t.split(' ').filter(Boolean).length <= 6 && (foundEmail !== '' || volName !== '');
+  if (contactOnly && (foundEmail !== '' || volName !== '')) {
+    if (!session.lead.name) return reply(leadAskName(session, session.lead.purpose || 'following up on your chat'));
+    if (!session.lead.email) return reply(leadAskEmail(session));
+    return reply(leadComplete(session));
+  }
 
   /* booking slot-filling takes priority while active */
   if (session.booking.stage > 0) {
@@ -252,6 +399,21 @@ export function respond(session: Session, rawInput: string): BotReply {
     });
   }
   session.greeted = true;
+
+  /* buying agribusiness products (before generic cost handling) */
+  if (has(t, 'yam', 'catfish', 'chicken', 'poultry', 'maize', 'groundnut') && has(t, 'buy', 'order', 'price', 'cost', 'sell', 'get some', 'purchase')) {
+    session.lastTopic = 'agribusiness';
+    return reply({
+      text:
+        `Our agribusiness division produces and supplies quality Nigerian farm produce — including Benue yams, catfish, poultry and seasonal crops — for buyers, processors and distributors.\n\n` +
+        `Tell the team what you'd like to buy, in what quantity, and they'll confirm current prices and delivery. Or leave your name and email here and they'll reply with the price list.`,
+      links: [
+        { label: 'Order / ask prices on WhatsApp', href: wa('Hello Dresberg, I would like to buy agribusiness produce. Please share current prices and quantities.') },
+        { label: 'See agribusiness on Services', href: '/services#agribusiness' },
+      ],
+      quick: ['Leave my details', 'What services do you offer?'],
+    });
+  }
 
   /* follow-ups using context */
   if (has(t, 'how much', 'cost', 'price', 'charge', 'fee', 'expensive') || t === 'and how much' || t === 'what about cost') {
@@ -316,11 +478,175 @@ export function respond(session: Session, rawInput: string): BotReply {
     });
   }
 
+  /* expanded knowledge: meta, privacy, complaints, contacts, socials */
+  if (has(t, 'are you a bot', 'are you ai', 'are you an ai', 'are you real', 'are you human', 'are you a machine', 'chatgpt', 'robot')) {
+    return reply({
+      text: `I'm Dresbot — Dresberg's virtual assistant. I answer from what's on this website (services, trips, prices, jobs) and I'm honest when I don't know: then I hand you straight to a real member of the team.\n\nWhat would you like to ask?`,
+      links: [{ label: 'Talk to a real person', href: wa('Hello Dresberg, I would like to speak with a member of the team.') }],
+      quick: [...QUICK_MAIN],
+    });
+  }
+  if (has(t, 'privacy', 'my data', 'your data', 'data protection', 'how do you store', 'sell my', 'share my details', 'personal information', 'gdpr')) {
+    return reply({
+      text: `Good question. Details you share here (like your name and email, if you choose to leave them) are stored securely in Dresberg's own admin system so the team can reply to you — they're never sold or shared for marketing. This chat also works without giving any details at all.\n\nOur full policy is on the Privacy page.`,
+      links: [{ label: 'Read our Privacy Policy', href: '/privacy' }],
+      quick: ['Leave my details', 'Talk to a human'],
+    });
+  }
+  if (has(t, 'complaint', 'complain', 'refund', 'unhappy', 'wrong charge', 'problem with my booking', 'dispute')) {
+    return reply({
+      text: `I'm sorry something's gone wrong — let's get it in front of the team right away. WhatsApp or email ${COMPANY.supportEmail} with your name, what you booked/agreed, and what happened, and a member of the team will respond. If you paid for a consultation, include the payment reference if you have it.\n\nYou can also leave your name and email here and we'll make sure it reaches the team with your details attached.`,
+      links: [
+        { label: 'WhatsApp support', href: wa('Hello Dresberg, I have a complaint / issue I need help with. Please assist me.') },
+        { label: 'Email support', href: `mailto:${COMPANY.supportEmail}` },
+      ],
+      quick: ['Leave my details', 'Talk to a human'],
+    });
+  }
+  if (has(t, 'your email', 'email address', 'contact email', 'support email', 'partnerships email', 'partnership email')) {
+    const partnerMail = has(t, 'partner');
+    return reply({
+      text: partnerMail
+        ? `For partnerships and collaborations, write to partnerships@dresbergglobal.com — or use the enquiry form on our Partner With Us page.`
+        : `Our general/support email is ${COMPANY.supportEmail}. For partnerships specifically, it's partnerships@dresbergglobal.com.\n\nEmails are answered during office hours (Mon–Fri, 9:00 AM – 5:00 PM). Faster still: WhatsApp ${COMPANY.phoneDisplay}.`,
+      links: [
+        { label: partnerMail ? 'Email partnerships' : 'Email support', href: `mailto:${partnerMail ? 'partnerships@dresbergglobal.com' : COMPANY.supportEmail}` },
+        { label: 'Open contact page', href: '/contact' },
+      ],
+      quick: ['Leave my details', 'Talk to a human'],
+    });
+  }
+  if (has(t, 'facebook', 'instagram', 'twitter', 'linkedin', 'youtube', 'tiktok', 'social media', 'follow you')) {
+    return reply({
+      text: `You can follow Dresberg Global on all our channels:\n${SOCIALS.filter((x) => x.label !== 'WhatsApp').map((x) => `• ${x.label}`).join('\n')}\n\nWe share travel inspiration, study-abroad tips, business insights and openings there.`,
+      links: SOCIALS.filter((x) => x.label !== 'WhatsApp').map((x) => ({ label: x.label, href: x.href, external: true })),
+      quick: [...QUICK_MAIN],
+    });
+  }
+  if (has(t, 'newsletter', 'subscribe', 'mailing list')) {
+    return reply({
+      text: `Our newsletter goes out with travel ideas, study-abroad guidance and business insights from the blog. You'll find the subscribe box in the footer of every page — drop your email there and you're on the list.\n\nIn the meantime, the latest articles are on the Blog page.`,
+      links: [{ label: 'Read the blog', href: '/blog' }],
+      quick: ['Leave my details', 'What services do you offer?'],
+    });
+  }
+
+  /* founder, values, registration */
+  if (has(t, 'founder', 'ceo', 'andrew', 'who owns', 'who runs', 'who started', 'owner of dresberg')) {
+    return reply({
+      text: `Dresberg Global Limited was founded by Andrew Inalegwu Ochagla, who leads the group from Abuja. His philosophy shapes everything we do: we see possibilities where others see boundaries.\n\nYou can read more about Andrew and the team on our About page.`,
+      links: [
+        { label: 'Meet the team on About', href: '/about' },
+        { label: "Andrew on LinkedIn", href: 'https://www.linkedin.com/in/andrewochagla/', external: true },
+      ],
+      quick: ['What services do you offer?', 'Partner with us'],
+    });
+  }
+  if (has(t, 'core values', 'your values', 'mission', 'vision', 'philosophy', 'what drives you', 'your purpose')) {
+    return reply({
+      text: `Our guiding philosophy is simple: “We see possibilities where others see boundaries.” Everything at Dresberg — from a student's visa route to a farmer's harvest reaching a wider market — is about opening a door that looked closed.\n\nOur Vision, Mission and seven Core Values are set out in full on the About page.`,
+      links: [{ label: 'Read our vision & values', href: '/about' }],
+      quick: ['What services do you offer?', 'Partner with us'],
+    });
+  }
+  if (has(t, 'rc number', 'rc ', 'rc:', 'cac', 'registered number', 'registration number', 'company number', 'is it registered')) {
+    return reply({
+      text: `Dresberg Global Limited is a registered Nigerian company — RC 9245679. You'll also see the RC number under our logo in the site header.`,
+      links: [{ label: 'About Dresberg', href: '/about' }],
+      quick: [...QUICK_MAIN],
+    });
+  }
+
+  /* how we work */
+  if (has(t, 'how does it work', 'how do i start', 'how to start', 'how it works', 'the process', 'your process', 'what are the steps', 'how do we start')) {
+    return reply({
+      text: `Here's how working with us usually goes:\n\n• You tell us your goal — a visa route, a study-abroad plan, a trip, or a business need.\n• A consultant maps your options and gives you one clear price before anything is submitted or charged.\n• We execute together and support you until the outcome — visa approved, journey completed, product delivered.\n\nThe fastest start is the ₦20,000 one-to-one consultation, or simply leave your name and email here and the team will reply with next steps.`,
+      links: [
+        { label: 'Book consultation (₦20,000)', href: COMPANY.selar },
+        { label: 'See all services', href: '/services' },
+      ],
+      quick: ['Leave my details', 'How much does booking cost?'],
+    });
+  }
+
+  /* partnerships & DLIE platform */
+  if (has(t, 'partner', 'partnership', 'collaborat', 'distributor', 'franchise', 'partner with')) {
+    return reply({
+      text: `We'd love to explore that. Our Partner With Us page sets out how collaboration works at Dresberg — who we partner with, the models available (from service delivery to co-creation), and a short enquiry form that goes straight to partnerships@dresbergglobal.com.\n\nPrefer to talk first? Leave your name and email here and the partnerships team will reply, or message us on WhatsApp.`,
+      links: [
+        { label: 'Open Partner With Us page', href: '/partnership' },
+        { label: 'Email partnerships', href: 'mailto:partnerships@dresbergglobal.com' },
+      ],
+      quick: ['Leave my details', 'Talk to a human'],
+    });
+  }
+  if (has(t, 'dlie', 'crm', 'lead generation', 'lead intelligence', 'digital lead')) {
+    return reply({
+      text: `That's our DLIE platform — the Digital Lead Intelligence & Engagement system from our ICT division. It helps businesses find, track and engage customers smarter, turning enquiries into real opportunities.\n\nIf you'd like a walkthrough for your business, WhatsApp the team and mention DLIE, or leave your name and email here.`,
+      links: [
+        { label: 'See DLIE on Services', href: '/services#ict' },
+        { label: 'Ask for a DLIE demo', href: wa('Hello Dresberg, I would like a walkthrough / demo of the DLIE platform for my business.') },
+      ],
+      quick: ['Leave my details', 'What ICT services do you offer?'],
+    });
+  }
+
+  /* tourism experience intents */
+  if (has(t, 'best time', 'when should', 'safari season', 'migration', 'dry season', 'wet season', 'when is the best')) {
+    return reply({
+      text: `It depends on the destination — as a guide:\n• Kenya safari: the dry months (roughly June–October) bring the Great Migration river crossings and the easiest wildlife viewing.\n• Zanzibar & the coast: drier, sunnier December–March is classic beach weather.\n• Egypt: October–April is cooler and far more comfortable for sightseeing than the summer heat.\n\nTell me where you're dreaming of and your rough month, and I'll shape ideas around it — or tap Plan a trip and we'll build it properly.`,
+      links: [{ label: 'Plan my trip', href: '/tourism' }],
+      quick: ['Plan a trip', 'Safari destinations'],
+    });
+  }
+  if (has(t, 'group trip', 'corporate retreat', 'company retreat', 'school trip', 'church trip', 'retreat', 'reunion', 'group travel', 'team trip', 'company trip', 'office trip')) {
+    session.lastTopic = 'tourism';
+    return reply({
+      text: `Group journeys are very much our thing — family reunions, company retreats, school and faith-group trips, even weddings away from home. We handle the logistics end to end (group visas where needed, flights, stays and experiences) so the organiser doesn't have to.\n\nTell me the group size and destination in mind — start with Plan a trip, or leave your name and email and our team will come back with ideas.`,
+      links: [
+        { label: 'Plan a group trip on WhatsApp', href: wa('Hello Dresberg, I am planning a group trip. Please help me with options.') },
+        { label: 'Open Tourism page', href: '/tourism' },
+      ],
+      quick: ['Leave my details', 'Plan a trip'],
+    });
+  }
+  if (has(t, 'honeymoon', 'island escape', 'beach escape', 'romantic getaway', 'anniversary trip')) {
+    session.lastTopic = 'tourism';
+    session.lastDestination = 'Zanzibar';
+    return reply({
+      text: `A honeymoon deserves to be unforgettable. Zanzibar is our classic romantic escape — white-sand beaches, dhow sails at dusk and slow days in Stone Town — and we shape longer island journeys tailor-made around you both.\n\nTap below for Zanzibar ideas, or start Plan a trip and tell us your dates.`,
+      links: [{ label: 'See Zanzibar journey', href: '/tourism' }],
+      quick: ['Plan this trip', 'Other destinations'],
+    });
+  }
+  if (has(t, 'relocat', 'move abroad', 'live abroad', 'work abroad', 'move to another country', 'live in another country')) {
+    session.lastTopic = 'travel';
+    return reply({
+      text: `Relocation is part of our Travel & Global Mobility division: we help people plan the move properly — choosing the right route (work, study, family, residency), preparing documents, and handling visa applications step by step so nothing is left to chance.\n\nOur blog series “Beyond Borders” also walks through these journeys. A ₦20,000 consultation is the best first step — we'll map your route and the honest costs before you commit to anything.`,
+      links: [
+        { label: 'Book consultation (₦20,000)', href: COMPANY.selar },
+        { label: 'Read Beyond Borders on the blog', href: '/blog' },
+      ],
+      quick: ['I need visa help', 'Study abroad', 'Leave my details'],
+    });
+  }
+  if (has(t, 'book a flight', 'flight only', 'flights only', 'book flights', 'hotel booking', 'book a hotel', 'accommodation', 'passport renewal', 'renew my passport', 'renew passport')) {
+    return reply({
+      text: `We can help with that as part of a joined-up plan — flights, hotels and travel documents are exactly what our Travel division bundles for clients, so your booking, visa and itinerary all line up.\n\nMessage us on WhatsApp with your route/dates (or your passport question) and the team will confirm what's available and the price. Leaving your name and email here works too.`,
+      links: [{ label: 'Ask on WhatsApp', href: wa('Hello Dresberg, I need help booking a flight / hotel / passport renewal. Please assist me.') }],
+      quick: ['Leave my details', 'Talk to a human'],
+    });
+  }
+
   /* human / contact escalation */
   if (has(t, 'human', 'person', 'agent', 'real person', 'talk to someone', 'call you', 'whatsapp', 'phone number', 'contact', 'reach you', 'email', 'support', 'complaint', 'speak to')) {
+    if (!session.lead.email && session.lead.stage === 0) {
+      session.lead.purpose = session.lead.purpose || 'a reply from the Dresberg team';
+      session.lead.stage = session.lead.name ? 2 : 1;
+    }
     return reply({
       text:
-        `Of course — a real member of the Dresberg team is one tap away:\n• WhatsApp / call: ${COMPANY.phoneDisplay}\n• Email: ${COMPANY.supportEmail}\n• Office: ${COMPANY.addressLines.join(', ')}\n\nOffice hours are Mon–Fri, 9:00 AM – 5:00 PM (e-commerce support runs 9 AM – 9 PM daily). We typically reply within minutes during work hours.`,
+        `Of course — a real member of the Dresberg team is one tap away:\n• WhatsApp / call: ${COMPANY.phoneDisplay}\n• Email: ${COMPANY.supportEmail}\n• Office: ${COMPANY.addressLines.join(', ')}\n\nOffice hours are Mon–Fri, 9:00 AM – 5:00 PM (e-commerce support runs 9 AM – 9 PM daily). We typically reply within minutes during work hours.\n\nWant us to come to you instead? Just type your name next and I'll take your email too — then the team can reply directly to your inbox.`, 
       links: [
         { label: 'Chat on WhatsApp', href: wa('Hello Dresberg, I have a question. Please help me.') },
         { label: 'Call us', href: COMPANY.phoneHref },
@@ -356,8 +682,8 @@ export function respond(session: Session, rawInput: string): BotReply {
   if (has(t, 'job', 'career', 'hiring', 'vacancy', 'apply', 'work with', 'employment', 'intern')) {
     return reply({
       text:
-        `Yes — we're hiring. Open roles right now:\n${JOB_TITLES.map((j) => `• ${j}`).join('\n')}\n\n` +
-        `You can see full role details and apply on our Careers page. Benefits include competitive salary with bonuses, health insurance and paid time off.`,
+        `Yes — we're hiring. Open roles right now:\n${JOBS.map((j) => `• ${j.title}`).join('\n')}\n\n` +
+        `You can see full role details and apply on our Careers page.${has(t, 'salary', 'pay', 'earn', 'remuneration') ? `\n\nSalary ranges: ${JOBS.map((j) => `${j.title}: ${j.salary}`).join('; ')}.` : ''} Benefits include competitive salary with bonuses, health insurance and paid time off.`,
       links: [{ label: 'See open roles & apply', href: '/careers' }],
       quick: ['What services do you offer?', 'Talk to a human'],
     });
@@ -378,17 +704,30 @@ export function respond(session: Session, rawInput: string): BotReply {
     });
   }
 
-  /* blog */
+  /* blog — topic-aware search over the real article list */
   if (has(t, 'blog', 'article', 'news', 'read')) {
+    const stopWords = new Set(['blog', 'article', 'articles', 'read', 'news', 'about', 'tell', 'show', 'give', 'please', 'some', 'your', 'with', 'from']);
+    const words = t.split(' ').filter((w) => w.length > 3 && !stopWords.has(w));
+    const matches = POSTS.filter(
+      (post) => !post.externalUrl && words.some((w) => `${post.title} ${post.category} ${(post.tags ?? []).join(' ')}`.toLowerCase().includes(w)),
+    ).slice(0, 3);
     return reply({
-      text: `Our blog covers travel guides, study-abroad advice and business insights from the Dresberg team.`,
-      links: [{ label: 'Read the blog', href: '/blog' }],
+      text: matches.length
+        ? `From our blog, these look like a fit for you:\n${matches.map((post) => `• ${post.title}`).join('\n')}\n\nTap one to read it — and there's plenty more on travel, study abroad, tourism and business.`
+        : `Our blog covers travel guides, study-abroad advice, tourism and business insights from the Dresberg team — 38 articles and counting. Tell me a topic (e.g. “AfCFTA”, “artificial intelligence”, “study abroad”) and I'll point you to the right reads.`,
+      links: [
+        ...matches.map((post) => ({ label: post.title.length > 55 ? `${post.title.slice(0, 55)}…` : post.title, href: `/blog/${post.slug}` })),
+        { label: 'Browse all articles', href: '/blog' },
+      ],
       quick: [...QUICK_MAIN],
     });
   }
 
   /* payment */
-  if (has(t, 'pay', 'payment', 'how do i pay', 'transfer', 'bank')) {
+  if (
+    has(t, 'pay', 'payment', 'how do i pay', 'transfer', 'bank') &&
+    !(has(t, 'salary', 'salaries') && has(t, 'job', 'role', 'vacancy', 'career', 'hiring'))
+  ) {
     return reply({
       text:
         `The consultation (₦20,000) is paid securely on our booking page. For trips and services, we send you one clear agreed price first — nothing is charged until you approve your itinerary or plan.\n\n` +
@@ -431,11 +770,14 @@ export function respond(session: Session, rawInput: string): BotReply {
   }
 
   /* fallback — honest, with escalation */
+  if (!session.lead.name && !session.lead.purpose) {
+    session.lead.purpose = `my question: ${rawInput.trim().slice(0, 90)}`;
+  }
   session.lastTopic = null;
   return reply({
     text:
       `Good question — that one's a bit beyond what I can answer confidently from our site information, and I'd rather get you an accurate answer than guess.\n\n` +
-      `A member of the Dresberg team can help right away on WhatsApp, or tell me if it's about visas, trips, prices, jobs or contacts and I'll do my best.`,
+      `A member of the Dresberg team can help right away on WhatsApp, or tell me if it's about visas, trips, prices, jobs or contacts and I'll do my best.\n\nOr just say “leave my details” — I'll take your name and email here, attach your question, and the team will reply to you directly.`, 
     links: [
       { label: 'Ask the team on WhatsApp', href: wa(`Hello Dresberg, I have a question: ${rawInput.trim()}`) },
       { label: 'Visit contact page', href: '/contact' },

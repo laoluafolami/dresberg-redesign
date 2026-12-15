@@ -16,6 +16,39 @@ interface Msg {
 
 let nextId = 1;
 
+const LEAD_STORAGE_KEY = 'dresbot-lead';
+
+function loadStoredLead(): { name: string; email: string } {
+  try {
+    const raw = localStorage.getItem(LEAD_STORAGE_KEY);
+    if (!raw) return { name: '', email: '' };
+    const parsed = JSON.parse(raw) as { name?: string; email?: string };
+    return { name: String(parsed.name ?? ''), email: String(parsed.email ?? '') };
+  } catch {
+    return { name: '', email: '' };
+  }
+}
+
+function persistLead(lead: { name: string; email: string }) {
+  if (!lead.name && !lead.email) return;
+  try {
+    localStorage.setItem(LEAD_STORAGE_KEY, JSON.stringify({ name: lead.name, email: lead.email }));
+  } catch {
+    /* storage unavailable — chat still works without memory */
+  }
+}
+
+function initialSession(): Session {
+  const session = freshSession();
+  const stored = loadStoredLead();
+  if (stored.name || stored.email) {
+    session.lead.name = stored.name;
+    session.lead.email = stored.email;
+    if (stored.name && stored.email) session.lead.stage = 3;
+  }
+  return session;
+}
+
 /** Human-feeling pause before Dresbot answers. */
 const typingDelay = (text: string) => Math.min(1500, 650 + text.length * 4);
 
@@ -26,7 +59,7 @@ export function Dresbot() {
   const [quick, setQuick] = useState<string[]>([]);
   const [draft, setDraft] = useState('');
   const [typing, setTyping] = useState(false);
-  const sessionRef = useRef<Session>(freshSession());
+  const sessionRef = useRef<Session>(initialSession());
   const chatSessionIdRef = useRef<string>(`chat-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -34,7 +67,11 @@ export function Dresbot() {
     if (messages.length === 0) return;
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     saveTimerRef.current = setTimeout(() => {
-      saveChat(chatSessionIdRef.current, messages.map((m) => ({ role: m.role, text: m.text })));
+      const lead = sessionRef.current.lead;
+      saveChat(chatSessionIdRef.current, messages.map((m) => ({ role: m.role, text: m.text })), {
+        name: lead.name,
+        email: lead.email,
+      });
     }, 2500);
   }, [messages]);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -64,7 +101,7 @@ export function Dresbot() {
     if (next) {
       if (!started) {
         setStarted(true);
-        pushBot(welcomeReply());
+        pushBot(welcomeReply(sessionRef.current.lead.name || undefined));
       }
       setTimeout(() => inputRef.current?.focus(), 350);
     }
@@ -76,7 +113,9 @@ export function Dresbot() {
     setMessages((m) => [...m, { id: nextId++, role: 'user', text }]);
     setDraft('');
     setQuick([]);
-    pushBot(respond(sessionRef.current, text));
+    const reply = respond(sessionRef.current, text);
+    persistLead(sessionRef.current.lead);
+    pushBot(reply);
     inputRef.current?.focus();
   };
 
@@ -218,7 +257,13 @@ export function Dresbot() {
                   ref={inputRef}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Ask Dresbot anything…"
+                  placeholder={
+                    sessionRef.current.lead.stage === 1
+                      ? 'Type your name…'
+                      : sessionRef.current.lead.stage === 2
+                        ? 'Type your email address…'
+                        : 'Ask Dresbot anything…'
+                  }
                   aria-label="Type your message to Dresbot"
                   className="min-w-0 flex-1 rounded-full border border-black/10 bg-slate-50 px-4 py-2.5 text-sm text-deep outline-none transition placeholder:text-slate-400 focus:border-coral/50 focus:bg-white focus:ring-2 focus:ring-coral/20"
                 />
