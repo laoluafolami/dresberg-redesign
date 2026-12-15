@@ -72,7 +72,7 @@ export default function About() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal>
             <div className="relative">
-              <img src="/images/about-team.jpg" alt="Dresberg team members shaking hands" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card" />
+              <img src="https://images.pexels.com/photos/1287460/pexels-photo-1287460.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A person standing on a mountain summit looking out over a vast landscape — possibilities beyond boundaries" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card" />
               <div className="glass absolute -bottom-6 left-6 rounded-3xl p-5 shadow-card">
                 <p className="font-display text-lg font-extrabold leading-snug text-deep">One diversified group.<br />One vision. Endless possibilities.</p>
               </div>
