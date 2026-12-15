@@ -499,8 +499,7 @@ export default function Services() {
           {/* DLIE flagship */}
           <Reveal>
             <div className="mt-12 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1A2456] via-[#2C3E7A] to-[#46679F] text-white shadow-lift">
-              <div className="grid lg:grid-cols-5">
-                <div className="p-7 sm:p-10 lg:col-span-3">
+              <div className="p-7 sm:p-10">
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-200">
                       Flagship Innovation Project
@@ -513,22 +512,31 @@ export default function Services() {
                   <p className="mt-1 font-display font-bold text-sky-200">
                     Turning Business Data into Intelligence. Connecting Opportunities to Growth.
                   </p>
-                  <p className="mt-4 leading-relaxed text-sky-100/90">
-                    DLIE is our proprietary initiative, being developed as a global, multilingual, AI-powered Lead
-                    Intelligence and Business Development Platform — bringing together lead discovery, data
-                    enrichment, lead scoring, business intelligence, executive analytics and CRM in one integrated
-                    environment, so organizations can move beyond static lead lists to deeper market insight.
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-sky-100/80">
-                    Global in reach, with strategic emphasis on Africa and emerging markets. DLIE is currently
-                    undergoing development and productisation; feature and availability announcements will follow as
-                    the project progresses.
+                  <div className="mt-4 max-w-3xl space-y-3 leading-relaxed text-sky-100/90">
+                    <p>
+                      DLIE is our proprietary initiative, being developed as a global, multilingual, AI-powered Lead
+                      Intelligence and Business Development Platform — bringing together lead discovery, data
+                      enrichment, lead scoring, business intelligence, executive analytics and CRM in one integrated
+                      environment, so organizations can move beyond static lead lists to deeper market insight.
+                    </p>
+                    <p className="text-sm text-sky-100/80">
+                      Global in reach, with strategic emphasis on Africa and emerging markets. DLIE is currently
+                      undergoing development and productisation; feature and availability announcements will follow as
+                      the project progresses.
+                    </p>
+                  </div>
+                </div>
+                <div className="px-7 pb-7 sm:px-10 sm:pb-10">
+                  <img
+                    src="/images/dlie-platform.jpg"
+                    alt="DLIE platform sign-in screen — Turn trusted intelligence into commercial opportunity"
+                    loading="lazy"
+                    className="w-full rounded-2xl shadow-lift ring-1 ring-white/25"
+                  />
+                  <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-sky-200/80">
+                    DLIE platform — secure sign-in
                   </p>
                 </div>
-                <div className="relative lg:col-span-2">
-                  <img src="/images/dlie-platform.jpg" alt="DLIE platform" loading="lazy" className="h-full w-full object-cover" />
-                </div>
-              </div>
               <div className="border-t border-white/15 p-7 sm:p-10">
                 <h4 className="font-display text-lg font-bold">Key capabilities</h4>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
