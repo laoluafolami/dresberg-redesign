@@ -256,6 +256,13 @@ export default function Services() {
               <h3 className="font-display text-2xl font-extrabold text-deep">{area.title}</h3>
               <p className="mt-2 max-w-2xl text-slate-600">{area.intro}</p>
               <TickList items={area.bullets} className="mt-6 max-w-4xl" />
+              {area.id === 'travel' && (
+                <div className="mt-8">
+                  <Link to="/tourism" className={primaryBtn}>
+                    Explore Tourism <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              )}
             </div>
           </Reveal>
 
