@@ -8,9 +8,180 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      html, body { background: #f0f9ff; }
+      /* ---- First-paint brand intro (no JS needed to animate) ---- */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #0b1b3a;
+        color: #fff;
+        animation: boot-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+      }
+      #boot .boot-wash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(120% 90% at 50% 108%, #2f6bb5 0%, #14315e 45%, #081428 100%);
+        animation: boot-drift 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      #boot .boot-bloom {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 34rem;
+        height: 34rem;
+        transform: translate(-50%, -50%) scale(0.7);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 70%);
+        animation: boot-bloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      #boot .boot-stack {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 1.5rem;
+        text-align: center;
+        animation: boot-lift 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+      }
+      #boot .boot-medal {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 5.5rem;
+        height: 5.5rem;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 20px 60px -18px rgba(2, 20, 45, 0.9);
+        opacity: 0;
+        animation: boot-medal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+      }
+      #boot .boot-medal::before {
+        content: '';
+        position: absolute;
+        inset: -0.55rem;
+        border-radius: 50%;
+        border: 1px solid rgba(186, 230, 253, 0.28);
+        border-top-color: rgba(125, 211, 252, 0.95);
+        animation: boot-spin 3.4s linear infinite;
+      }
+      #boot .boot-medal img { width: 4.25rem; height: 4.25rem; object-fit: contain; display: block; }
+      #boot .boot-word {
+        display: flex;
+        margin-top: 1.9rem;
+        font-family: Sora, ui-sans-serif, system-ui, sans-serif;
+        font-size: clamp(1.75rem, 6.4vw, 3.25rem);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1;
+      }
+      #boot .boot-word span {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(14px);
+        animation: boot-letter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      #boot .boot-sub {
+        margin-top: 1.05rem;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.6875rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: rgba(186, 230, 253, 0.82);
+        opacity: 0;
+        animation: boot-fade 0.6s ease 1.0s forwards;
+      }
+      #boot .boot-rule {
+        position: relative;
+        margin-top: 1.6rem;
+        width: 8.5rem;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(186, 230, 253, 0.18);
+      }
+      #boot .boot-rule::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8, #e0f2fe);
+        animation: boot-rule 1.15s cubic-bezier(0.5, 0, 0.2, 1) 0.5s forwards;
+      }
+      html:not(.boot-skip) #root {
+        animation: root-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.95s both;
+      }
+      @keyframes root-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      html.boot-skip #boot { display: none; }
+      @keyframes boot-medal { to { opacity: 1; transform: scale(1); } }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-letter { to { opacity: 1; transform: none; } }
+      @keyframes boot-fade { to { opacity: 1; } }
+      @keyframes boot-rule { to { width: 100%; } }
+      @keyframes boot-drift { to { transform: scale(1.06); } }
+      @keyframes boot-bloom { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+      @keyframes boot-lift { to { opacity: 0; transform: translateY(-14px); } }
+      @keyframes boot-out {
+        to {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot { display: none !important; }
+      }
+    </style>
     <title>Dresberg Global Limited — Driving Opportunities Beyond Borders</title>
+    <noscript><style>#boot{display:none!important}#root{opacity:1!important;animation:none!important}</style></noscript>
   </head>
   <body>
+    <script>
+      // Show the intro once per browser session, and never for reduced-motion users.
+      (function () {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem('dresberg:intro') === '1';
+        } catch (e) {
+          seen = false;
+        }
+        if (reduce || seen) {
+          document.documentElement.className += ' boot-skip';
+        } else {
+          try {
+            sessionStorage.setItem('dresberg:intro', '1');
+          } catch (e) {}
+        }
+      })();
+    </script>
+    <div id="boot" aria-hidden="true">
+      <div class="boot-wash"></div>
+      <div class="boot-bloom"></div>
+      <div class="boot-stack">
+        <div class="boot-medal"><img src="/Dresberg.png" alt="" width="68" height="68" /></div>
+        <div class="boot-word" aria-label="Dresberg">
+          <span style="animation-delay:0.42s">D</span>
+          <span style="animation-delay:0.47s">R</span>
+          <span style="animation-delay:0.52s">E</span>
+          <span style="animation-delay:0.57s">S</span>
+          <span style="animation-delay:0.62s">B</span>
+          <span style="animation-delay:0.67s">E</span>
+          <span style="animation-delay:0.72s">R</span>
+          <span style="animation-delay:0.77s">G</span>
+        </div>
+        <p class="boot-sub">Global Limited &middot; Abuja, Nigeria</p>
+        <div class="boot-rule"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
