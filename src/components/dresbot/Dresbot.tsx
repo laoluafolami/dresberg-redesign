@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, MessageCircle, Send, X } from 'lucide-react';
@@ -187,7 +188,9 @@ export function Dresbot() {
       ),
     );
 
-  return (
+  // Portal to <body>: a transformed/filtered ancestor would otherwise become the
+  // containing block and anchor this "fixed" launcher to the document, not the screen.
+  return createPortal(
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       <AnimatePresence>
         {open && (
@@ -342,6 +345,7 @@ export function Dresbot() {
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </motion.button>
-    </div>
+    </div>,
+    document.body,
   );
 }
