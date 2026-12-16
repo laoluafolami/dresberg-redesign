@@ -80,6 +80,12 @@
   .shell.collapsed .logout-btn::after{content:"\23CE";font-size:17px}
   .nav-btn.active .badge{background:var(--accent);color:#fff}
   .sidebar .spacer{flex:1}
+  /* Nav scrolls, footer (collapse + session + sign out) stays pinned so the
+     sign-out button is never clipped on short screens. */
+  .side-nav{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+  .side-nav::-webkit-scrollbar{width:6px}
+  .side-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:99px}
+  .side-foot{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding-top:10px;margin-top:auto}
   .side-user{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-size:13px;color:#d7e6f8;white-space:nowrap}
   .side-user b{color:#fff;display:block;font-size:13.5px}
   .logout-btn{margin-top:10px;width:100%;background:transparent;border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:11px;padding:9px;font-weight:600}
@@ -286,6 +292,7 @@
   <aside class="sidebar">
     <div class="brand"><img src="/Dresberg.png" alt="Dresberg"><div class="brand-text"><b>Dresberg</b><small>Admin Dashboard</small></div></div>
     <nav class="mobile-nav" id="mobileNav"></nav>
+    <div class="side-nav" id="sideNav">
     <button class="nav-btn active" data-view="dashboard" title="Overview"><span class="ico">▦</span><span class="nav-label">Overview</span></button>
     <div class="nav-sect">FORMS</div>
     <button class="nav-btn" data-view="form:contact" title="Contact"><span class="ico">✉</span><span class="nav-label">Contact</span><span class="badge hidden" data-badge-for="contact">0</span></button>
@@ -299,10 +306,12 @@
     <button class="nav-btn" data-view="chats" title="Dresbot Chats"><span class="ico">💬</span><span class="nav-label">Dresbot Chats</span><span class="badge hidden" id="navChatBadge">0</span></button>
     <button class="nav-btn" data-view="trash" title="Trash"><span class="ico">🗑</span><span class="nav-label">Trash</span><span class="badge hidden" data-badge-for="trash">0</span></button>
     <button class="nav-btn" data-view="settings" title="Settings"><span class="ico">⚙</span><span class="nav-label">Settings</span></button>
-    <div class="spacer"></div>
+    </div>
+    <div class="side-foot">
     <button class="side-toggle" id="sideToggle" title="Collapse / expand sidebar"><span class="tog-arrow">«</span><span class="nav-label" id="sideToggleLabel">Collapse</span></button>
     <div class="side-user"><b>🔒 Secure session</b>Signed in on this device.<br><a href="/" style="color:#a8d8ff">← Back to website</a></div>
     <button class="logout-btn" id="logoutBtn" title="Sign out">Sign out</button>
+    </div>
   </aside>
 
   <main class="main">
@@ -589,8 +598,7 @@
   function renderMobileNav(){
     var nav = $("mobileNav"); if (!nav) return;
     nav.innerHTML = "";
-    document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(function(b){
-      if (b.parentNode !== document.querySelector(".sidebar")) return;
+    document.querySelectorAll("#sideNav > .nav-btn[data-view]").forEach(function(b){
       var c = b.cloneNode(true);
       c.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
       nav.appendChild(c);
