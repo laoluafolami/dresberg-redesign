@@ -312,7 +312,8 @@ export default function Globe3D({ className = '' }: { className?: string }) {
       clouds.rotation.y = t * 0.18;
 
       for (const f of flights) {
-        const p = reduced ? f.offset : (t * f.speed * 60 + f.offset) % 1;
+        // getPointAt needs 0..1; the reduced-motion branch keeps offsets past 1 unwrapped.
+        const p = reduced ? f.offset % 1 : (t * f.speed * 60 + f.offset) % 1;
         const pos = f.curve.getPointAt(p);
         const ahead = f.curve.getPointAt(Math.min(1, p + 0.015));
         f.plane.position.copy(pos);
