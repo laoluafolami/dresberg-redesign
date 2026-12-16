@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Compass, Eye, Gem, Handshake, Linkedin, Mountain, Plane, Target } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Eye, Gem, Handshake, Linkedin, Mountain, Target } from 'lucide-react';
 import { PageHero, SectionHeading } from '../components/shared';
 import { Reveal, TiltCard } from '../components/motion';
 
@@ -266,7 +266,6 @@ export default function About() {
                 </div>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-[#344E85]"><Linkedin className="h-4 w-4" /> Connect on LinkedIn</a>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-900 ring-1 ring-sky-200"><Plane className="h-4 w-4 text-sky-600" /> MBA, Aviation & Tourism — Frankfurt</span>
                 </div>
               </Reveal>
             </div>
