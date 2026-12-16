@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Compass, GraduationCap, Handshake, Plane, ShoppingBag,
+  ArrowRight, ArrowUpRight, BadgeCheck, Compass, GraduationCap, Handshake, Plane,
   Building2, Leaf, Sparkles, Clock3, CheckCircle2, PlaneTakeoff, Store, Wheat, CircuitBoard, Container,
 } from 'lucide-react';
 import Globe3D from '../components/Globe3D';
@@ -178,10 +178,9 @@ export default function Home() {
               className="animate-floaty absolute -right-3 bottom-28 [animation-delay:1.2s] lg:-right-10"
             >
               <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-card">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#3D5A99] hover:bg-[#344E85] text-white"><ShoppingBag className="h-5 w-5" /></span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#3D5A99] hover:bg-[#344E85] text-white"><Wheat className="h-5 w-5" /></span>
                 <span className="leading-tight">
-                  <span className="block font-display text-sm font-bold text-deep">E-Commerce</span>
-                  <span className="block text-xs text-slate-600">Open 9 AM – 9 PM daily</span>
+                  <span className="block font-display text-sm font-bold text-deep">Agribusiness</span>
                 </span>
               </div>
             </motion.div>
