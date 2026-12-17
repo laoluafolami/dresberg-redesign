@@ -262,9 +262,10 @@ if ($action === 'submissions') {
         $args[] = $type;
     }
     if ($q !== '') {
-        $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR subject LIKE ? OR message LIKE ? OR ref LIKE ?)';
+        // `extra` holds position, years of experience, cover letter and resume link.
+        $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR subject LIKE ? OR message LIKE ? OR extra LIKE ? OR ref LIKE ?)';
         $like = '%' . $q . '%';
-        array_push($args, $like, $like, $like, $like, $like, $like);
+        array_push($args, $like, $like, $like, $like, $like, $like, $like);
     }
     dresberg_apply_date_range($in, 'created_at', $where, $args);
     $whereSql = 'WHERE ' . implode(' AND ', $where);
@@ -288,7 +289,19 @@ if ($action === 'submission') {
     if (!$row) {
         dresberg_json_out(['ok' => false, 'error' => 'Not found.'], 404);
     }
-    $row['extra_decoded'] = json_decode((string) ($row['extra'] ?? ''), true) ?: [];
+    $extra = json_decode((string) ($row['extra'] ?? ''), true) ?: [];
+    // Drop copies of fields already shown above (and any duplicate of the
+    // message) so the drawer lists only the application-specific answers.
+    foreach (['name', 'email', 'phone', 'subject', 'message'] as $dup) {
+        unset($extra[$dup]);
+    }
+    if (isset($extra['position']) && $extra['position'] === $row['subject']) {
+        unset($extra['position']);
+    }
+    if (isset($extra['coverLetter']) && $row['message'] !== '' && $extra['coverLetter'] === $row['message']) {
+        unset($extra['coverLetter']);
+    }
+    $row['extra_decoded'] = $extra;
     dresberg_json_out(['ok' => true, 'row' => $row]);
 }
 
@@ -411,7 +424,10 @@ if ($action === 'export_csv') {
         $extra = json_decode((string) ($r['extra'] ?? ''), true) ?: [];
         $bits = [];
         foreach ($extra as $k => $v) {
-            $bits[] = $k . ': ' . $v;
+            if (in_array($k, ['name', 'email', 'phone', 'subject', 'message'], true)) continue;
+            if ($k === 'position' && $v === $r['subject']) continue;
+            if ($k === 'coverLetter' && $r['message'] !== '' && $v === $r['message']) continue;
+            if ($v !== '' && $v !== null) $bits[] = dresberg_extra_label((string) $k) . ': ' . $v;
         }
         fputcsv($out, [$r['ref'], $r['type'], $r['name'], $r['email'], $r['phone'], $r['subject'], $r['message'], implode(' | ', $bits), $r['status'], $r['created_at']]);
     }

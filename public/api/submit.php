@@ -78,8 +78,15 @@ if ($type === 'tourism' && $subject === '') {
         $message = 'Tourism enquiry' . ($subject !== '' ? ': ' . $subject : '') . '.';
     }
 }
-if ($type === 'careers' && $subject === '') {
-    $subject = $extra['position'] ?? '';
+if ($type === 'careers') {
+    if ($subject === '') {
+        $subject = $extra['position'] ?? '';
+    }
+    // The cover letter is the application's main message: keep it in `message`
+    // too so the inbox preview, search, CSV and notification email all show it.
+    if ($message === '' && !empty($extra['coverLetter'])) {
+        $message = $extra['coverLetter'];
+    }
 }
 
 try {
@@ -143,7 +150,9 @@ if (!$isBot) {
         if ($message !== '') { $lines[] = ''; $lines[] = $message; }
         foreach ($extra as $k => $v) {
             if (in_array($k, ['name', 'email', 'phone', 'subject', 'message'], true)) continue;
-            if ($v !== '') $lines[] = ucfirst($k) . ": $v";
+            if ($k === 'position' && $v === $subject) continue;
+            if ($k === 'coverLetter' && $v === $message) continue;
+            if ($v !== '') $lines[] = dresberg_extra_label($k) . ": $v";
         }
         $lines[] = '';
         $lines[] = 'Manage it in the dashboard: /admin/';

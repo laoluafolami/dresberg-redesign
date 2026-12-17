@@ -865,6 +865,28 @@
   }
 
   /* ---------- submission detail ---------- */
+  var EXTRA_LABELS = {
+    position:"Position applied for", experience:"Years of experience", coverLetter:"Cover letter",
+    resume:"Resume link (Google Drive / PDF URL)", destination:"Destination", month:"Travel month",
+    travellers:"Travellers", service:"Service of interest", organisation:"Organisation", country:"Country",
+    orgType:"Organisation type", interest:"Partnership area", model:"Preferred partnership model", extra:"Additional information"
+  };
+  function extraLabel(k){
+    if (EXTRA_LABELS[k]) return EXTRA_LABELS[k];
+    var spaced = String(k).replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+    return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+  }
+  function isHttpUrl(v){ return /^https?:\/\//i.test(String(v || "").trim()); }
+  function extraValueHtml(k, v){
+    var s = String(v);
+    if (k === "resume" && isHttpUrl(s)) return '<a href="' + esc(s.trim()) + '" target="_blank" rel="noopener noreferrer">' + esc(s) + '</a>';
+    return esc(s);
+  }
+  function resumeLink(extra){
+    var u = extra && extra.resume;
+    if (!isHttpUrl(u)) return "";
+    return '<a class="btn small secondary" target="_blank" rel="noopener noreferrer" href="' + esc(String(u).trim()) + '">📄 Open resume</a>';
+  }
   function openSubmission(id){
     api("submission", {id:id}).then(function(r){
       if (!r.ok) { toast(r.error || "Could not load.", true); return; }
@@ -872,7 +894,9 @@
       var extra = row.extra_decoded || {};
       var extraHtml = "";
       Object.keys(extra).forEach(function(k){
-        if (extra[k] !== "" && extra[k] != null) extraHtml += '<dt>' + esc(k) + '</dt><dd>' + esc(extra[k]) + '</dd>';
+        if (extra[k] === "" || extra[k] == null) return;
+        var multiline = String(extra[k]).indexOf("\n") >= 0 ? ' style="white-space:pre-wrap"' : '';
+        extraHtml += '<dt>' + esc(extraLabel(k)) + '</dt><dd' + multiline + '>' + extraValueHtml(k, extra[k]) + '</dd>';
       });
       var statusBtn = function(s, label, cls){
         var active = row.status === s;
@@ -889,7 +913,7 @@
         '<dt>Received</dt><dd>' + fmtDate(row.created_at) + ' (UTC)</dd>' +
         '<dt>Source page</dt><dd>' + esc(row.source || "—") + '</dd>' + extraHtml +
         '</dl>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + mailLink(row.email) + waLink(row.phone) + '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + resumeLink(extra) + mailLink(row.email) + waLink(row.phone) + '</div>' +
         (row.message ? '<h3 style="margin:22px 0 0;color:var(--green);font-size:15px">Message</h3><div class="msg-body">' + esc(row.message) + '</div>' : "") +
         '<label style="font-weight:600;color:var(--green);font-size:14px">Internal notes <span style="color:var(--muted);font-weight:400">(only you see these)</span></label>' +
         '<textarea id="subNotes" placeholder="e.g. Called them back, visa docs requested…" style="margin-top:8px">' + esc(row.notes || "") + '</textarea>' +

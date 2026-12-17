@@ -94,6 +94,35 @@ function dresberg_create_tables(PDO $pdo, string $driver): void
     $pdo->exec("CREATE INDEX IF NOT EXISTS idx_chat_created ON dres_chats(created_at)");
 }
 
+/**
+ * Human-readable label for a key stored in dres_submissions.extra.
+ * Unknown keys fall back to a spaced, capitalised form of the raw key.
+ */
+function dresberg_extra_label(string $key): string
+{
+    static $labels = [
+        'position' => 'Position applied for',
+        'experience' => 'Years of experience',
+        'coverLetter' => 'Cover letter',
+        'resume' => 'Resume link (Google Drive / PDF URL)',
+        'destination' => 'Destination',
+        'month' => 'Travel month',
+        'travellers' => 'Travellers',
+        'service' => 'Service of interest',
+        'organisation' => 'Organisation',
+        'country' => 'Country',
+        'orgType' => 'Organisation type',
+        'interest' => 'Partnership area',
+        'model' => 'Preferred partnership model',
+        'extra' => 'Additional information',
+    ];
+    if (isset($labels[$key])) {
+        return $labels[$key];
+    }
+    $spaced = preg_replace('/(?<=[a-z0-9])([A-Z])/', ' $1', $key) ?? $key;
+    return ucfirst(str_replace('_', ' ', $spaced));
+}
+
 function dresberg_setting(PDO $pdo, string $key, string $default = ''): string
 {
     $st = $pdo->prepare('SELECT v FROM dres_settings WHERE k = ?');
