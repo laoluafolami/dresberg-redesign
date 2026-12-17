@@ -185,57 +185,93 @@ export default function Tourism() {
       <section className="pb-20 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1A2456] via-[#2C3E7A] to-[#3D5A99] px-6 py-10 text-white shadow-card sm:px-12 sm:py-14">
-              <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-sky-400/25 blur-3xl" aria-hidden />
-              <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full text-white/10" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden>
-                <path fill="currentColor" d="M0 64c120-32 240-32 360 0s240 32 360 0 240-32 360 0 240 32 360 0v56H0z" />
-              </svg>
-              <div className="relative grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]">
-                <div>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sky-200 ring-1 ring-white/20">
+            <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0A1230] text-white shadow-card">
+              {/* The ship photo drifts very slowly so the card feels at sea.
+                  On phones it is a full-width picture at the top of the card; from
+                  lg it fills the card entire, with the ship on the right. */}
+              <motion.img
+                src="/images/cruise-ship.webp"
+                alt="A cruise liner gliding across calm open water under a clear sky"
+                loading="lazy"
+                animate={reduceMotion ? undefined : { scale: [1.02, 1.08, 1.02] }}
+                transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-x-0 top-0 h-52 w-full object-cover object-center sm:h-72 lg:inset-0 lg:h-full lg:object-[60%_45%]"
+              />
+              <div
+                className="absolute inset-x-0 top-0 h-52 bg-gradient-to-t from-[#0A1230] via-[#0A1230]/25 via-45% to-transparent sm:h-72 lg:hidden"
+                aria-hidden
+              />
+              {/* Desktop: navy scrim on the reading side, clearing to show the ship */}
+              <div
+                className="absolute inset-0 hidden bg-gradient-to-r from-[#0A1230] via-[#0E1738]/85 via-50% to-transparent lg:block"
+                aria-hidden
+              />
+              <div className="absolute inset-x-0 bottom-0 hidden h-44 bg-gradient-to-t from-[#0A1230] to-transparent lg:block" aria-hidden />
+
+              <div className="relative z-10 flex flex-col justify-center px-6 pb-52 pt-[12.5rem] sm:px-10 sm:pb-36 sm:pt-[17.5rem] lg:min-h-[34rem] lg:px-14 lg:pb-36 lg:pt-16">
+                <div className="max-w-xl">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sky-200 ring-1 ring-white/20 backdrop-blur">
                     <Ship className="h-4 w-4" /> Available on request
                   </span>
-                  <h2 className="mt-5 font-display text-3xl font-extrabold sm:text-4xl">Cruise Ship Trips</h2>
-                  <p className="mt-4 max-w-2xl leading-relaxed text-sky-100/90">
+                  <h2 className="mt-5 font-display text-[2rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.4rem]">
+                    Cruise Ship Trips
+                  </h2>
+                  <p className="mt-4 text-[0.95rem] leading-relaxed text-sky-50/95 sm:mt-5 sm:text-lg">
                     Ready to explore the world by sea? Enjoy exciting cruise ship experiences tailored to your travel
                     preferences. Cruise ship trips are available upon request. For enquiries, reservations and further
                     information, please contact us through any of our official communication channels.
                   </p>
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <a href={wa("Hello Dresberg, I'd like to enquire about cruise ship trips.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-[#1A2456] shadow-card transition hover:bg-sun">
-                      Enquire on WhatsApp <ArrowUpRight className="h-4 w-4" />
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a
+                      href={wa("Hello Dresberg, I'd like to enquire about cruise ship trips.")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-[#1A2456] shadow-card transition hover:bg-sun"
+                    >
+                      Enquire on WhatsApp
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
                     </a>
-                    <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 transition hover:bg-white/20">
-                      Contact the team <ArrowRight className="h-4 w-4" />
+                    <Link
+                      to="/contact"
+                      className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20"
+                    >
+                      Contact the team
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
                     </Link>
                   </div>
                 </div>
-                <div className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur">
-                  <motion.div
-                    animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [0, -3, 0] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-white/15 text-white"
-                  >
-                    <Ship className="h-10 w-10" />
-                  </motion.div>
-                  <ul className="mt-6 space-y-3 text-sm">
-                    <li>
-                      <a href={COMPANY.phoneHref} className="flex items-center gap-2.5 font-semibold text-white transition hover:text-sun">
-                        <Phone className="h-4 w-4 shrink-0 text-sky-300" /> {COMPANY.phoneDisplay}
+              </div>
+
+              {/* Glass contact strip anchored to the waterline */}
+              <div className="absolute inset-x-3 bottom-3 z-20 sm:inset-x-6 sm:bottom-6 lg:inset-x-10 lg:bottom-8">
+                <ul className="grid overflow-hidden rounded-[1.35rem] border border-white/15 bg-[#0A1230]/70 backdrop-blur-md sm:grid-cols-3 sm:bg-[#0A1230]/55">
+                  {[
+                    { icon: Phone, label: 'Call us', value: COMPANY.phoneDisplay, href: COMPANY.phoneHref },
+                    { icon: MessageCircle, label: 'WhatsApp', value: 'Message the team', href: COMPANY.whatsapp, external: true },
+                    { icon: Mail, label: 'Email', value: COMPANY.email, href: `mailto:${COMPANY.email}` },
+                  ].map((c) => (
+                    <li
+                      key={c.label}
+                      className="border-b border-white/10 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
+                    >
+                      <a
+                        href={c.href}
+                        {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="flex items-center gap-3 px-4 py-2.5 transition hover:bg-white/[0.07] sm:px-5 sm:py-4"
+                      >
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky-400/20 text-sky-100 ring-1 ring-white/10 sm:h-10 sm:w-10">
+                          <c.icon className="h-4.5 w-4.5" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-sky-200/80">
+                            {c.label}
+                          </span>
+                          <span className="block truncate text-sm font-semibold text-white">{c.value}</span>
+                        </span>
                       </a>
                     </li>
-                    <li>
-                      <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 font-semibold text-white transition hover:text-sun">
-                        <MessageCircle className="h-4 w-4 shrink-0 text-sky-300" /> WhatsApp — call or chat
-                      </a>
-                    </li>
-                    <li>
-                      <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2.5 font-semibold text-white transition hover:text-sun">
-                        <Mail className="h-4 w-4 shrink-0 text-sky-300" /> {COMPANY.email}
-                      </a>
-                    </li>
-                  </ul>
-                </div>
+                  ))}
+                </ul>
               </div>
             </div>
           </Reveal>
