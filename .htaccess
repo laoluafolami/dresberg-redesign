@@ -1,0 +1,12 @@
+# Apache hosts (Hostinger): SPA fallback so /contact, /blog/..., /admin/ refresh works.
+# Netlify ignores this file (it uses _redirects instead).
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Let real files, folders with index.html, and PHP endpoints through untouched
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>
