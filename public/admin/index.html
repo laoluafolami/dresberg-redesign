@@ -237,6 +237,33 @@
     .kpi .num{font-size:26px}
     td:nth-child(1),th:nth-child(1){display:none}
     .cell-preview{max-width:180px}
+    /* Phone tables become stacked cards (<=760px): marked tables only; desktop is untouched. */
+    .table-card:has(table.phone-cards){background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+    table.phone-cards,table.phone-cards tbody{display:block;width:100%}
+    table.phone-cards thead{display:none}
+    table.phone-cards tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px;margin-bottom:10px}
+    table.phone-cards tbody tr:last-child{margin-bottom:0}
+    table.phone-cards tbody tr.clickable:hover{background:#f7fbff}
+    table.phone-cards tbody td{display:block;padding:0;border:0;font-size:13.5px;min-width:0}
+    table.phone-cards tbody td:nth-child(1){display:none}
+    .card table.phone-cards tbody tr{background:#f7fbff;box-shadow:none}
+    /* submissions: From+Status / Message / Type+Received (Reference is column 1, hidden) */
+    .pc-subs td:nth-child(2){grid-column:1;grid-row:1}
+    .pc-subs td:nth-child(5){grid-column:2;grid-row:1;justify-self:end}
+    .pc-subs td:nth-child(3){grid-column:1 / -1;grid-row:2;padding-top:4px}
+    .pc-subs td:nth-child(3) .cell-preview{max-width:none;-webkit-line-clamp:3;font-size:13.5px;line-height:1.45}
+    .pc-subs td:nth-child(4){grid-column:1;grid-row:3;align-self:center;padding-top:7px}
+    .pc-subs td:nth-child(6){grid-column:2;grid-row:3;justify-self:end;align-self:center;padding-top:7px;font-size:12.5px}
+    /* chats: Visitor+Status / Contact / Page+Messages / Last active */
+    table.phone-cards.pc-chats tbody td:nth-child(1){display:block;grid-column:1;grid-row:1}
+    .pc-chats td:nth-child(5){grid-column:2;grid-row:1;justify-self:end}
+    .pc-chats td:nth-child(2){grid-column:1 / -1;grid-row:2}
+    .pc-chats td:nth-child(3){grid-column:1;grid-row:3;align-self:center;padding-top:5px;color:var(--muted);font-size:12.5px}
+    .pc-chats td:nth-child(3)::before{content:"Page: "}
+    .pc-chats td:nth-child(4){grid-column:2;grid-row:3;justify-self:end;align-self:center;padding-top:5px;color:var(--muted);font-size:12.5px}
+    .pc-chats td:nth-child(4)::before{content:"Messages: "}
+    .pc-chats td:nth-child(6){grid-column:1;grid-row:4;font-size:12px;padding-top:2px}
+    .pc-chats td:nth-child(6)::before{content:"Last active ";font-size:12px}
   }
 </style>
 </head>
@@ -682,7 +709,7 @@
 
   function submissionsTable(rows, emptyMsg){
     if (!rows || !rows.length) return '<div class="empty"><div class="eico">📭</div>' + esc(emptyMsg || "Nothing here yet.") + '</div>';
-    var h = '<table><thead><tr><th>Reference</th><th>From</th><th>Message</th><th>Type</th><th>Status</th><th>Received</th></tr></thead><tbody>';
+    var h = '<table class="phone-cards pc-subs"><thead><tr><th>Reference</th><th>From</th><th>Message</th><th>Type</th><th>Status</th><th>Received</th></tr></thead><tbody>';
     rows.forEach(function(r){
       h += '<tr class="clickable" data-sub-id="' + r.id + '">' +
         '<td><span class="ref">' + esc(r.ref) + '</span></td>' +
@@ -920,7 +947,7 @@
       if (!r.ok) { if (r.auth === false) show("loginView"); return; }
       var wrap = $("chatsWrap");
       if (!r.rows.length) { wrap.innerHTML = '<div class="empty"><div class="eico">💬</div>No chats found yet. Conversations with Dresbot will be saved here.</div>'; return; }
-      var h = '<table><thead><tr><th>Visitor</th><th>Contact</th><th>Page</th><th>Messages</th><th>Status</th><th>Last active</th></tr></thead><tbody>';
+      var h = '<table class="phone-cards pc-chats"><thead><tr><th>Visitor</th><th>Contact</th><th>Page</th><th>Messages</th><th>Status</th><th>Last active</th></tr></thead><tbody>';
       r.rows.forEach(function(c){
         var hasContact = c.email || c.phone;
         h += '<tr class="clickable" data-chat-id="' + c.id + '">' +
