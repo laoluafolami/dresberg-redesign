@@ -314,19 +314,19 @@ export default function Tourism() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal>
             <div className="group relative overflow-hidden rounded-[2rem] shadow-card">
-              <img src={img(1054218, 1400)} alt="Traveller with a camel among golden desert dunes" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 sm:aspect-[5/4] lg:aspect-[4/5]" />
-              <span className="absolute bottom-4 left-4 rounded-full bg-deep/80 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Merzouga dunes, Morocco</span>
+              <img src="/images/dubai-skyline.webp" alt="Downtown Dubai skyline with the Burj Khalifa at dusk" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 sm:aspect-[5/4] lg:aspect-[4/5]" />
+              <span className="absolute bottom-4 left-4 rounded-full bg-deep/80 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Downtown Dubai & the Burj Khalifa</span>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-sm font-semibold text-coral-deep">Journey spotlight</p>
-            <h2 className="mt-3 font-display text-4xl font-extrabold text-deep sm:text-5xl">Morocco, from medina to Sahara</h2>
-            <p className="mt-4 leading-relaxed text-slate-600">A tailor-made week the way we like to build them: unhurried mornings, local guides, and one unforgettable night under desert stars.</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold text-deep sm:text-5xl">Dubai, from skyline to desert</h2>
+            <p className="mt-4 leading-relaxed text-slate-600">A tailor-made escape the way we like to build them: iconic skylines by day, souks and creeks at golden hour, and a desert evening under the stars.</p>
             <ul className="mt-8 space-y-5">
               {[
-                ['Days 1–2 · Marrakech', 'Arrive to the medina’s rhythm — palaces, spice markets and a rooftop sunset over the Koutoubia.'],
-                ['Days 3–4 · Atlas Mountains', 'Winding passes and a kasbah stay with mint tea on the terrace and snowline views.'],
-                ['Days 5–7 · Merzouga Sahara', 'Camel trek into the dunes, dinner by the fire and a sky full of stars before the ride out at dawn.'],
+                ['Days 1–2 · Downtown Dubai', 'Burj Khalifa views, the Dubai Fountain and an evening in Dubai Mall, with dinner overlooking the lake.'],
+                ['Days 3–4 · Old Dubai & the Marina', 'Cross Dubai Creek by abra, wander the gold and spice souks, then sunset at the Marina and JBR.'],
+                ['Days 5–7 · Desert & Palm Jumeirah', 'Palm Jumeirah and Atlantis by day, then a desert safari — dune drive, barbecue dinner and falcon shows under night skies.'],
               ].map(([h, t]) => (
                 <li key={h} className="flex gap-4">
                   <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-coral/15 text-coral-deep"><Compass className="h-4 w-4" /></span>
@@ -335,7 +335,7 @@ export default function Tourism() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={wa("Hello Dresberg, I'd like to book the Morocco journey (medina to Sahara). Please share dates and prices.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
+              <a href={wa("Hello Dresberg, I'd like to book the Dubai journey (skyline to desert). Please share dates and prices.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
                 Book this journey <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link to="/services#travel" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-7 py-3.5 font-bold text-deep transition hover:border-coral/50">
