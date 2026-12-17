@@ -50,6 +50,17 @@ const HERO_SLIDES = [
   { image: 290386, caption: 'Coastal Escapes', sub: 'Harbours at golden hour', alt: 'Boats moored in a coastal harbour town at sunset' },
 ];
 
+const DUBAI_SLIDES = [
+  { src: '/images/dubai/01-downtown.webp', caption: 'Downtown Dubai & the Burj Khalifa', alt: 'Downtown Dubai skyline with the Burj Khalifa at dusk' },
+  { src: '/images/dubai/02-burj-khalifa.webp', caption: 'The Burj Khalifa, up close', alt: 'The Burj Khalifa rising into a clear blue sky' },
+  { src: '/images/dubai/03-marina-night.webp', caption: 'Dubai Marina at night', alt: 'Dubai Marina towers lit up at night' },
+  { src: '/images/dubai/04-burj-al-arab.webp', caption: 'Burj Al Arab at sunset', alt: 'Burj Al Arab hotel on Jumeirah beach at sunset' },
+  { src: '/images/dubai/05-atlantis.webp', caption: 'Atlantis, The Palm Jumeirah', alt: 'Atlantis The Palm resort on Palm Jumeirah seen from the beach' },
+  { src: '/images/dubai/06-dubai-creek.webp', caption: 'Dubai Creek & a traditional abra', alt: 'A traditional abra boat on Dubai Creek with the Deira skyline behind' },
+  { src: '/images/dubai/07-miracle-garden.webp', caption: 'Dubai Miracle Garden', alt: 'Colourful floral displays at Dubai Miracle Garden' },
+  { src: '/images/dubai/08-jumeirah-beach.webp', caption: 'Jumeirah Beach', alt: 'People relaxing on Jumeirah Beach with the Burj Al Arab behind' },
+];
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export default function Tourism() {
@@ -58,10 +69,13 @@ export default function Tourism() {
   const [travellers, setTravellers] = useState('2 travellers');
   const [heroIdx, setHeroIdx] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
+  const [dubaiIdx, setDubaiIdx] = useState(0);
+  const [dubaiPaused, setDubaiPaused] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     HERO_SLIDES.forEach((s) => { const im = new Image(); im.src = img(s.image, 1920); });
+    DUBAI_SLIDES.forEach((s) => { const im = new Image(); im.src = s.src; });
   }, []);
 
   useEffect(() => {
@@ -70,7 +84,14 @@ export default function Tourism() {
     return () => clearTimeout(id);
   }, [heroIdx, heroPaused, reduceMotion]);
 
+  useEffect(() => {
+    if (dubaiPaused || reduceMotion) return;
+    const id = setTimeout(() => setDubaiIdx((i) => (i + 1) % DUBAI_SLIDES.length), 4500);
+    return () => clearTimeout(id);
+  }, [dubaiIdx, dubaiPaused, reduceMotion]);
+
   const hero = HERO_SLIDES[heroIdx];
+  const dubai = DUBAI_SLIDES[dubaiIdx];
 
   const bookMsg = `Hello Dresberg, I'd like to book a trip to ${where} in ${month} for ${travellers}. Please share the itinerary and price.`;
 
@@ -313,9 +334,53 @@ export default function Tourism() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal>
-            <div className="group relative overflow-hidden rounded-[2rem] shadow-card">
-              <img src="/images/dubai-skyline.webp" alt="Downtown Dubai skyline with the Burj Khalifa at dusk" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 sm:aspect-[5/4] lg:aspect-[4/5]" />
-              <span className="absolute bottom-4 left-4 rounded-full bg-deep/80 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Downtown Dubai & the Burj Khalifa</span>
+            <div
+              className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-card sm:aspect-[5/4] lg:aspect-[4/5]"
+              onMouseEnter={() => setDubaiPaused(true)}
+              onMouseLeave={() => setDubaiPaused(false)}
+              onFocus={() => setDubaiPaused(true)}
+              onBlur={() => setDubaiPaused(false)}
+            >
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={dubai.src}
+                  src={dubai.src}
+                  alt={dubai.alt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1.09 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ opacity: { duration: 1.1, ease: EASE }, scale: { duration: 5, ease: 'linear' } }}
+                />
+              </AnimatePresence>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-deep/70 via-deep/25 to-transparent p-4 pt-12">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={dubai.caption}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="rounded-full bg-deep/80 px-4 py-2 text-sm font-semibold text-white backdrop-blur"
+                    aria-live="polite"
+                  >
+                    {dubai.caption}
+                  </motion.span>
+                </AnimatePresence>
+                <div className="flex shrink-0 items-center gap-1.5 pb-1.5">
+                  {DUBAI_SLIDES.map((slide, i) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setDubaiIdx(i)}
+                      aria-label={`Show ${slide.caption} photo`}
+                      aria-current={i === dubaiIdx}
+                      className={`h-2 rounded-full backdrop-blur transition-all duration-500 ${i === dubaiIdx ? 'w-6 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
