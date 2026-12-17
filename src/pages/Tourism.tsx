@@ -53,12 +53,14 @@ const HERO_SLIDES = [
 const DUBAI_SLIDES = [
   { src: '/images/dubai/01-downtown.webp', caption: 'Downtown Dubai & the Burj Khalifa', alt: 'Downtown Dubai skyline with the Burj Khalifa at dusk' },
   { src: '/images/dubai/02-burj-khalifa.webp', caption: 'The Burj Khalifa, up close', alt: 'The Burj Khalifa rising into a clear blue sky' },
-  { src: '/images/dubai/03-marina-night.webp', caption: 'Dubai Marina at night', alt: 'Dubai Marina towers lit up at night' },
-  { src: '/images/dubai/04-burj-al-arab.webp', caption: 'Burj Al Arab at sunset', alt: 'Burj Al Arab hotel on Jumeirah beach at sunset' },
-  { src: '/images/dubai/05-atlantis.webp', caption: 'Atlantis, The Palm Jumeirah', alt: 'Atlantis The Palm resort on Palm Jumeirah seen from the beach' },
-  { src: '/images/dubai/06-dubai-creek.webp', caption: 'Dubai Creek & a traditional abra', alt: 'A traditional abra boat on Dubai Creek with the Deira skyline behind' },
-  { src: '/images/dubai/07-miracle-garden.webp', caption: 'Dubai Miracle Garden', alt: 'Colourful floral displays at Dubai Miracle Garden' },
-  { src: '/images/dubai/08-jumeirah-beach.webp', caption: 'Jumeirah Beach', alt: 'People relaxing on Jumeirah Beach with the Burj Al Arab behind' },
+  { src: '/images/dubai/03-dubai-fountain.webp', caption: 'The Dubai Fountain show', alt: 'The Dubai Fountain performing at night in Downtown Dubai' },
+  { src: '/images/dubai/04-dubai-mall.webp', caption: 'The Dubai Mall', alt: 'Inside The Dubai Mall, a grand multi-level shopping atrium' },
+  { src: '/images/dubai/05-marina-night.webp', caption: 'Dubai Marina at night', alt: 'Dubai Marina towers lit up at night' },
+  { src: '/images/dubai/06-burj-al-arab.webp', caption: 'Burj Al Arab at sunset', alt: 'Burj Al Arab hotel on Jumeirah beach at sunset' },
+  { src: '/images/dubai/07-atlantis.webp', caption: 'Atlantis, The Palm Jumeirah', alt: 'Atlantis The Palm resort on Palm Jumeirah seen from the beach' },
+  { src: '/images/dubai/08-dubai-creek.webp', caption: 'Dubai Creek & a traditional abra', alt: 'A traditional abra boat on Dubai Creek with the Deira skyline behind' },
+  { src: '/images/dubai/09-miracle-garden.webp', caption: 'Dubai Miracle Garden', alt: 'Colourful floral displays at Dubai Miracle Garden' },
+  { src: '/images/dubai/10-jumeirah-beach.webp', caption: 'Jumeirah Beach', alt: 'People relaxing on Jumeirah Beach with the Burj Al Arab behind' },
 ];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
