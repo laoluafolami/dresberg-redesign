@@ -1,4 +1,5 @@
 import { COMPANY, SERVICES, SOCIALS, type Service } from '../../data/content';
+import { REGIONS } from '../../data/destinations';
 import { JOBS } from '../../data/jobs';
 import { POSTS } from '../../data/blog';
 
@@ -70,24 +71,82 @@ interface Destination {
   bestFor: string;
 }
 
-export const DESTINATIONS: Destination[] = [
-  { name: 'Kenya', region: 'Masai Mara & Nairobi', days: '5–7 days', blurb: 'Game drives across the Mara at golden hour, with Nairobi’s skyline as your bookends.', aliases: ['kenya', 'masai mara', 'mara', 'nairobi', 'safari kenya'], bestFor: 'safari and first-time Africa trips' },
-  { name: 'Zanzibar', region: 'Tanzanian coast', days: '4–6 days', blurb: 'White-sand beaches, dhow sails at dusk and slow island days in Stone Town’s shadow.', aliases: ['zanzibar', 'tanzania', 'stone town'], bestFor: 'beach escapes and honeymoons' },
-  { name: 'Egypt', region: 'Cairo, Giza & the Nile', days: '5–8 days', blurb: 'Stand before the pyramids at first light, then drift the Nile past ancient temples.', aliases: ['egypt', 'cairo', 'giza', 'nile', 'pyramids'], bestFor: 'history lovers and classic sightseeing' },
-  { name: 'Cape Town', region: 'Western Cape, South Africa', days: '4–7 days', blurb: 'Table Mountain mornings, wineland afternoons and penguins at Boulders Beach.', aliases: ['cape town', 'south africa', 'capetown'], bestFor: 'city-and-sea breaks with great food' },
-  { name: 'Dubai', region: 'United Arab Emirates', days: '3–5 days', blurb: 'Record-breaking towers, desert safaris and souks — the city break that does everything.', aliases: ['dubai', 'uae', 'emirates', 'abu dhabi'], bestFor: 'shopping, skyline city breaks and family trips' },
-  { name: 'Türkiye', region: 'Istanbul & Cappadocia', days: '6–9 days', blurb: 'Sunrise balloons over fairy chimneys and two continents in a single Istanbul afternoon.', aliases: ['türkiye', 'turkiye', 'turkey', 'istanbul', 'cappadocia'], bestFor: 'culture, food and once-in-a-lifetime balloon flights' },
-  { name: 'Morocco', region: 'North Africa', days: '7 days', blurb: 'Medinas, Atlas views and a night in the Sahara — a tailor-made week from Marrakech to the desert.', aliases: ['moroccan', 'marrakech', 'casablanca', 'sahara'], bestFor: 'colourful cities, culture and desert nights' },
-];
+// Extra search terms visitors use for each place (country, city, landmark).
+// The destination list itself comes from src/data/destinations.ts so the
+// Tourism page and Dresbot always name the same places.
+const DEST_ALIASES: Record<string, string[]> = {
+  Abuja: ['abuja', 'fct', 'federal capital territory'],
+  Lagos: ['lagos', 'eko'],
+  Calabar: ['calabar', 'cross river'],
+  Kenya: ['kenya', 'masai mara', 'mara', 'nairobi', 'safari kenya'],
+  Zanzibar: ['zanzibar', 'tanzania', 'stone town'],
+  Egypt: ['egypt', 'cairo', 'giza', 'nile', 'pyramids'],
+  'Cape Town': ['cape town', 'capetown', 'south africa'],
+  Morocco: ['morocco', 'marrakech', 'marrakesh', 'casablanca', 'sahara'],
+  Paris: ['paris', 'france'],
+  London: ['london', 'united kingdom', 'uk', 'england', 'britain'],
+  Rome: ['rome', 'italy'],
+  Greece: ['greece', 'athens', 'santorini'],
+  'Türkiye': ['turkiye', 't rkiye', 'türkiye', 'turkey', 'istanbul', 'cappadocia'],
+  Tokyo: ['tokyo', 'japan'],
+  Singapore: ['singapore'],
+  China: ['china', 'beijing', 'great wall', 'shanghai'],
+  Dubai: ['dubai', 'uae', 'emirates'],
+  'New York City': ['new york', 'new york city', 'nyc', 'manhattan'],
+  Toronto: ['toronto', 'niagara'],
+  'Cancún': ['cancun', 'mexico', 'yucatan'],
+  'Rio de Janeiro': ['rio de janeiro', 'rio', 'brazil'],
+  'Buenos Aires': ['buenos aires', 'argentina'],
+  Cusco: ['cusco', 'cuzco', 'peru', 'machu picchu'],
+  Sydney: ['sydney'],
+  Melbourne: ['melbourne'],
+  Auckland: ['auckland', 'new zealand'],
+};
+
+const REGION_BEST_FOR: Record<string, string> = {
+  nigeria: 'culture, food and discovering Nigeria as a destination in its own right',
+  africa: 'safari, beaches and ancient history',
+  europe: 'city breaks, culture and rail-smooth weekends',
+  asia: 'food, skylines and temple calm',
+  'north-america': 'big-city energy and family trips',
+  'south-america': 'rhythm, rainforest and lost cities',
+  oceania: 'harbour cities and reef-blue water',
+};
+
+// Places whose best use doesn't match the region default.
+const DEST_BEST_FOR: Record<string, string> = {
+  Zanzibar: 'beach escapes and honeymoons',
+  'Cape Town': 'city-and-sea breaks with great food',
+  Morocco: 'colourful cities, culture and desert nights',
+  Dubai: 'shopping, skyline city breaks and family trips',
+  China: 'history, food and epic landscapes',
+  Singapore: 'food and skyline breaks',
+  Cancún: 'beach escapes and family trips',
+  'New York City': 'big-city energy and family trips',
+};
+
+export const DESTINATIONS: Destination[] = REGIONS.flatMap((r) =>
+  r.destinations.map((d) => ({
+    name: d.name,
+    region: d.place,
+    days: d.days,
+    blurb: d.blurb,
+    aliases: [norm(d.name), norm(d.place), ...(DEST_ALIASES[d.name] ?? [])],
+    bestFor: DEST_BEST_FOR[d.name] ?? REGION_BEST_FOR[r.id] ?? 'a tailor-made journey',
+  })),
+);
+
+// Chips for booking prompts — all 26 destinations would flood the chat.
+const QUICK_DESTS = ['Abuja', 'Lagos', 'Calabar', 'Kenya', 'Cape Town', 'Paris', 'London', 'Dubai', 'Tokyo', 'New York City', 'Sydney'];
 
 const SERVICE_KEYWORDS: Record<string, string[]> = {
   travel: ['visa', 'travel', 'tourism', 'mobility', 'passport', 'study abroad', 'abroad', 'residency', 'citizenship', 'destination management', 'corporate travel', 'flight', 'relocat', 'work abroad', 'live abroad', 'move abroad', 'trip', 'holiday', 'tour', 'hotel', 'schengen', 'japa'],
-  ecommerce: ['ecommerce', 'e-commerce', 'e commerce', 'shop', 'marketplace', 'online store', 'sell online', 'digital market'],
+  ecommerce: ['ecommerce', 'e-commerce', 'e commerce', 'shop', 'marketplace', 'online store', 'sell online', 'digital markets', 'digital market', 'online shopping', 'grocery', 'groceries', 'smart retail'],
   agribusiness: ['agribusiness', 'agriculture', 'farming', 'farm', 'food processing', 'livestock', 'crop', 'yam', 'catfish', 'chicken', 'poultry', 'maize', 'groundnut'],
   realestate: ['real estate', 'property', 'house', 'housing', 'land', 'apartment', 'rent'],
-  ict: ['ict', 'it services', 'software', 'technology', 'tech', 'app', 'website', 'digital transformation', 'innovation hub', 'dlie', 'crm'],
-  learning: ['learning', 'training', 'course', 'education program', 'professional development', 'class', 'coaching', 'edu-tourism', 'edu tourism', 'exchange program', 'summer school'],
-  trade: ['trade', 'logistics', 'import', 'export', 'procurement', 'shipping', 'cargo', 'supply chain'],
+  ict: ['ict', 'it services', 'software', 'technology', 'tech', 'app', 'website', 'digital transformation', 'innovation hub', 'innovation', 'dlie', 'crm'],
+  learning: ['learning', 'training', 'course', 'education program', 'professional development', 'class', 'coaching', 'edu-tourism', 'edu tourism', 'exchange program', 'summer school', 'leadership development'],
+  trade: ['trade', 'logistics', 'import', 'export', 'procurement', 'shipping', 'cargo', 'supply chain', 'freight'],
 };
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -105,13 +164,34 @@ const QUICK_MAIN = ['What services do you offer?', 'I need visa help', 'Plan a t
 
 /* --------------------------------------------------------------- helpers */
 
-const norm = (s: string) =>
-  s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9₦\s']/g, ' ').replace(/\s+/g, ' ').trim();
+function norm(s: string) {
+  return s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9₦\s']/g, ' ').replace(/\s+/g, ' ').trim();
+}
 
 const has = (t: string, ...words: string[]) => words.some((w) => t.includes(w));
 
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Start of a word — lets stem keywords ("relocat") match but stops "shop" firing on "workshop". */
+const startsWord = (t: string, kw: string) => new RegExp(`(^|[^a-z0-9])${escapeRe(kw.trim())}`).test(t);
+
+/** Whole words only — for destination aliases, so "rio" never fires on "period". */
+const mentionsWord = (t: string, kw: string) =>
+  new RegExp(`(^|[^a-z0-9])${escapeRe(kw.trim())}([^a-z0-9]|$)`).test(t);
+
 function findDestination(t: string): Destination | null {
-  return DESTINATIONS.find((d) => d.aliases.some((a) => t.includes(a))) ?? null;
+  // longest alias wins so "new york" beats "york"-style shorter overlaps
+  let best: Destination | null = null;
+  let bestLen = 0;
+  for (const d of DESTINATIONS) {
+    for (const a of d.aliases) {
+      if (a.length > bestLen && mentionsWord(t, a)) {
+        best = d;
+        bestLen = a.length;
+      }
+    }
+  }
+  return best;
 }
 
 function findService(t: string): Service | null {
@@ -120,14 +200,15 @@ function findService(t: string): Service | null {
   let bestLen = 0;
   for (const s of SERVICES) {
     for (const kw of SERVICE_KEYWORDS[s.id] ?? []) {
-      if (t.includes(kw) && kw.length > bestLen) {
+      if (kw.length > bestLen && startsWord(t, kw)) {
         best = s;
         bestLen = kw.length;
       }
     }
-    if (t.includes(s.title.toLowerCase()) && s.title.length > bestLen) {
+    const title = norm(s.title);
+    if (mentionsWord(t, title) && title.length > bestLen) {
       best = s;
-      bestLen = s.title.length;
+      bestLen = title.length;
     }
   }
   return best;
@@ -145,7 +226,7 @@ const serviceLinks = (s: Service): BotLink[] => [
 function destinationReply(d: Destination): BotReply {
   return {
     text:
-      `${d.name} (${d.region}) — a ${d.days} trip. ${d.blurb}\n\n` +
+      `${d.name} (${d.region}) — a tailor-made trip of ${d.days}. ${d.blurb}\n\n` +
       `Great for ${d.bestFor}. Every itinerary is tailor-made: we handle visas, flights and stays together, and nothing is confirmed until we've agreed your dates and price.`,
     links: [
       { label: `Book ${d.name} trip`, href: wa(`Hello Dresberg, I'd like to book a trip to ${d.name} (${d.region}). Please share the itinerary and price.`) },
@@ -156,11 +237,30 @@ function destinationReply(d: Destination): BotReply {
 }
 
 function destinationListReply(): BotReply {
-  const lines = DESTINATIONS.map((d) => `• ${d.name} — ${d.region} (${d.days})`).join('\n');
+  const lines = REGIONS.map(
+    (r) => `• ${r.name} — ${r.destinations.map((d) => (d.place === d.name ? d.name : `${d.name} (${d.place})`)).join(', ')}`,
+  ).join('\n');
   return {
-    text: `Here are the journeys we plan most on our Tourism page:\n${lines}\n\nEvery trip is tailor-made around your dates and budget — we handle the visa, flights and stays as one joined-up plan. Which one catches your eye?`,
+    text:
+      `We plan tailor-made journeys to ${DESTINATIONS.length} destinations across ${REGIONS.length} regions:\n${lines}\n\n` +
+      `We also arrange Cruise Ship Trips on request — ask me about cruises for details.\n\n` +
+      `Every trip is built around your dates and budget — we handle the visa, flights and stays as one joined-up plan. Which one catches your eye?`,
     links: [{ label: 'Open Tourism page', href: '/tourism' }],
-    quick: DESTINATIONS.slice(0, 3).map((d) => d.name) .concat(['Plan a trip']),
+    quick: ['Plan a trip', 'Cruise ship trips', 'Abuja', 'Paris', 'Tokyo'],
+  };
+}
+
+function cruiseReply(): BotReply {
+  return {
+    text:
+      `Cruise Ship Trips 🚢\nReady to explore the world by sea? Enjoy exciting cruise ship experiences tailored to your travel preferences.\n\n` +
+      `Cruise ship trips are available upon request. For enquiries, reservations and further information, please contact us through any of our official communication channels.`,
+    links: [
+      { label: 'Enquire on WhatsApp', href: wa("Hello Dresberg, I'd like to enquire about cruise ship trips."), external: true },
+      { label: 'Email the team', href: `mailto:${COMPANY.email}` },
+      { label: 'Open Tourism page', href: '/tourism' },
+    ],
+    quick: ['Talk to a human', 'Plan a trip'],
   };
 }
 
@@ -180,7 +280,7 @@ function bookingQuestions(session: Session): BotReply | null {
   if (b.stage === 1) {
     return {
       text: 'Wonderful — let’s plan it. Which destination are you dreaming of?',
-      quick: DESTINATIONS.map((d) => d.name),
+      quick: QUICK_DESTS,
     };
   }
   if (b.stage === 2) {
@@ -364,7 +464,7 @@ export function respond(session: Session, rawInput: string): BotReply {
     if (b.stage === 1) {
       const d = findDestination(t);
       if (!d && !has(t, 'other', 'somewhere else', 'surprise')) {
-        return reply({ text: `I don't have “${rawInput.trim()}” on our current destination list, but we plan tailor-made trips beyond it too. Either pick one below, or tell me the country and I'll pass it to our consultant.`, quick: DESTINATIONS.map((x) => x.name) });
+        return reply({ text: `I don't have “${rawInput.trim()}” on our current destination list, but we plan tailor-made trips beyond it too. Either pick one below, or tell me the country and I'll pass it to our consultant.`, quick: QUICK_DESTS });
       }
       b.destination = d ? d.name : rawInput.trim();
       b.stage = 2;
@@ -383,9 +483,19 @@ export function respond(session: Session, rawInput: string): BotReply {
     }
   }
 
+  /* cruise ship trips — available on request (before destination matching so
+     "a cruise to Greece" is answered as a cruise, not a Greece city break) */
+  if (has(t, 'cruise', 'by sea', 'sea trip', 'sea holiday', 'sailing holiday', 'ship trip') || mentionsWord(t, 'ship') || mentionsWord(t, 'ships')) {
+    session.lastTopic = 'tourism';
+    return reply(cruiseReply());
+  }
+
   /* destination entity — specific places beat generic intents */
   const dest = findDestination(t);
-  const isDestinationQuestion = dest && (has(t, 'trip', 'travel', 'go', 'visit', 'cost', 'price', 'how much', 'plan', 'book', 'safari', 'holiday', 'vacation', 'about') || t === dest.name || dest.aliases.includes(t));
+  const isDestinationQuestion =
+    dest &&
+    !has(t, 'best time', 'when should', 'safari season', 'migration', 'dry season', 'wet season', 'when is the best') &&
+    (has(t, 'trip', 'travel', 'visit', 'cost', 'price', 'how much', 'plan', 'book', 'safari', 'holiday', 'vacation', 'tour', 'about') || /\bgo(ing|es)?\b/.test(t) || t === dest.name || dest.aliases.includes(t));
   if (isDestinationQuestion) {
     session.lastDestination = dest.name;
     session.lastTopic = 'tourism';
@@ -396,11 +506,25 @@ export function respond(session: Session, rawInput: string): BotReply {
     return reply(destinationReply(dest));
   }
 
-  /* greetings */
-  if (!session.greeted && has(t, 'hi', 'hello', 'hey', 'good morning', 'good afternoon')) {
+  /* Nigeria as a destination (Abuja / Lagos / Calabar) */
+  if (mentionsWord(t, 'nigeria') && has(t, 'trip', 'travel', 'visit', 'holiday', 'vacation', 'tour', 'destination', 'tourist') && !has(t, 'plan', 'book')) {
+    session.lastTopic = 'tourism';
+    const ng = REGIONS.find((r) => r.id === 'nigeria')!;
+    return reply({
+      text:
+        `Nigeria is a destination in its own right — and one we're proud to promote.\n` +
+        ng.destinations.map((d) => `• ${d.name} (${d.place}) — ${d.days}: ${d.blurb}`).join('\n') +
+        `\n\nTell me which city catches your eye, or tap Plan a trip and I'll shape it with you.`,
+      links: [{ label: 'See destination photos', href: '/tourism' }],
+      quick: [...ng.destinations.map((d) => d.name), 'Plan a trip'],
+    });
+  }
+
+  /* greetings — whole words only, so "China" or "relationship" never counts as "hi" */
+  if (!session.greeted && (mentionsWord(t, 'hi') || mentionsWord(t, 'hello') || mentionsWord(t, 'hey') || has(t, 'good morning', 'good afternoon', 'good evening'))) {
     session.greeted = true;
     return reply({
-      text: `Hello! Great to see you. 👋 I can help with our services (visas, study abroad, e-commerce…), tourism trips, prices, or getting you to the right human. What would you like to know?`,
+      text: `Hello! Great to see you. 👋 I can help with our services (visas, study abroad, tourism trips, agribusiness, ICT…), prices, or getting you to the right human. What would you like to know?`,
       quick: [...QUICK_MAIN],
     });
   }
@@ -557,7 +681,7 @@ export function respond(session: Session, rawInput: string): BotReply {
   }
   if (has(t, 'rc number', 'rc ', 'rc:', 'cac', 'registered number', 'registration number', 'company number', 'is it registered')) {
     return reply({
-      text: `Dresberg Global Limited is a registered Nigerian company — RC 9245679. You'll also see the RC number under our logo in the site header.`,
+      text: `Dresberg Global Limited is registered with the Corporate Affairs Commission of Nigeria (CAC) — RC 9245679. You'll also see the RC number under our logo in the site header.`,
       links: [{ label: 'About Dresberg', href: '/about' }],
       quick: [...QUICK_MAIN],
     });
@@ -600,7 +724,7 @@ export function respond(session: Session, rawInput: string): BotReply {
   /* tourism experience intents */
   if (has(t, 'best time', 'when should', 'safari season', 'migration', 'dry season', 'wet season', 'when is the best')) {
     return reply({
-      text: `It depends on the destination — as a guide:\n• Kenya safari: the dry months (roughly June–October) bring the Great Migration river crossings and the easiest wildlife viewing.\n• Zanzibar & the coast: drier, sunnier December–March is classic beach weather.\n• Egypt: October–April is cooler and far more comfortable for sightseeing than the summer heat.\n\nTell me where you're dreaming of and your rough month, and I'll shape ideas around it — or tap Plan a trip and we'll build it properly.`,
+      text: `It depends on the destination — as a guide:\n• Kenya safari: the dry months (roughly June–October) bring the Great Migration river crossings and the easiest wildlife viewing.\n• Zanzibar & the coast: drier, sunnier December–March is classic beach weather.\n• Egypt: October–April is cooler and far more comfortable for sightseeing than the summer heat.\n• Cape Town: November–March for warm, dry summer days.\n• Dubai: November–March, when the heat eases for desert safaris and sightseeing.\n• Paris & London: April–October for long, bright days (December for the festive markets).\n• Japan: late March–May (cherry blossom) and October–November (autumn colour).\n• Morocco: March–May and September–November for warm days without the desert summer.\n• Sydney, Melbourne & Auckland: September–November and March–May — the southern-hemisphere spring and autumn.\n\nTell me where you're dreaming of and your rough month, and I'll shape ideas around it — or tap Plan a trip and we'll build it properly.`,
       links: [{ label: 'Plan my trip', href: '/tourism' }],
       quick: ['Plan a trip', 'Safari destinations'],
     });
@@ -652,7 +776,7 @@ export function respond(session: Session, rawInput: string): BotReply {
     }
     return reply({
       text:
-        `Of course — a real member of the Dresberg team is one tap away:\n• WhatsApp / call: ${COMPANY.phoneDisplay}\n• Email: ${COMPANY.supportEmail}\n• Office: ${COMPANY.addressLines.join(', ')}\n\nOffice hours are Mon–Fri, 9:00 AM – 5:00 PM (e-commerce support runs 9 AM – 9 PM daily). We typically reply within minutes during work hours.\n\nWant us to come to you instead? Just type your name next and I'll take your email too — then the team can reply directly to your inbox.`, 
+        `Of course — a real member of the Dresberg team is one tap away:\n• WhatsApp / call: ${COMPANY.phoneDisplay}\n• Email: ${COMPANY.email}\n• Office: ${COMPANY.addressLines.join(', ')}\n\nOffice hours are Mon–Fri, 9:00 AM – 5:00 PM. We typically reply within minutes during work hours.\n\nWant us to come to you instead? Just type your name next and I'll take your email too — then the team can reply directly to your inbox.`,
       links: [
         { label: 'Chat on WhatsApp', href: wa('Hello Dresberg, I have a question. Please help me.') },
         { label: 'Call us', href: COMPANY.phoneHref },
@@ -672,7 +796,7 @@ export function respond(session: Session, rawInput: string): BotReply {
   }
   if (has(t, 'open', 'hours', 'closing time', 'when are you')) {
     return reply({
-      text: `Our office hours:\n• Monday – Friday: 9:00 AM – 5:00 PM\n• Saturday – Sunday: Closed\n• E-Commerce support: 9:00 AM – 9:00 PM daily\n\nWhatsApp(${COMPANY.phoneDisplay}) is monitored during work hours.`,
+      text: `Our office hours:\n• Monday – Friday: 9:00 AM – 5:00 PM\n• Saturday – Sunday: Closed\n\nWhatsApp (${COMPANY.phoneDisplay}) is monitored during work hours.`,
       links: [{ label: 'Chat on WhatsApp', href: COMPANY.whatsapp }],
       quick: ['Talk to a human'],
     });
@@ -696,11 +820,15 @@ export function respond(session: Session, rawInput: string): BotReply {
   }
 
   /* about / company */
-  if (has(t, 'about', 'who are you', 'what is dresberg', 'what does dresberg do', 'company')) {
+  if (has(t, 'about', 'who are you', 'what is dresberg', 'what does dresberg do', 'company') && !findService(t)) {
+    const liveDiv = SERVICES.filter((s) => s.status === 'active');
+    const soonDiv = SERVICES.filter((s) => s.status === 'coming-soon');
     return reply({
       text:
-        `${COMPANY.name} — “${COMPANY.tagline}.” We're a diversified group based in Abuja connecting Nigeria to the world (and the world to Nigeria) across travel & tourism, e-commerce and learning & development — with agribusiness, real estate, ICT and trade launching soon.\n\n` +
-        `Three divisions are live today, four more are on the way. Want the details?`,
+        `${COMPANY.name} — “${COMPANY.tagline}.” We're a diversified group based in Abuja connecting Nigeria to the world (and the world to Nigeria) across seven divisions.\n\n` +
+        `Live now:\n${liveDiv.map((s) => `• ${s.title}`).join('\n')}\n\n` +
+        `Coming soon:\n${soonDiv.map((s) => `• ${s.title}`).join('\n')}\n\n` +
+        `Registration: Corporate Affairs Commission of Nigeria (CAC) Company registered — RC 9245679. Want the details?`,
       links: [
         { label: 'About us', href: '/about' },
         { label: 'Partner with us', href: '/partnership' },
@@ -828,7 +956,7 @@ function serviceReply(s: Service, t = ''): BotReply {
   return {
     text:
       `${s.title} is ${live ? 'live now' : 'coming soon — currently under development'}.\n${s.description}\n\nHighlights:\n${featureLines}` +
-      (live ? '' : `\n\nWe're putting the finishing touches on it — message us and we'll keep you posted or point you to the closest live service.`),
+      (live ? '' : `\n\n${s.note ?? "We're putting the finishing touches on it."} Message us and we'll keep you posted, or point you to the closest live service.`),
     links: serviceLinks(s),
     quick: live ? ['Talk to a human', 'What services do you offer?'] : ['What services do you offer?', 'Talk to a human'],
   };
