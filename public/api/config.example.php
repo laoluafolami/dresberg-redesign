@@ -12,7 +12,7 @@ return [
     'db_name'   => 'u123456789_dresberg',
     'db_user'   => 'u123456789_dresberg',
     'db_pass'   => 'change-me',
-    'from_email'    => 'website@dresberg-global.com',
-    'notify_emails' => 'info@dresberg-global.com, sales@dresberg-global.com',
+    'from_email'    => 'website@dresbergglobal.com',
+    'notify_emails' => 'info@dresbergglobal.com, sales@dresbergglobal.com',
     'admin_password' => 'change-me-please',
 ];

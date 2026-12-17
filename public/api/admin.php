@@ -80,7 +80,7 @@ if ($action === 'install') {
         dresberg_json_out(['ok' => false, 'error' => 'Admin password must be at least 8 characters.'], 422);
     }
     if (!dresberg_email_ok($newCfg['from_email'])) {
-        dresberg_json_out(['ok' => false, 'error' => 'Sender email looks invalid. Use an address on your domain, e.g. website@dresberg-global.com'], 422);
+        dresberg_json_out(['ok' => false, 'error' => 'Sender email looks invalid. Use an address on your domain, e.g. website@dresbergglobal.com'], 422);
     }
     if ($driver === 'mysql' && ($newCfg['db_name'] === '' || $newCfg['db_user'] === '')) {
         dresberg_json_out(['ok' => false, 'error' => 'Database name and user are required.'], 422);

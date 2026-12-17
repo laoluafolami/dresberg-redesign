@@ -206,21 +206,30 @@ function dresberg_client_ip(): string
 function dresberg_mail(array $cfg, PDO $pdo, string $to, string $subject, string $body, string $replyTo = ''): bool
 {
     $from = dresberg_setting($pdo, 'from_email', (string) ($cfg['from_email'] ?? ''));
-    if ($from === '' || !dresberg_email_ok($from)) {
-        $from = 'no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'dresberg-global.com');
+    if ($from === '' || !dresberg_email_ok($from) || !str_ends_with(strtolower($from), '@dresbergglobal.com')) {
+        // Deliverability: auto-replies must come from the real domain so SPF/DKIM/DMARC align.
+        $fallback = (string) ($cfg['from_email'] ?? '');
+        $from = (dresberg_email_ok($fallback) && str_ends_with(strtolower($fallback), '@dresbergglobal.com'))
+            ? $fallback
+            : 'no-reply@dresbergglobal.com';
     }
     $fromName = dresberg_setting($pdo, 'from_name', 'Dresberg Global Limited');
+    $safeName = preg_replace('/[\r\n"<>]+/', ' ', $fromName) ?? 'Dresberg Global Limited';
+    $fromDomain = substr(strrchr($from, '@') ?: '@dresbergglobal.com', 1);
     $headers = [
-        'From: ' . $fromName . ' <' . $from . '>',
+        'From: "' . $safeName . '" <' . $from . '>',
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=utf-8',
-        'X-Mailer: PHP/' . phpversion(),
+        'Date: ' . date('r'),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $fromDomain . '>',
     ];
     if ($replyTo !== '' && dresberg_email_ok($replyTo)) {
         $headers[] = 'Reply-To: ' . $replyTo;
     }
     $safeSubject = preg_replace('/[\r\n]+/', ' ', $subject) ?? $subject;
-    return @mail($to, $safeSubject, $body, implode("\r\n", $headers));
+    // Envelope sender (-f) aligned to the From domain so SPF passes on the Return-Path too.
+    $params = preg_match('/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/', $from) ? '-f' . $from : '';
+    return @mail($to, $safeSubject, $body, implode("\r\n", $headers), $params);
 }
 
 function dresberg_session_start(): void

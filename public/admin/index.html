@@ -293,8 +293,8 @@
         <button type="button" class="btn full" id="setupNext1">Continue →</button>
       </div>
       <div id="setupStep2" class="hidden">
-        <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresberg-global.com" required><div class="hint">Must be an email you created on your domain in Hostinger (you have up to 5). Automatic replies are sent from this address.</div></div>
-        <div class="field"><label>Send new-message alerts to</label><input name="notify_emails" placeholder="info@dresberg-global.com, sales@dresberg-global.com"><div class="hint">Comma-separated. Every form submission and chat is emailed here as well as stored. Leave blank to only store them.</div></div>
+        <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresbergglobal.com" required><div class="hint">Must be an email you created on your domain in Hostinger (you have up to 5). Automatic replies are sent from this address.</div></div>
+        <div class="field"><label>Send new-message alerts to</label><input name="notify_emails" placeholder="info@dresbergglobal.com, sales@dresbergglobal.com"><div class="hint">Comma-separated. Every form submission and chat is emailed here as well as stored. Leave blank to only store them.</div></div>
         <button type="button" class="btn secondary" id="setupBack2">← Back</button>
         <button type="button" class="btn" id="setupNext2">Continue →</button>
       </div>
@@ -432,9 +432,9 @@
         <form id="settingsForm">
           <div class="settings-grid">
             <div>
-              <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresberg-global.com"><div class="hint">An address on your own domain, created in Hostinger.</div></div>
+              <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresbergglobal.com"><div class="hint">An address on your own domain, created in Hostinger.</div></div>
               <div class="field"><label>Sender name</label><input name="from_name" placeholder="Dresberg Global"></div>
-              <div class="field"><label>Alert emails (comma-separated)</label><input name="notify_emails" placeholder="info@dresberg-global.com"><div class="hint">Up to your 5 mailboxes — each gets a copy of every new message.</div></div>
+              <div class="field"><label>Alert emails (comma-separated)</label><input name="notify_emails" placeholder="info@dresbergglobal.com"><div class="hint">Up to your 5 mailboxes — each gets a copy of every new message.</div></div>
             </div>
             <div>
               <div class="switch-row"><label class="switch"><input type="checkbox" name="notify_enabled"><span class="track"></span></label><div><b>Alert the team</b><div style="color:var(--muted);font-size:13px">Email me on every new submission</div></div></div>
@@ -547,7 +547,7 @@
   $("setupBack2").addEventListener("click", function(){ gotoStep(1); });
   $("setupNext2").addEventListener("click", function(){
     var d = setupData();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.from_email || "")) { showError("setupError", "Please enter a valid sender email, e.g. website@dresberg-global.com"); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.from_email || "")) { showError("setupError", "Please enter a valid sender email, e.g. website@dresbergglobal.com"); return; }
     gotoStep(3);
   });
   $("setupBack3").addEventListener("click", function(){ gotoStep(2); });
