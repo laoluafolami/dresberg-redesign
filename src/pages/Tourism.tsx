@@ -427,13 +427,13 @@ export default function Tourism() {
               { icon: MessagesSquare, title: 'Travel, supported', text: 'One contact from first call to final touchdown, with help on the road if plans shift. You just enjoy the trip.' },
             ].map((step, i) => (
               <Reveal key={step.title} delay={i * 0.08} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-[1.75rem] border border-black/[0.06] bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-coral/30 hover:shadow-glow sm:p-8">
-                  <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 font-display text-[5.5rem] font-extrabold leading-none text-deep/[0.06] transition-colors duration-500 group-hover:text-coral/15">0{i + 1}</span>
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3D5A99] hover:bg-[#344E85] text-white shadow-glow transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+                <div className={`group relative h-full overflow-hidden rounded-[1.75rem] border p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-coral/30 hover:shadow-glow sm:p-8 ${i === 1 ? 'border-[#B9D4F2] bg-[#DCEBFA]' : i === 2 ? 'border-white/10 bg-gradient-to-br from-[#1A2456] via-[#2C3E7A] to-[#46679F]' : 'border-black/[0.06] bg-white'}`}>
+                  <span aria-hidden className={`pointer-events-none absolute -right-2 -top-4 font-display text-[5.5rem] font-extrabold leading-none transition-colors duration-500 ${i === 2 ? 'text-white/[0.14] group-hover:text-sun/30' : 'text-deep/[0.08] group-hover:text-coral/20'}`}>0{i + 1}</span>
+                  <span className={`relative flex h-12 w-12 items-center justify-center rounded-2xl shadow-glow transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 ${i === 2 ? 'bg-white text-[#2C3E7A]' : 'bg-[#3D5A99] hover:bg-[#344E85] text-white'}`}>
                     <step.icon className="h-6 w-6" />
                   </span>
-                  <h3 className="relative mt-5 font-display text-[1.35rem] font-bold text-deep">{step.title}</h3>
-                  <p className="relative mt-2.5 text-[15px] leading-relaxed text-slate-600">{step.text}</p>
+                  <h3 className={`relative mt-5 font-display text-[1.35rem] font-bold ${i === 2 ? 'text-white' : 'text-deep'}`}>{step.title}</h3>
+                  <p className={`relative mt-2.5 text-[15px] leading-relaxed ${i === 1 ? 'text-slate-700' : i === 2 ? 'text-[#E6EEF9]' : 'text-slate-600'}`}>{step.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -445,14 +445,14 @@ export default function Tourism() {
                 <p className="text-sm font-semibold text-coral-deep">Why Dresberg</p>
                 <h2 className="mt-3 font-display text-4xl font-extrabold text-deep">Travel with a team, not a call centre</h2>
                 <p className="mt-4 leading-relaxed text-slate-600">Tourism sits inside Travel & Global Mobility — one of our live divisions — so the people planning your holiday are the same people who handle visas and study placements every day.</p>
-                <div className="mt-8 rounded-[1.5rem] border border-black/[0.06] bg-white p-6 shadow-card">
-                  <p className="font-display text-lg font-bold text-deep">Talk it through first — no commitment</p>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">A two-minute call is often enough to price a trip properly, dates, visas and all.</p>
+                <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-[#1A2456] via-[#2C3E7A] to-[#46679F] p-6 shadow-card">
+                  <p className="font-display text-lg font-bold text-white">Talk it through first — no commitment</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#E6EEF9]">A two-minute call is often enough to price a trip properly, dates, visas and all.</p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a href={wa('Hello Dresberg, I would like to talk through a trip before booking.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-6 py-3 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
+                    <a href={wa('Hello Dresberg, I would like to talk through a trip before booking.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#1A2456] shadow-glow transition hover:bg-[#E6EEF9]">
                       Chat with a consultant <ArrowUpRight className="h-4 w-4" />
                     </a>
-                    <a href={`tel:${COMPANY.phoneHref.replace('tel:', '')}`} className="text-sm font-bold text-brand-deep hover:text-coral-deep">{COMPANY.phoneDisplay}</a>
+                    <a href={`tel:${COMPANY.phoneHref.replace('tel:', '')}`} className="text-sm font-bold text-white hover:text-sun">{COMPANY.phoneDisplay}</a>
                   </div>
                 </div>
               </div>
@@ -460,12 +460,12 @@ export default function Tourism() {
             <div className="grid gap-6 sm:grid-cols-2">
               {WHY.map((w, i) => (
                 <Reveal key={w.title} delay={i * 0.06} className="h-full">
-                  <div className="group h-full rounded-[1.5rem] border border-black/[0.06] bg-white p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-brand-deep/30 sm:p-7">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-deep/10 text-brand-deep transition-all duration-500 group-hover:bg-brand-deep group-hover:text-white">
+                  <div className={`group h-full rounded-[1.5rem] border p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-brand-deep/30 sm:p-7 ${i === 1 ? 'border-[#B9D4F2] bg-[#DCEBFA]' : i === 3 ? 'border-white/10 bg-gradient-to-br from-[#2C3E7A] to-[#46679F]' : 'border-black/[0.06] bg-white'}`}>
+                    <span className={`flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-500 ${i === 3 ? 'bg-white text-[#2C3E7A] group-hover:bg-white/85' : 'bg-brand-deep/10 text-brand-deep group-hover:bg-brand-deep group-hover:text-white'}`}>
                       <w.icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-4 font-display text-lg font-bold text-deep">{w.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.text}</p>
+                    <h3 className={`mt-4 font-display text-lg font-bold ${i === 3 ? 'text-white' : 'text-deep'}`}>{w.title}</h3>
+                    <p className={`mt-2 text-[15px] leading-relaxed ${i === 1 ? 'text-slate-700' : i === 3 ? 'text-[#E6EEF9]' : 'text-slate-600'}`}>{w.text}</p>
                   </div>
                 </Reveal>
               ))}
