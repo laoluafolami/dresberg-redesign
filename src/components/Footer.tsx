@@ -21,9 +21,9 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-white/10" style={{ background: 'linear-gradient(to bottom, #1A2456 0%, #2C3E7A 55%, #46679F 100%)' }}>
       <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-coral/25 blur-3xl" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.65fr_1.35fr_0.9fr]">
           {/* Brand */}
-          <div className="lg:col-span-4">
+          <div>
             <Link to="/" className="flex items-center gap-3">
               <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-glow">
                 <img src="/Dresberg.png" alt="Dresberg logo" className="h-10 w-10 rounded-md object-contain" />
@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
 
           {/* Quick links */}
-          <nav className="lg:col-span-2" aria-label="Quick links">
+          <nav aria-label="Quick links">
             <h3 className="font-display text-sm font-semibold text-white">Explore</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {[
@@ -92,22 +92,22 @@ export default function Footer() {
           </nav>
 
           {/* Services */}
-          <nav className="lg:col-span-3" aria-label="Services">
+          <nav aria-label="Services">
             <h3 className="font-display text-sm font-semibold text-white">Services</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <Link
                     to={`/services#${s.id}`}
-                    className="flex items-start justify-between gap-2 text-slate-300 transition hover:text-white"
+                    className="text-slate-300 transition hover:text-white"
                   >
                     <span>{s.title}</span>
                     {s.status === 'coming-soon' ? (
-                      <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full bg-sky-300/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-200 ring-1 ring-inset ring-sky-300/40">
+                      <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-sky-300/15 align-middle px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-200 ring-1 ring-inset ring-sky-300/40">
                         Coming soon
                       </span>
                     ) : (
-                      <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full bg-emerald-300/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-200 ring-1 ring-inset ring-emerald-300/40">
+                      <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-emerald-300/15 align-middle px-2 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-200 ring-1 ring-inset ring-emerald-300/40">
                         Live now
                       </span>
                     )}
@@ -127,7 +127,7 @@ export default function Footer() {
           </nav>
 
           {/* Contact + newsletter */}
-          <div className="lg:col-span-3">
+          <div>
             <h3 className="font-display text-sm font-semibold text-white">Get in touch</h3>
             <ul className="mt-5 space-y-3.5 text-sm text-slate-300">
               <li className="flex gap-3">
