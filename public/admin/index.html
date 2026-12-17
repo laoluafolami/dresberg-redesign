@@ -196,7 +196,9 @@
   .switch .track::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
   .switch input:checked + .track{background:var(--accent)}
   .switch input:checked + .track::after{transform:translateX(22px)}
-  .mobile-nav{display:none}
+  .mobile-bar{display:none}
+  .nav-backdrop,.nav-close{display:none}
+  .hamburger{display:inline-flex}
 
   @media (max-width:980px){
     .kpis{grid-template-columns:repeat(2,1fr)}
@@ -205,13 +207,31 @@
   }
   @media (max-width:760px){
     .shell{flex-direction:column}
-    .sidebar{width:100%;flex:none;height:auto;position:static;padding:16px}
-    .sidebar .nav-btn,.sidebar .spacer,.side-user,.side-toggle{display:none}
-    .shell.collapsed .sidebar{width:100%;flex-basis:auto;padding:16px}
-    .shell.collapsed .nav-label{opacity:1;visibility:visible;width:auto;overflow:visible}
-    .mobile-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-    .mobile-nav .nav-btn{display:flex;width:auto;flex:0 0 auto;background:rgba(255,255,255,.1)}
-    .mobile-nav .nav-btn.active{background:#fff}
+    /* phone: compact top bar with a hamburger; the sidebar becomes an off-canvas drawer */
+    .mobile-bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:60;min-height:58px;padding:8px 12px;background:linear-gradient(180deg,#1A2456 0%,#2C3E7A 100%);color:#fff;box-shadow:0 6px 18px rgba(10,20,50,.28)}
+    .hamburger{align-items:center;justify-content:center;gap:4px;width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer}
+    .hamburger span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
+    .hamburger:hover,.m-signout:hover{background:rgba(255,255,255,.16)}
+    .mbrand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+    .mbrand img{width:34px;height:34px;border-radius:9px;object-fit:cover;background:#fff}
+    .mbrand b{display:block;color:#fff;font-size:15px;line-height:1.1}
+    .mbrand small{display:block;color:#9db8dd;font-size:11px}
+    .m-signout{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+    .sidebar{position:fixed;top:0;left:0;bottom:0;z-index:100;width:min(300px,86vw);height:100dvh;flex:none;padding:18px 14px;transform:translateX(-105%);transition:transform .32s cubic-bezier(.32,.72,.24,1);box-shadow:none}
+    body.nav-open .sidebar{transform:none;box-shadow:0 24px 60px rgba(10,20,50,.55)}
+    body.nav-open{overflow:hidden}
+    body.nav-open .nav-backdrop{display:block;position:fixed;inset:0;z-index:90;background:rgba(10,20,50,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+    .nav-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;flex:0 0 44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+    .side-toggle{display:none}
+    .sidebar .nav-btn{padding-top:13px;padding-bottom:13px}
+    /* a collapsed desktop sidebar must not shrink labels inside the phone drawer */
+    .shell.collapsed .sidebar{width:min(300px,86vw);flex-basis:auto;padding:18px 14px}
+    .shell.collapsed .nav-label,.shell.collapsed .brand-text,.shell.collapsed .side-user,.shell.collapsed .nav-sect{opacity:1;visibility:visible;width:auto;overflow:visible}
+    .shell.collapsed .nav-btn,.shell.collapsed .side-toggle{justify-content:flex-start;padding-left:14px;padding-right:14px}
+    .shell.collapsed .brand{justify-content:flex-start;padding-left:8px;padding-right:8px}
+    .shell.collapsed .nav-btn .badge{position:static;margin-left:auto;transform:none}
+    .shell.collapsed .logout-btn{font-size:inherit;padding:9px}
+    .shell.collapsed .logout-btn::after{content:none}
     .main{padding:22px 16px 50px}
     .kpis{grid-template-columns:1fr 1fr;gap:10px}
     .kpi .num{font-size:26px}
@@ -289,9 +309,14 @@
 
 <!-- ===== APP ===== -->
 <div id="appView" class="shell hidden">
-  <aside class="sidebar">
-    <div class="brand"><img src="/Dresberg.png" alt="Dresberg"><div class="brand-text"><b>Dresberg</b><small>Admin Dashboard</small></div></div>
-    <nav class="mobile-nav" id="mobileNav"></nav>
+  <header class="mobile-bar">
+    <button type="button" class="hamburger" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+    <div class="mbrand"><img src="/Dresberg.png" alt=""><div><b>Dresberg</b><small>Admin Dashboard</small></div></div>
+    <button type="button" class="m-signout" id="mobileLogout" title="Sign out" aria-label="Sign out">⏻</button>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><img src="/Dresberg.png" alt="Dresberg"><div class="brand-text"><b>Dresberg</b><small>Admin Dashboard</small></div><button type="button" class="nav-close" id="navClose" title="Close menu" aria-label="Close navigation menu">✕</button></div>
     <div class="side-nav" id="sideNav">
     <button class="nav-btn active" data-view="dashboard" title="Overview"><span class="ico">▦</span><span class="nav-label">Overview</span></button>
     <div class="nav-sect">FORMS</div>
@@ -560,9 +585,42 @@
   });
   applySidePref();
 
-  $("logoutBtn").addEventListener("click", function(){
-    api("logout").then(function(){ location.reload(); });
-  });
+  function doLogout(){ api("logout").then(function(){ location.reload(); }); }
+  $("logoutBtn").addEventListener("click", doLogout);
+  var mso = $("mobileLogout"); if (mso) mso.addEventListener("click", doLogout);
+
+  /* ---------- phone navigation drawer ---------- */
+  var navMq = window.matchMedia ? window.matchMedia("(max-width:760px)") : null;
+  var sidebarEl = $("sidebar");
+  function setNavOpen(on){
+    on = !!on;
+    document.body.classList.toggle("nav-open", on);
+    var t = $("navToggle");
+    if (t) {
+      t.setAttribute("aria-expanded", on ? "true" : "false");
+      t.setAttribute("aria-label", on ? "Close navigation menu" : "Open navigation menu");
+    }
+    if (sidebarEl) sidebarEl.inert = !!(navMq && navMq.matches && !on);
+    if (on) {
+      var first = document.querySelector("#sideNav .nav-btn.active") || document.querySelector("#sideNav .nav-btn");
+      if (first && first.focus) first.focus();
+    } else if (navMq && navMq.matches) {
+      var t2 = $("navToggle");
+      if (t2 && t2.focus && document.activeElement && document.activeElement.closest && document.activeElement.closest(".sidebar")) t2.focus();
+    }
+  }
+  function syncNavMode(){
+    var open = document.body.classList.contains("nav-open");
+    if (navMq && navMq.matches) { if (sidebarEl) sidebarEl.inert = !open; }
+    else { document.body.classList.remove("nav-open"); if (sidebarEl) sidebarEl.inert = false; }
+  }
+  var navToggleBtn = $("navToggle");
+  if (navToggleBtn) navToggleBtn.addEventListener("click", function(){ setNavOpen(!document.body.classList.contains("nav-open")); });
+  var navBackdrop = $("navBackdrop"); if (navBackdrop) navBackdrop.addEventListener("click", function(){ setNavOpen(false); });
+  var navCloseBtn = $("navClose"); if (navCloseBtn) navCloseBtn.addEventListener("click", function(){ setNavOpen(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("nav-open")) setNavOpen(false); });
+  if (navMq) { if (navMq.addEventListener) navMq.addEventListener("change", syncNavMode); else if (navMq.addListener) navMq.addListener(syncNavMode); }
+  syncNavMode();
 
   /* ---------- navigation ---------- */
   var currentView = "dashboard";
@@ -577,7 +635,6 @@
     document.querySelectorAll(".nav-btn[data-view]").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-view") === v);
     });
-    renderMobileNav();
     if (section === "dashboard") loadDashboard();
     if (section === "submissions") { renderChips(); updateSubsHead(); loadSubmissions(true); }
     if (v === "chats") loadChats();
@@ -595,22 +652,11 @@
     t.textContent = w.title;
     sub.textContent = w.sub;
   }
-  function renderMobileNav(){
-    var nav = $("mobileNav"); if (!nav) return;
-    nav.innerHTML = "";
-    document.querySelectorAll("#sideNav > .nav-btn[data-view]").forEach(function(b){
-      var c = b.cloneNode(true);
-      c.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
-      nav.appendChild(c);
-    });
-  }
   document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(function(b){
-    b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
+    b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); setNavOpen(false); });
   });
 
   function setBadges(newCount, chatCount, byType, trashCount){
-    // querySelectorAll (not getElementById): the mobile nav clones these buttons,
-    // duplicating the badge ids — every copy must update.
     document.querySelectorAll("#navNewBadge").forEach(function(b){
       b.textContent = newCount;
       b.classList.toggle("hidden", !(newCount > 0));
@@ -985,7 +1031,6 @@
   function enterApp(){
     show("appView");
     renderChips();
-    renderMobileNav();
     api("me").then(function(r){
       if (r.ok && r.usingDefaultPassword) toast("Tip: change your admin password in Settings →", true);
     });
