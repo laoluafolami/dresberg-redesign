@@ -434,6 +434,7 @@
             <div>
               <div class="field"><label>Sender email (From)</label><input name="from_email" type="email" placeholder="website@dresbergglobal.com"><div class="hint">An address on your own domain, created in Hostinger.</div></div>
               <div class="field"><label>Sender name</label><input name="from_name" placeholder="Dresberg Global"></div>
+              <div class="field"><label>Mailbox password (for reliable delivery)</label><input name="smtp_pass" type="password" autocomplete="new-password" placeholder="Password of the sender mailbox"><div class="hint">Enter the password of the Sender email mailbox above. Sending through your real mailbox lets Hostinger sign messages (DKIM) so they reach the inbox instead of junk. Stored only in your database — leave blank to keep the saved one.</div></div>
               <div class="field"><label>Alert emails (comma-separated)</label><input name="notify_emails" placeholder="info@dresbergglobal.com"><div class="hint">Up to your 5 mailboxes — each gets a copy of every new message.</div></div>
             </div>
             <div>
@@ -1050,6 +1051,8 @@
       f.elements["autoreply_enabled"].checked = s.autoreply_enabled === "1";
       f.elements["autoreply_subject"].value = s.autoreply_subject || "";
       f.elements["autoreply_body"].value = s.autoreply_body || "";
+      f.elements["smtp_pass"].value = "";
+      f.elements["smtp_pass"].placeholder = s.smtp_pass_set ? "•••••••• saved — leave blank to keep" : "Password of the sender mailbox";
     });
   }
   $("settingsForm").addEventListener("submit", function(e){
@@ -1063,7 +1066,8 @@
       notify_enabled: f.elements["notify_enabled"].checked ? "1" : "0",
       autoreply_enabled: f.elements["autoreply_enabled"].checked ? "1" : "0",
       autoreply_subject: f.elements["autoreply_subject"].value,
-      autoreply_body: f.elements["autoreply_body"].value
+      autoreply_body: f.elements["autoreply_body"].value,
+      smtp_pass: f.elements["smtp_pass"].value
     }).then(function(r){
       btn.disabled = false; btn.textContent = "Save settings ✓";
       toast(r.ok ? "Settings saved ✓" : (r.error || "Failed."), !r.ok);

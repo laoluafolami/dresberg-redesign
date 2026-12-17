@@ -442,6 +442,8 @@ if ($action === 'settings_get') {
         $default = $k === 'from_email' ? (string) ($cfg['from_email'] ?? '') : ($k === 'notify_emails' ? (string) ($cfg['notify_emails'] ?? '') : '');
         $out[$k] = dresberg_setting($pdo, $k, $default);
     }
+    // Never send the SMTP password back to the browser — just whether one is saved.
+    $out['smtp_pass_set'] = dresberg_setting($pdo, 'smtp_pass', '') !== '';
     $out['usingDefaultPassword'] = dresberg_setting($pdo, 'admin_pass_hash', '') === '';
     dresberg_json_out(['ok' => true, 'settings' => $out]);
 }
@@ -456,6 +458,10 @@ if ($action === 'settings_update') {
             }
             dresberg_set_setting($pdo, $k, $v);
         }
+    }
+    // SMTP mailbox password: blank means "keep the saved one" (field is never pre-filled).
+    if (isset($in['smtp_pass']) && is_string($in['smtp_pass']) && trim($in['smtp_pass']) !== '') {
+        dresberg_set_setting($pdo, 'smtp_pass', dresberg_str($in['smtp_pass'], 200));
     }
     dresberg_json_out(['ok' => true]);
 }

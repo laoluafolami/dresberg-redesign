@@ -227,6 +227,44 @@ function dresberg_mail(array $cfg, PDO $pdo, string $to, string $subject, string
         $headers[] = 'Reply-To: ' . $replyTo;
     }
     $safeSubject = preg_replace('/[\r\n]+/', ' ', $subject) ?? $subject;
+
+    // Preferred path: authenticated SMTP through the real mailbox. Hostinger then
+    // DKIM-signs with hostingermail1._domainkey, so SPF+DKIM+DMARC all pass and
+    // messages land in the inbox instead of junk. Falls back to mail() if unset/fails.
+    $smtpPass = dresberg_setting($pdo, 'smtp_pass', '');
+    if ($smtpPass !== '') {
+        try {
+            require_once __DIR__ . '/lib/phpmailer/Exception.php';
+            require_once __DIR__ . '/lib/phpmailer/SMTP.php';
+            require_once __DIR__ . '/lib/phpmailer/PHPMailer.php';
+            $m = new \PHPMailer\PHPMailer\PHPMailer(true);
+            $m->isSMTP();
+            $m->Host = dresberg_setting($pdo, 'smtp_host', 'mail.hostinger.com') ?: 'mail.hostinger.com';
+            $port = (int) dresberg_setting($pdo, 'smtp_port', '465');
+            $m->Port = $port > 0 ? $port : 465;
+            $secure = strtolower(dresberg_setting($pdo, 'smtp_secure', 'ssl'));
+            $m->SMTPSecure = $secure === 'tls'
+                ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS
+                : ($secure === 'ssl' ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS : '');
+            $m->SMTPAuth = true;
+            $m->Username = dresberg_setting($pdo, 'smtp_user', $from) ?: $from;
+            $m->Password = $smtpPass;
+            $m->Timeout = 20;
+            $m->CharSet = 'UTF-8';
+            $m->setFrom($from, $safeName);
+            $m->addAddress($to);
+            if ($replyTo !== '' && dresberg_email_ok($replyTo)) {
+                $m->addReplyTo($replyTo);
+            }
+            $m->Subject = $safeSubject;
+            $m->Body = $body;
+            $m->send();
+            return true;
+        } catch (\Throwable $e) {
+            error_log('dresberg_mail SMTP failed, falling back to mail(): ' . $e->getMessage());
+        }
+    }
+
     // Envelope sender (-f) aligned to the From domain so SPF passes on the Return-Path too.
     $params = preg_match('/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/', $from) ? '-f' . $from : '';
     return @mail($to, $safeSubject, $body, implode("\r\n", $headers), $params);
