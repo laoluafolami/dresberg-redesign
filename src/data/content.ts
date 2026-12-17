@@ -70,6 +70,42 @@ export const SERVICES: Service[] = [
     image: 'https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
   {
+    id: 'agribusiness',
+    title: 'Agribusiness',
+    short: 'Mechanized farming, livestock and food processing for food security.',
+    description:
+      'Mechanized farming, livestock development, and food processing solutions creating value across the agricultural chain while promoting food security.',
+    features: [
+      'Mechanized Farming Solutions',
+      'Livestock Development',
+      'Food Processing Technology',
+      'Agricultural Value Chain',
+      'Food Security Initiatives',
+      'Rural Empowerment Programs',
+    ],
+    status: 'active',
+    accent: 'from-coral to-sun-deep',
+    image: '/images/agri-1.jpg',
+  },
+  {
+    id: 'ict',
+    title: 'ICT & Innovation Hub',
+    short: 'Software, telecoms and digital transformation for modern business.',
+    description:
+      'Digital transformation through software development, telecommunications, and innovation-focused initiatives for the modern business landscape.',
+    features: [
+      'Software Development',
+      'Digital Transformation',
+      'Telecommunications Services',
+      'Innovation Initiatives',
+      'Technology Consulting',
+      'Digital Infrastructure',
+    ],
+    status: 'active',
+    accent: 'from-coral to-sun-deep',
+    image: '/images/ict-innovation.jpg',
+  },
+  {
     id: 'ecommerce',
     title: 'E-Commerce & Digital Markets',
     short: 'Groceries, household essentials and smart retail — delivered digitally.',
@@ -83,32 +119,14 @@ export const SERVICES: Service[] = [
       'Consumer-Supplier Connection',
       'Technology-Driven Experience',
     ],
-    status: 'active',
+    status: 'coming-soon',
     accent: 'from-coral to-sun-deep',
+    note: 'Our marketplace is being prepared for launch.',
     image: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
   {
-    id: 'agribusiness',
-    title: 'Agribusiness Solutions',
-    short: 'Mechanized farming, livestock and food processing for food security.',
-    description:
-      'Mechanized farming, livestock development, and food processing solutions creating value across the agricultural chain while promoting food security.',
-    features: [
-      'Mechanized Farming Solutions',
-      'Livestock Development',
-      'Food Processing Technology',
-      'Agricultural Value Chain',
-      'Food Security Initiatives',
-      'Rural Empowerment Programs',
-    ],
-    status: 'coming-soon',
-    accent: 'from-coral to-sun-deep',
-    note: 'Currently under development. Stay connected for updates.',
-    image: 'https://images.pexels.com/photos/2886937/pexels-photo-2886937.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  },
-  {
     id: 'realestate',
-    title: 'Real Estate & Development',
+    title: 'Real Estate & Property Development',
     short: 'Property sales, development and turnkey housing for modern living.',
     description:
       'Innovative housing and real estate solutions including property sales, development, and turnkey housing projects for modern living.',
@@ -126,25 +144,6 @@ export const SERVICES: Service[] = [
     image: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
   {
-    id: 'ict',
-    title: 'ICT & Innovation Hub',
-    short: 'Software, telecoms and digital transformation for modern business.',
-    description:
-      'Digital transformation through software development, telecommunications, and innovation-focused initiatives for the modern business landscape.',
-    features: [
-      'Software Development',
-      'Digital Transformation',
-      'Telecommunications Services',
-      'Innovation Initiatives',
-      'Technology Consulting',
-      'Digital Infrastructure',
-    ],
-    status: 'coming-soon',
-    accent: 'from-coral to-sun-deep',
-    note: 'Service development in progress.',
-    image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  },
-  {
     id: 'learning',
     title: 'Learning & Development',
     short: 'Leadership, global competence and next-generation learning programs.',
@@ -158,8 +157,9 @@ export const SERVICES: Service[] = [
       'Educational Solutions',
       'Next-Gen Learning',
     ],
-    status: 'active',
+    status: 'coming-soon',
     accent: 'from-coral to-sun-deep',
+    note: 'New programmes are being prepared for launch.',
     image: 'https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
   {
@@ -185,11 +185,12 @@ export const SERVICES: Service[] = [
 
 export const HOME_SERVICES = [
   { title: 'Travel, Tourism & Global Mobility', description: 'Comprehensive visa services, destination management, and global mobility solutions for seamless international experiences.', serviceId: 'travel' },
-  { title: 'E-Commerce & Digital Solutions', description: 'Innovative online marketplace platforms and digital commerce solutions connecting businesses with global markets.', serviceId: 'ecommerce' },
   { title: 'Agribusiness', description: 'Sustainable agricultural innovations and strategic farming projects across Nigeria and beyond.', serviceId: 'agribusiness' },
-  { title: 'ICT & Learning Development', description: 'Cutting-edge technology solutions and professional development programs for digital transformation.', serviceId: 'ict' },
+  { title: 'ICT and Innovation', description: 'Cutting-edge technology solutions, digital infrastructure and innovation-focused initiatives for the modern business landscape.', serviceId: 'ict' },
+  { title: 'E-Commerce and Digital Markets', description: 'Innovative online marketplace platforms and digital commerce solutions connecting businesses with global markets.', serviceId: 'ecommerce' },
+  { title: 'Real Estate & Property Development', description: 'Innovative housing and real estate solutions including property sales, development, and turnkey housing projects for modern living.', serviceId: 'realestate' },
+  { title: 'Learning & Development', description: 'Leadership, global competence and next-generation learning programmes that unlock potential at every stage of a career.', serviceId: 'learning' },
   { title: 'International Trade & Logistics', description: 'Strategic procurement, logistics management, and international trade facilitation services.', serviceId: 'trade' },
-  { title: 'Real Estate & Development', description: 'Innovative housing and real estate solutions including property sales, development, and turnkey housing projects for modern living.', serviceId: 'realestate' },
 ];
 
 export const STATS = [

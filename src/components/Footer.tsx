@@ -97,11 +97,18 @@ export default function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <Link to={`/services#${s.id}`} className="text-slate-300 transition hover:text-sun">
-                    {s.title}
-                    {s.status === 'coming-soon' && (
-                      <span className="ml-2 rounded-full bg-sky-300/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-200 ring-1 ring-inset ring-sky-300/40">
-                        Soon
+                  <Link
+                    to={`/services#${s.id}`}
+                    className="flex items-start justify-between gap-2 text-slate-300 transition hover:text-white"
+                  >
+                    <span>{s.title}</span>
+                    {s.status === 'coming-soon' ? (
+                      <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full bg-sky-300/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-200 ring-1 ring-inset ring-sky-300/40">
+                        Coming soon
+                      </span>
+                    ) : (
+                      <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full bg-emerald-300/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-200 ring-1 ring-inset ring-emerald-300/40">
+                        Live now
                       </span>
                     )}
                   </Link>

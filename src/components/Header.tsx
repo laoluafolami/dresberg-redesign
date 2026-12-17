@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, Mail } from 'lucide-react';
 import { COMPANY, NAV_LINKS } from '../data/content';
 
 // Partnership is reached via hero/footer/Dresbot — kept out of the header nav.
@@ -52,7 +52,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
           {HEADER_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -91,19 +91,41 @@ export default function Header() {
             </a>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full glass text-deep lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full glass text-deep xl:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
-          <a
-            href={COMPANY.phoneHref}
-            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-sky-100 px-3.5 py-2 text-sm font-bold text-[#1A2456] ring-1 ring-sky-300/60 transition hover:bg-sky-200/80 md:inline-flex"
-          >
-            <Phone className="h-3.5 w-3.5 text-[#3D5A99]" /> {COMPANY.phoneDisplay}
-          </a>
+          <div className="hidden flex-col items-end gap-1 md:flex">
+            <div className="flex items-center gap-2">
+              <a
+                href={COMPANY.phoneHref}
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-sky-100 px-3.5 py-2 text-sm font-bold text-[#1A2456] ring-1 ring-sky-300/60 transition hover:bg-sky-200/80"
+                aria-label={`Call us on ${COMPANY.phoneDisplay}`}
+              >
+                <Phone className="h-3.5 w-3.5 text-[#3D5A99]" /> {COMPANY.phoneDisplay}
+              </a>
+              <a
+                href={COMPANY.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm ring-1 ring-[#1FA855]/50 transition hover:brightness-105"
+                aria-label="Call or chat with us on WhatsApp"
+                title="Call or chat on WhatsApp"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+            </div>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap pr-1 text-xs font-semibold text-slate-600 transition hover:text-deep"
+              aria-label={`Email us at ${COMPANY.email}`}
+            >
+              <Mail className="h-3.5 w-3.5 text-[#3D5A99]" /> {COMPANY.email}
+            </a>
+          </div>
         </div>
       </div>
       <div className={`h-[3px] bg-gradient-to-r from-sky-400 via-[#3D5A99] to-sky-300 transition-opacity duration-500 ${scrolled ? 'opacity-90' : 'opacity-40'}`} aria-hidden />
@@ -115,7 +137,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-black/[0.06] bg-cream/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-black/[0.06] bg-cream/95 backdrop-blur-xl xl:hidden"
             aria-label="Mobile"
           >
             <div className="space-y-1 px-4 pb-6 pt-2">
@@ -138,11 +160,27 @@ export default function Header() {
                   </NavLink>
                 </motion.div>
               ))}
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <a
+                  href={COMPANY.phoneHref}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-sky-100 px-3 py-3 text-sm font-bold text-[#1A2456] ring-1 ring-sky-300/60"
+                  aria-label={`Call us on ${COMPANY.phoneDisplay}`}
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-[#3D5A99]" /> Call us
+                </a>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-sky-100 px-3 py-3 text-sm font-bold text-[#1A2456] ring-1 ring-sky-300/60"
+                  aria-label={`Email us at ${COMPANY.email}`}
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[#3D5A99]" /> Email us
+                </a>
+              </div>
               <a
                 href={COMPANY.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#3D5A99] hover:bg-[#344E85] px-4 py-3.5 font-bold text-white"
+                className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#3D5A99] hover:bg-[#344E85] px-4 py-3.5 font-bold text-white"
               >
                 <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
               </a>

@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, CalendarCheck, Camera, ChevronDown, Compass,
-  Heart, MapPin, MessagesSquare, Mountain, ShieldCheck, Umbrella, Users,
+  Heart, Mail, MapPin, MessageCircle, MessagesSquare, Mountain, Phone, ShieldCheck, Ship, Umbrella, Users,
 } from 'lucide-react';
 import { COMPANY } from '../data/content';
+import { ALL_DESTINATIONS } from '../data/destinations';
+import DestinationExplorer from '../components/DestinationExplorer';
 import { EASE, Reveal } from '../components/motion';
 import { submitFormQuiet } from '../lib/api';
 
@@ -13,15 +15,6 @@ const img = (id: number, w = 1600) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 const wa = (msg: string) => `${COMPANY.whatsapp}?text=${encodeURIComponent(msg)}`;
-
-const DESTINATIONS = [
-  { name: 'Kenya', region: 'Masai Mara & Nairobi', days: '5–7 days', image: 3601426, blurb: 'Game drives across the Mara at golden hour, with Nairobi’s skyline as your bookends.' },
-  { name: 'Zanzibar', region: 'Tanzanian coast', days: '4–6 days', image: 457882, blurb: 'White-sand beaches, dhow sails at dusk and slow island days in Stone Town’s shadow.' },
-  { name: 'Egypt', region: 'Cairo, Giza & the Nile', days: '5–8 days', image: 1059349, blurb: 'Stand before the pyramids at first light, then drift the Nile past ancient temples.' },
-  { name: 'Cape Town', region: 'Western Cape, South Africa', days: '4–7 days', image: 3225538, blurb: 'Table Mountain mornings, wineland afternoons and penguins at Boulders Beach.' },
-  { name: 'Dubai', region: 'United Arab Emirates', days: '3–5 days', image: 1526493, blurb: 'Record-breaking towers, desert safaris and souks — the city break that does everything.' },
-  { name: 'Türkiye', region: 'Istanbul & Cappadocia', days: '6–9 days', image: 1805139, blurb: 'Sunrise balloons over fairy chimneys and two continents in a single Istanbul afternoon.' },
-];
 
 const EXPERIENCES = [
   { icon: Camera, title: 'Safari & wildlife', image: 247502, text: 'Dawn game drives, walking safaris and sundowners where the only traffic is elephants.' },
@@ -60,7 +53,7 @@ const HERO_SLIDES = [
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export default function Tourism() {
-  const [where, setWhere] = useState(DESTINATIONS[0].name);
+  const [where, setWhere] = useState(ALL_DESTINATIONS[0].name);
   const [month, setMonth] = useState('June');
   const [travellers, setTravellers] = useState('2 travellers');
   const [heroIdx, setHeroIdx] = useState(0);
@@ -105,7 +98,7 @@ export default function Tourism() {
               See the world,<br />beautifully handled.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-              Tailor-made holidays across Africa and beyond — visas, flights and stays planned as one journey, from our Abuja office to wherever you’re headed.
+              Tailor-made holidays across Nigeria, Africa and beyond — visas, flights and stays planned as one journey, from our Abuja office to wherever you’re headed.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#destinations" className="inline-flex items-center gap-2 rounded-full bg-[#3D5A99] hover:bg-[#344E85] px-7 py-3.5 font-bold text-white shadow-glow transition hover:brightness-110">
@@ -126,7 +119,7 @@ export default function Tourism() {
             <label className="block">
               <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-600"><MapPin className="h-4 w-4 text-coral-deep" /> Where to?</span>
               <select value={where} onChange={(e) => setWhere(e.target.value)} className="w-full rounded-2xl border border-black/10 bg-cream px-4 py-3 font-semibold text-deep outline-none focus:border-coral">
-                {DESTINATIONS.map((d) => <option key={d.name}>{d.name}</option>)}
+                {ALL_DESTINATIONS.map((d) => <option key={d.name} value={d.name}>{d.name} — {d.place}</option>)}
                 <option>Somewhere tailor-made</option>
               </select>
             </label>
@@ -185,33 +178,67 @@ export default function Tourism() {
         </div>
       </section>
 
-      {/* Destinations */}
-      <section id="destinations" className="scroll-mt-24 py-20 sm:py-24">
+      {/* Destinations — region tabs + sliding carousel */}
+      <DestinationExplorer />
+
+      {/* Cruise ship trips — available on request */}
+      <section className="pb-20 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-sm font-semibold text-coral-deep">Where to next</p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-extrabold text-deep sm:text-5xl">Destinations we love to plan</h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">Six starting points, endless variations. Every route is adjusted to your dates, interests and budget — these are simply where our travellers keep asking to go back.</p>
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {DESTINATIONS.map((d, i) => (
-              <Reveal key={d.name} delay={(i % 3) * 0.08}>
-                <article className="group relative h-[420px] overflow-hidden rounded-[1.75rem] shadow-card">
-                  <img src={img(d.image, 1200)} alt={`${d.name}: ${d.region}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-transparent" aria-hidden />
-                  <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-deep">{d.days}</span>
-                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                    <p className="text-sm font-semibold text-sun">{d.region}</p>
-                    <h3 className="mt-1 font-display text-3xl font-extrabold">{d.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/85">{d.blurb}</p>
-                    <a href={wa(`Hello Dresberg, I'd like to book a trip to ${d.name} (${d.region}). Please share the itinerary and price.`)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-deep transition hover:bg-sun hover:text-deep">
-                      Book now <ArrowUpRight className="h-4 w-4" />
+            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1A2456] via-[#2C3E7A] to-[#3D5A99] px-6 py-10 text-white shadow-card sm:px-12 sm:py-14">
+              <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-sky-400/25 blur-3xl" aria-hidden />
+              <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full text-white/10" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden>
+                <path fill="currentColor" d="M0 64c120-32 240-32 360 0s240 32 360 0 240-32 360 0 240 32 360 0v56H0z" />
+              </svg>
+              <div className="relative grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sky-200 ring-1 ring-white/20">
+                    <Ship className="h-4 w-4" /> Available on request
+                  </span>
+                  <h2 className="mt-5 font-display text-3xl font-extrabold sm:text-4xl">Cruise Ship Trips</h2>
+                  <p className="mt-4 max-w-2xl leading-relaxed text-sky-100/90">
+                    Ready to explore the world by sea? Enjoy exciting cruise ship experiences tailored to your travel
+                    preferences. Cruise ship trips are available upon request. For enquiries, reservations and further
+                    information, please contact us through any of our official communication channels.
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a href={wa("Hello Dresberg, I'd like to enquire about cruise ship trips.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-[#1A2456] shadow-card transition hover:bg-sun">
+                      Enquire on WhatsApp <ArrowUpRight className="h-4 w-4" />
                     </a>
+                    <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold text-white ring-1 ring-white/30 transition hover:bg-white/20">
+                      Contact the team <ArrowRight className="h-4 w-4" />
+                    </Link>
                   </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+                </div>
+                <div className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur">
+                  <motion.div
+                    animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [0, -3, 0] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-white/15 text-white"
+                  >
+                    <Ship className="h-10 w-10" />
+                  </motion.div>
+                  <ul className="mt-6 space-y-3 text-sm">
+                    <li>
+                      <a href={COMPANY.phoneHref} className="flex items-center gap-2.5 font-semibold text-white transition hover:text-sun">
+                        <Phone className="h-4 w-4 shrink-0 text-sky-300" /> {COMPANY.phoneDisplay}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 font-semibold text-white transition hover:text-sun">
+                        <MessageCircle className="h-4 w-4 shrink-0 text-sky-300" /> WhatsApp — call or chat
+                      </a>
+                    </li>
+                    <li>
+                      <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2.5 font-semibold text-white transition hover:text-sun">
+                        <Mail className="h-4 w-4 shrink-0 text-sky-300" /> {COMPANY.email}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

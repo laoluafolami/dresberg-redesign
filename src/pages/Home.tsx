@@ -19,13 +19,15 @@ const SERVICE_ICONS: Record<string, typeof Plane> = {
   ict: CircuitBoard,
   trade: Container,
   realestate: Building2,
+  learning: GraduationCap,
 };
 
 const SERVICE_IMAGES: Record<string, string> = {
   travel: 'https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=900',
   ecommerce: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=900',
-  agribusiness: 'https://images.pexels.com/photos/1797428/pexels-photo-1797428.jpeg?auto=compress&cs=tinysrgb&w=900',
-  ict: 'https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg?auto=compress&cs=tinysrgb&w=900',
+  agribusiness: '/images/agri-1.jpg',
+  ict: '/images/ict-innovation.jpg',
+  learning: 'https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=900',
   trade: 'https://images.pexels.com/photos/2226458/pexels-photo-2226458.jpeg?auto=compress&cs=tinysrgb&w=900',
   realestate: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=900',
 };
@@ -127,7 +129,7 @@ export default function Home() {
               transition={{ duration: 1, delay: 1.3 }}
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600"
             >
-              <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-brand-deep" /> {COMPANY.rc} registered</span>
+              <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 shrink-0 text-brand-deep" /> <span>Corporate Affairs Commission of Nigeria (CAC) Company registered. {COMPANY.rc}</span></span>
               <Link to="/partnership" className="inline-flex items-center gap-1.5 transition hover:text-deep"><Handshake className="h-4 w-4 text-brand-deep" /> Partner with us</Link>
               <span className="inline-flex items-center gap-1.5"><Compass className="h-4 w-4 text-brand-deep" /> 25+ countries reached</span>
             </motion.div>
@@ -226,13 +228,15 @@ export default function Home() {
             {HOME_SERVICES.map((s, i) => {
               const service = SERVICES.find((x) => x.id === s.serviceId)!;
               const Icon = SERVICE_ICONS[s.serviceId] ?? Sparkles;
+              // The 7th division spans the row so the grid never ends on an orphan card.
+              const wide = i === HOME_SERVICES.length - 1;
               return (
-                <TiltCard key={s.title} className="h-full">
+                <TiltCard key={s.title} className={wide ? 'h-full sm:col-span-2 lg:col-span-3' : 'h-full'}>
                   <Link
                     to={service.id === 'travel' ? '/tourism' : `/services#${service.id}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-coral/40 hover:shadow-glow"
+                    className={`group relative flex h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-coral/40 hover:shadow-glow ${wide ? 'flex-col md:flex-row' : 'flex-col'}`}
                   >
-                    <span className="relative block h-44 shrink-0 overflow-hidden">
+                    <span className={`relative block shrink-0 overflow-hidden ${wide ? 'h-52 md:h-auto md:w-[44%]' : 'h-44'}`}>
                       <img
                         src={SERVICE_IMAGES[s.serviceId]}
                         alt=""
@@ -253,10 +257,10 @@ export default function Home() {
                         <Icon className="h-6 w-6" />
                       </span>
                     </span>
-                    <span className="flex flex-1 flex-col px-6 pb-6 pt-5">
-                      <h3 className="min-h-14 font-display text-xl font-bold leading-snug text-deep">{s.title}</h3>
-                      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">{s.description}</p>
-                      <span className="mt-6 flex items-center justify-between border-t border-black/[0.06] pt-4">
+                    <span className={`flex flex-1 flex-col px-6 pb-6 pt-5 ${wide ? 'md:justify-center md:px-11 md:py-10' : ''}`}>
+                      <h3 className={`font-display text-xl font-bold leading-snug text-deep ${wide ? 'md:text-3xl' : 'min-h-14'}`}>{s.title}</h3>
+                      <p className={`mt-2.5 flex-1 text-sm leading-relaxed text-slate-600 ${wide ? 'md:mt-3.5 md:max-w-xl md:text-base' : ''}`}>{s.description}</p>
+                      <span className={`flex items-center justify-between border-t border-black/[0.06] pt-4 ${wide ? 'mt-6 md:mt-8 md:max-w-xl' : 'mt-6'}`}>
                         <span className="text-sm font-bold text-brand-deep">Discover more</span>
                         <span className="grid h-9 w-9 place-items-center rounded-full bg-coral/10 text-coral-deep transition-colors duration-300 group-hover:bg-coral group-hover:text-white">
                           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
